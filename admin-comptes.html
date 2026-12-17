@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rayan — Administration · Comptes et succursales</title>
+<link rel="icon" type="image/png" href="assets/fishmark-navy.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Fourth Ultra';src:url(assets/fourth-ultra.otf) format('opentype');font-display:swap}
+@font-face{font-family:'Rayan Times';src:url(assets/times-new-roman.ttf) format('truetype');font-display:swap}
+body{margin:0;background:#F5F3EF}
+a{color:inherit;text-decoration:none}a:hover{opacity:.88}
+img{display:block;max-width:100%}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid #9A5B56;outline-offset:2px}
+.mbar{display:none}.mbar summary{list-style:none}.mbar summary::-webkit-details-marker{display:none}.mbar details[open] .mclose{display:inline}.mbar details[open] .mopen{display:none}.mclose{display:none}
+@media (max-width:760px){.side{display:none!important}.mbar{display:block}}
+.vb .vt{display:none;position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:#083549;color:#FFFFFF;font-size:12px;font-weight:600;line-height:1.35;padding:6px 9px;border-radius:8px;white-space:pre;z-index:5;pointer-events:none;text-align:left}
+.vb:hover .vt,.vb:focus .vt{display:block}
+@media (max-width:760px){.rt{min-width:0!important}.rt .rth{display:none!important}.rt .rtr{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(92px,1fr))!important;gap:8px 12px!important;align-items:start!important}.rt .rtr>:first-child{grid-column:1/-1}.rt .rtr>[data-wide]{grid-column:1/-1}.rt .rtr>*{text-align:left!important;justify-content:flex-start!important;flex-wrap:wrap}.rt [data-l]:empty::before{display:none}.rt [data-l]::before{content:attr(data-l);display:block;flex-basis:100%;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#4A6372;margin-bottom:2px}}
+</style>
+<style>[id]{scroll-margin-top:90px}</style>
+<script src="js/rayan.js"></script>
+</head>
+<body>
+<div id="page"></div>
+<template id="page-template">
+
+<div style="font-family: 'Bicyclette', 'Outfit', system-ui, sans-serif; color: #083549; min-height: 100vh; background: #F5F3EF; display: flex; flex-wrap: wrap">
+<div class="mbar" style="flex: 1 1 100%; position: sticky; top: 0; z-index: 40; background: #062A3A; color: #EEEBE6; box-shadow: 0 6px 18px rgba(8,53,73,.18)">
+<details>
+<summary aria-label="Menu de l’administration" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 14px 8px 16px; min-height: 60px; cursor: pointer">
+<img src="assets/lockup-white.png" alt="Rayan" style="height: 34px; width: auto">
+<span style="display: flex; align-items: center; gap: 12px; min-width: 0"><span style="text-align: right"><span style="display: block; font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #E2A79D">Administration</span><span style="display: block; font-size: 14.5px; font-weight: 700; color: #FFFFFF">4 succursales</span></span><span style="flex: none; width: 46px; height: 46px; border: 1.5px solid #2B5266; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center"><svg class="mopen" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="mclose" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span></span>
+</summary>
+<div style="padding: 8px 16px 20px; border-top: 1px solid #2B5266; display: flex; flex-direction: column; gap: 16px; max-height: calc(100vh - 60px); overflow-y: auto; font-size: 15.5px; font-weight: 600">
+<nav aria-label="Administration (mobile)" style="display: flex; flex-direction: column; gap: 2px"><a href="admin-reseau.html" style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border-radius: 12px; color: #D6DEE3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>Vue du réseau</a>
+<a href="admin-paiements.html" style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border-radius: 12px; color: #D6DEE3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 14h6M15 14h3M6 10h3"/></svg>Paiements</a>
+<a href="admin-catalogue.html" style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border-radius: 12px; color: #D6DEE3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Catalogue et prix</a>
+<a href="admin-fournisseurs.html" style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border-radius: 12px; color: #D6DEE3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>Fournisseurs</a>
+<a href="admin-comptes.html" aria-current="page" style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border-radius: 12px; background: #9A5B56; color: #FFFFFF"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg>Comptes et succursales</a></nav><a href="franchise-tableau.html" style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1.5px dashed #2B5266; color: #D6DEE3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Voir l’espace d’un franchisé</a><a href="espace-franchises.html" style="display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: #E2A79D; border-top: 1px solid #2B5266; padding-top: 10px">Déconnexion</a>
+</div>
+</details>
+</div>
+<aside class="side" style="flex: 1 1 250px; background: #062A3A; color: #EEEBE6; padding: 28px 22px; display: flex; flex-direction: column; gap: 26px">
+<img src="assets/lockup-white.png" alt="Rayan Poissonnerie &amp; Restaurant" style="height: 48px; width: auto; align-self: flex-start">
+<div style="background: #0E4560; border: 1.5px solid #2B5266; border-radius: 16px; padding: 14px 16px">
+<span style="display: block; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #E2A79D">Administration</span>
+<span style="display: block; margin-top: 6px; font-size: 17px; font-weight: 700; color: #FFFFFF">Rayan · Siège</span>
+<span style="display: block; margin-top: 2px; font-size: 13px; color: #B9C9D3">4 succursales · 6 fournisseurs</span>
+</div>
+<nav aria-label="Administration" style="display: flex; flex-direction: column; gap: 4px; font-size: 15px; font-weight: 600">
+<a href="admin-reseau.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; color: #D6DEE3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>Vue du réseau</a>
+<a href="admin-paiements.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; color: #D6DEE3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 14h6M15 14h3M6 10h3"/></svg>Paiements</a>
+<a href="admin-catalogue.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; color: #D6DEE3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Catalogue et prix</a>
+<a href="admin-fournisseurs.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; color: #D6DEE3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>Fournisseurs</a>
+<a href="admin-comptes.html" aria-current="page" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; background: #9A5B56; color: #FFFFFF"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg>Comptes et succursales</a>
+</nav>
+<a href="franchise-tableau.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; border: 1.5px dashed #2B5266; color: #D6DEE3; font-size: 14.5px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Voir l’espace d’un franchisé</a>
+<div style="margin-top: auto; border-top: 1px solid #2B5266; padding-top: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+<p style="margin: 0; color: #B9C9D3">Connecté : <strong style="color: #FFFFFF">Administrateur</strong></p>
+<a href="espace-franchises.html" style="display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: #E2A79D; min-height: 44px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>Déconnexion</a>
+</div>
+</aside>
+<main style="flex: 999 1 600px; min-width: 0; padding: clamp(20px, 3vw, 40px); display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div>
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #8E4F4A">{{ dateText }} · Administration</p>
+<h1 style="margin: 6px 0 0; font-family: 'Rayan Times', 'Times New Roman', serif; font-size: clamp(30px, 3vw, 40px); font-weight: 700; line-height: 1.1">Comptes et succursales</h1>
+<p style="margin: 6px 0 0; font-size: 15px; color: #4A6372">Qui a accès à quoi, pour chaque succursale du réseau.</p>
+</div>
+<button type="button" onClick="{{ startInvite }}" style="min-height: 46px; padding: 0 22px; border-radius: 999px; border: none; background: #9A5B56; color: #FFFFFF; font-weight: 700; font-size: 15px">+ Inviter une personne</button>
+</div>
+
+<sc-if value="{{ hasFlash }}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0; display: flex; gap: 10px; align-items: center; background: #EEF8F2; color: #1F5C3F; border-radius: 14px; padding: 12px 16px; font-weight: 700"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M20 6L9 17l-5-5"/></svg>{{ flash }}</p></sc-if>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px">
+<div style="background: #FFFFFF; border-radius: 18px; padding: 18px 20px"><p style="margin: 0; font-weight: 800">Administrateur</p><p style="margin: 6px 0 0; font-size: 14px; color: #34566A">Tout le réseau : performances, catalogue, prix, fournisseurs et comptes.</p></div>
+<div style="background: #FFFFFF; border-radius: 18px; padding: 18px 20px"><p style="margin: 0; font-weight: 800">Propriétaire</p><p style="margin: 6px 0 0; font-size: 14px; color: #34566A">Ses succursales : commandes, réceptions, ventes, coûts et salaires, factures, vue combinée.</p></div>
+<div style="background: #FFFFFF; border-radius: 18px; padding: 18px 20px"><p style="margin: 0; font-weight: 800">Gérant</p><p style="margin: 6px 0 0; font-size: 14px; color: #34566A">Sa succursale : commande fournisseur, réceptions et historique. Pas de coûts, de salaires ni de marges.</p></div>
+</div>
+
+<sc-if value="{{ inviting }}" hint-placeholder-val="{{ false }}">
+<section aria-labelledby="inv-t" style="background: #FFFFFF; border-radius: 22px; padding: clamp(18px, 2.4vw, 28px); display: flex; flex-direction: column; gap: 14px; border: 2px solid #9A5B56">
+<h2 id="inv-t" style="margin: 0; font-family: 'Rayan Times', 'Times New Roman', serif; font-size: 24px; font-weight: 700">Inviter une personne</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #083549">Nom<input type="text" value="{{ inv.name }}" onChange="{{ inv.setName }}" placeholder="Prénom et nom" style="height: 46px; padding: 0 14px; border: 1.5px solid #D5CEC4; border-radius: 12px; font-size: 16px; background: #FFFFFF; width: 100%; box-sizing: border-box; color: #083549"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #083549">Courriel<input type="email" value="{{ inv.email }}" onChange="{{ inv.setEmail }}" placeholder="nom@exemple.com" style="height: 46px; padding: 0 14px; border: 1.5px solid #D5CEC4; border-radius: 12px; font-size: 16px; background: #FFFFFF; width: 100%; box-sizing: border-box; color: #083549"></label>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; font-weight: 600">Rôle</span>
+<div role="group" aria-label="Rôle" style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ inv.roles }}" as="k" hint-placeholder-count="3"><sc-if value="{{ k.active }}" hint-placeholder-val="{{ false }}"><button type="button" aria-pressed="true" onClick="{{ k.pick }}" style="min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #083549; background: #083549; color: #FFFFFF; font-weight: 700; font-size: 14px">{{ k.label }}</button></sc-if><sc-if value="{{ k.inactive }}" hint-placeholder-val="{{ true }}"><button type="button" aria-pressed="false" onClick="{{ k.pick }}" style="min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #D5CEC4; background: #FFFFFF; color: #083549; font-weight: 600; font-size: 14px">{{ k.label }}</button></sc-if></sc-for></div>
+<p style="margin: 0; font-size: 13.5px; color: #4A6372">{{ inv.roleHelp }}</p></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; font-weight: 600">Succursales</span>
+<div role="group" aria-label="Succursales" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ inv.locs }}" as="x" hint-placeholder-count="4"><button type="button" aria-pressed="{{ x.pressed }}" onClick="{{ x.toggle }}" style="min-height: 40px; padding: 0 14px; border-radius: 999px; font-weight: 700; font-size: 14px; border: 1.5px solid {{ x.bd }}; background: {{ x.bg }}; color: {{ x.fg }}">{{ x.label }}</button></sc-for>
+</div></div>
+<sc-if value="{{ inv.hasError }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; background: #F8E1DE; color: #8E2F25; border-radius: 12px; padding: 10px 14px; font-weight: 700">{{ inv.error }}</p></sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center"><button type="button" onClick="{{ inv.save }}" style="min-height: 46px; padding: 0 22px; border-radius: 999px; border: none; background: #9A5B56; color: #FFFFFF; font-weight: 700; font-size: 15px">Envoyer l’invitation</button><button type="button" onClick="{{ inv.cancel }}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #083549; background: #FFFFFF; color: #083549; font-weight: 700; font-size: 14.5px">Annuler</button><span style="font-size: 13px; color: #4A6372">La personne reçoit un courriel pour créer son mot de passe.</span></div>
+</section>
+</sc-if>
+
+<section aria-labelledby="loc-t" style="background: #FFFFFF; border-radius: 22px; padding: clamp(18px, 2.4vw, 28px); display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px"><h2 id="loc-t" style="margin: 0; font-family: 'Rayan Times', 'Times New Roman', serif; font-size: 24px; font-weight: 700">Succursales</h2><span style="font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; background: #FFF4D6; color: #7A5600; padding: 4px 10px; border-radius: 999px">Noms des propriétaires exemples</span></div>
+<div style="overflow-x: auto; position: relative"><div class="rt" role="table" aria-label="Succursales" style="min-width: 880px; font-size: 15px">
+<div class="rth" role="row" style="display: grid; grid-template-columns: minmax(200px, 1.4fr) minmax(220px, 1.6fr) minmax(110px, .8fr) minmax(130px, .9fr) minmax(190px, 1fr); gap: 12px; align-items: center; padding: 10px 6px; border-bottom: 1.5px solid #EEEBE6; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #4A6372"><span role="columnheader">Succursale</span><span role="columnheader">Comptes</span><span role="columnheader">Cluster POS</span><span role="columnheader">Commande</span><span role="columnheader"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Actions</span></span></div>
+<sc-for list="{{ locRows }}" as="l" hint-placeholder-count="4">
+<div class="rtr" role="row" style="display: grid; grid-template-columns: minmax(200px, 1.4fr) minmax(220px, 1.6fr) minmax(110px, .8fr) minmax(130px, .9fr) minmax(190px, 1fr); gap: 12px; align-items: center; padding: 12px 6px; border-bottom: 1px solid #EEEBE6">
+<span role="cell"><strong>{{ l.name }}</strong><br><span style="font-size: 13px; color: #4A6372">{{ l.addr }}</span></span>
+<span data-l="Comptes" role="cell" style="font-size: 14px">{{ l.people }}</span>
+<span data-l="Cluster POS" role="cell"><span style="font-size: 12.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: #DCEFE4; color: #1F5C3F">Connecté</span></span>
+<span data-l="Commande" role="cell" style="font-size: 14px">Date limite 21 h<br><span style="color: #4A6372">Rappel à 19 h</span></span>
+<span data-wide="" role="cell" style="text-align: right"><a href="franchise-tableau.html" aria-label="{{ l.openLabel }}" style="font-weight: 700; color: #8E4F4A; text-decoration: underline; text-underline-offset: 3px">Voir comme le franchisé</a></span>
+</div>
+</sc-for>
+</div></div>
+</section>
+
+<section aria-labelledby="acc-t" style="background: #FFFFFF; border-radius: 22px; padding: clamp(18px, 2.4vw, 28px); display: flex; flex-direction: column; gap: 12px">
+<h2 id="acc-t" style="margin: 0; font-family: 'Rayan Times', 'Times New Roman', serif; font-size: 24px; font-weight: 700">Comptes</h2>
+<div style="overflow-x: auto; position: relative"><div class="rt" style="min-width: 960px; font-size: 15px">
+<div class="rth" aria-hidden="true" style="display: grid; grid-template-columns: minmax(210px, 1.5fr) minmax(120px, .7fr) minmax(160px, 1.1fr) minmax(110px, .7fr) minmax(320px, 2fr); gap: 12px; align-items: center; padding: 10px 6px; border-bottom: 1.5px solid #EEEBE6; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #4A6372"><span>Personne</span><span>Rôle</span><span>Succursales</span><span>Statut</span><span></span></div>
+<ul aria-label="Comptes" style="list-style: none; margin: 0; padding: 0">
+<sc-for list="{{ users }}" as="u" hint-placeholder-count="5">
+<li style="border-bottom: 1px solid #EEEBE6">
+<div class="rtr" style="display: grid; grid-template-columns: minmax(210px, 1.5fr) minmax(120px, .7fr) minmax(160px, 1.1fr) minmax(110px, .7fr) minmax(320px, 2fr); gap: 12px; align-items: center; padding: 12px 6px; opacity: {{ u.opacity }}">
+<span><strong>{{ u.name }}</strong><br><span style="font-size: 13px; color: #4A6372">{{ u.email }}</span><br><span style="font-size: 12.5px; color: #4A6372">Dernière connexion : {{ u.last }}</span></span>
+<span data-l="Rôle"><span style="font-size: 12.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: #E6EDF1; color: #083549; white-space: nowrap">{{ u.role }}</span></span>
+<span data-l="Succursales" style="font-size: 14px">{{ u.locs }}</span>
+<span data-l="Statut"><span style="font-size: 12.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px; white-space: nowrap; background: {{ u.stBg }}; color: {{ u.stFg }}">{{ u.status }}</span></span>
+<span data-wide="" style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; align-items: center">
+<sc-if value="{{ u.canEdit }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ u.edit }}" aria-label="{{ u.editLabel }}" style="min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1.5px solid #D5CEC4; background: #FFFFFF; color: #083549; font-weight: 700; font-size: 13.5px">Modifier l’accès</button></sc-if>
+<sc-if value="{{ u.canReset }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ u.reset }}" aria-label="{{ u.resetLabel }}" style="min-height: 40px; padding: 0 6px; border: none; background: none; color: #8E4F4A; font-weight: 700; font-size: 14px; text-decoration: underline; text-underline-offset: 3px">Nouveau mot de passe</button></sc-if>
+<sc-if value="{{ u.wasReset }}" hint-placeholder-val="{{ false }}"><span role="status" style="display: inline-flex; gap: 6px; align-items: center; font-size: 13.5px; font-weight: 700; color: #1F5C3F"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M20 6L9 17l-5-5"/></svg>Lien de mot de passe envoyé</span></sc-if>
+<sc-if value="{{ u.canDisable }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ u.askDisable }}" aria-label="{{ u.disableLabel }}" style="min-height: 40px; padding: 0 6px; border: none; background: none; color: #8E4F4A; font-weight: 700; font-size: 14px; text-decoration: underline; text-underline-offset: 3px">Désactiver</button></sc-if>
+<sc-if value="{{ u.canEnable }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ u.enable }}" style="min-height: 40px; padding: 0 6px; border: none; background: none; color: #8E4F4A; font-weight: 700; font-size: 14px; text-decoration: underline; text-underline-offset: 3px">Réactiver</button></sc-if>
+<sc-if value="{{ u.isYou }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13.5px; color: #4A6372">C’est vous</span></sc-if>
+</span>
+</div>
+<sc-if value="{{ u.confirming }}" hint-placeholder-val="{{ false }}">
+<div role="alertdialog" aria-label="{{ u.confirmTitle }}" style="background: #FFF8E8; border-radius: 14px; padding: 14px 16px; margin: 0 0 12px; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-weight: 800; color: #7A4B00">{{ u.confirmTitle }}</p>
+<p style="margin: 0; font-size: 14.5px; color: #34566A">Cette personne ne pourra plus se connecter. Ses commandes, réceptions et factures restent dans l’historique.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" onClick="{{ u.doDisable }}" style="min-height: 46px; padding: 0 22px; border-radius: 999px; border: none; background: #9A5B56; color: #FFFFFF; font-weight: 700; font-size: 15px; background: #8E2F25">Oui, désactiver</button><button type="button" onClick="{{ u.cancelDisable }}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #083549; background: #FFFFFF; color: #083549; font-weight: 700; font-size: 14.5px">Annuler</button></div>
+</div>
+</sc-if>
+<sc-if value="{{ u.editing }}" hint-placeholder-val="{{ false }}">
+<div style="background: #F5F3EF; border-radius: 16px; padding: 16px 18px; margin: 0 0 12px; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-weight: 800">Accès de {{ u.name }}</p>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; font-weight: 600">Rôle</span>
+<div role="group" aria-label="Rôle" style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ u.acc.roles }}" as="k" hint-placeholder-count="3"><sc-if value="{{ k.active }}" hint-placeholder-val="{{ false }}"><button type="button" aria-pressed="true" onClick="{{ k.pick }}" style="min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #083549; background: #083549; color: #FFFFFF; font-weight: 700; font-size: 14px">{{ k.label }}</button></sc-if><sc-if value="{{ k.inactive }}" hint-placeholder-val="{{ true }}"><button type="button" aria-pressed="false" onClick="{{ k.pick }}" style="min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #D5CEC4; background: #FFFFFF; color: #083549; font-weight: 600; font-size: 14px">{{ k.label }}</button></sc-if></sc-for></div>
+<p style="margin: 0; font-size: 13.5px; color: #4A6372">{{ u.acc.roleHelp }}</p></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; font-weight: 600">Succursales</span>
+<div role="group" aria-label="Succursales" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ u.acc.locs }}" as="x" hint-placeholder-count="4"><button type="button" aria-pressed="{{ x.pressed }}" onClick="{{ x.toggle }}" style="min-height: 40px; padding: 0 14px; border-radius: 999px; font-weight: 700; font-size: 14px; border: 1.5px solid {{ x.bd }}; background: {{ x.bg }}; color: {{ x.fg }}">{{ x.label }}</button></sc-for>
+</div></div>
+<sc-if value="{{ u.acc.hasError }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; background: #F8E1DE; color: #8E2F25; border-radius: 12px; padding: 10px 14px; font-weight: 700">{{ u.acc.error }}</p></sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" onClick="{{ u.acc.save }}" style="min-height: 46px; padding: 0 22px; border-radius: 999px; border: none; background: #9A5B56; color: #FFFFFF; font-weight: 700; font-size: 15px">Enregistrer</button><button type="button" onClick="{{ u.acc.cancel }}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #083549; background: #FFFFFF; color: #083549; font-weight: 700; font-size: 14.5px">Annuler</button></div>
+</div>
+</sc-if>
+</li>
+</sc-for>
+</ul>
+</div></div>
+</section>
+</main>
+</div>
+</template>
+<script>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { users: [
+{ id: 1, name: 'Vous', email: 'Administration Rayan', role: 'admin', locs: ['sle', 'sl', 'cdn', 'cv'], last: 'En ligne maintenant', st: 'active', you: true },
+{ id: 2, name: 'Franchisé exemple A', email: 'franchise.a@example.com', role: 'proprio', locs: ['sl', 'cdn'], last: 'Aujourd’hui, 14 h 12', st: 'active' },
+{ id: 3, name: 'Gérant·e Côte-des-Neiges', email: 'gerant.cdn@example.com', role: 'gerant', locs: ['cdn'], last: 'Hier, 20 h 41', st: 'active' },
+{ id: 4, name: 'Franchisé exemple B', email: 'franchise.b@example.com', role: 'proprio', locs: ['cv'], last: 'Il y a 3 jours', st: 'active' },
+{ id: 5, name: 'Gérant Saint-Léonard', email: 'gerant.sle@example.com', role: 'gerant', locs: ['sle'], last: 'Aujourd’hui, 9 h 30', st: 'active' }
+], edit: null, draft: null, err: '', confirm: null, inviting: false, reset: {}, flash: '' };
+}
+
+catalog() {
+return [
+{ id: 'c1620a', cat: 'mer', name: 'Crevettes 16/20 crues décortiquées', brand: 'Marque A', unit: 'sac de 2 lb', u: 'sac', offers: [[1, 21.50], [4, 20.75]] },
+{ id: 'c1620b', cat: 'mer', name: 'Crevettes 16/20 crues décortiquées', brand: 'Marque B', unit: 'sac de 2 lb', u: 'sac', offers: [[1, 18.90], [4, 18.40]] },
+{ id: 'c2125a', cat: 'mer', name: 'Crevettes 21/25 crues', brand: 'Marque A', unit: 'sac de 2 lb', u: 'sac', offers: [[1, 16.95], [4, 17.20]] },
+{ id: 'moules', cat: 'mer', name: 'Moules de l’Île-du-Prince-Édouard', brand: 'Marque C', unit: 'caisse de 10 lb', u: 'caisse', offers: [[1, 24.00], [4, 22.50]] },
+{ id: 'calmar', cat: 'mer', name: 'Calmars nettoyés', brand: 'Marque D', unit: 'boîte de 2,5 lb', u: 'boîte', offers: [[1, 15.40], [4, 14.90]] },
+{ id: 'pieuvre', cat: 'mer', name: 'Pieuvre cuite', brand: 'Marque E', unit: 'kg', u: 'kg', offers: [[4, 26.50]] },
+{ id: 'homard', cat: 'mer', name: 'Queues de homard 5-6 oz', brand: 'Marque A', unit: 'boîte de 10', u: 'boîte', offers: [[1, 89.00], [4, 86.50]] },
+{ id: 'crabe', cat: 'mer', name: 'Pattes de crabe des neiges', brand: 'Marque F', unit: 'boîte de 10 lb', u: 'boîte', offers: [[4, 159.00], [1, 162.00]] },
+{ id: 'saumon', cat: 'filet', name: 'Filet de saumon de l’Atlantique', brand: 'Marque I', unit: 'lb', u: 'lb', offers: [[1, 9.75], [4, 9.40]] },
+{ id: 'morue', cat: 'filet', name: 'Filet de morue', brand: 'Marque I', unit: 'lb', u: 'lb', offers: [[1, 8.90], [4, 9.15]] },
+{ id: 'aiglefin', cat: 'filet', name: 'Filet d’aiglefin', brand: 'Marque I', unit: 'lb', u: 'lb', offers: [[4, 7.80], [1, 7.95]] },
+{ id: 'tilapiaf', cat: 'filet', name: 'Filet de tilapia', brand: 'Marque S', unit: 'lb', u: 'lb', offers: [[1, 4.45], [4, 4.60]] },
+{ id: 'dorade', cat: 'entier', name: 'Dorade royale', brand: 'Marque G', unit: 'lb', u: 'lb', offers: [[2, 7.95]] },
+{ id: 'bar', cat: 'entier', name: 'Bar européen (loup de mer)', brand: 'Marque G', unit: 'lb', u: 'lb', offers: [[2, 8.15]] },
+{ id: 'vivaneau', cat: 'entier', name: 'Vivaneau rouge', brand: 'Marque G', unit: 'lb', u: 'lb', offers: [[2, 9.90]] },
+{ id: 'tilapia', cat: 'entier', name: 'Tilapia entier', brand: 'Marque S', unit: 'lb', u: 'lb', offers: [[2, 3.45]] },
+{ id: 'maquereau', cat: 'entier', name: 'Maquereau', brand: 'Marque H', unit: 'lb', u: 'lb', offers: [[2, 3.95]] },
+{ id: 'citrons', cat: 'legumes', name: 'Citrons', brand: 'Marque N', unit: 'caisse de 140', u: 'caisse', offers: [[5, 32.00]] },
+{ id: 'oignons', cat: 'legumes', name: 'Oignons espagnols', brand: 'Marque O', unit: 'sac de 50 lb', u: 'sac', offers: [[5, 27.50]] },
+{ id: 'tomates', cat: 'legumes', name: 'Tomates', brand: 'Marque O', unit: 'caisse de 25 lb', u: 'caisse', offers: [[5, 31.00]] },
+{ id: 'poivrons', cat: 'legumes', name: 'Poivrons verts', brand: 'Marque O', unit: 'caisse de 25 lb', u: 'caisse', offers: [[5, 36.50]] },
+{ id: 'wedges', cat: 'legumes', name: 'Pommes de terre en quartiers (wedges)', brand: 'Marque P', unit: 'caisse de 6 × 2,27 kg', u: 'caisse', offers: [[5, 41.50]] },
+{ id: 'riz', cat: 'epicerie', name: 'Riz basmati', brand: 'Marque J', unit: 'sac de 40 lb', u: 'sac', offers: [[3, 36.75]] },
+{ id: 'huile', cat: 'epicerie', name: 'Huile de canola', brand: 'Marque K', unit: 'contenant de 16 L', u: 'contenant', offers: [[3, 42.00]] },
+{ id: 'farine', cat: 'epicerie', name: 'Farine tout usage', brand: 'Marque K', unit: 'sac de 20 kg', u: 'sac', offers: [[3, 28.50]] },
+{ id: 'olives', cat: 'epicerie', name: 'Olives vertes', brand: 'Marque L', unit: 'seau de 4 L', u: 'seau', offers: [[3, 19.90]] },
+{ id: 'cajun', cat: 'epicerie', name: 'Assaisonnement cajun', brand: 'Marque L', unit: 'pot de 2 kg', u: 'pot', offers: [[3, 24.90]] },
+{ id: 'gazeuses', cat: 'epicerie', name: 'Boissons gazeuses en canettes', brand: 'Assorties', unit: 'caisse de 24 × 355 ml', u: 'caisse', tax: true, offers: [[3, 14.25]] },
+{ id: 'eau', cat: 'epicerie', name: 'Eau en bouteille 500 ml', brand: 'Marque T', unit: 'caisse de 24', u: 'caisse', offers: [[3, 5.99]] },
+{ id: 'contenants', cat: 'emballage', name: 'Contenants à emporter 9 × 9', brand: 'Marque M', unit: 'caisse de 200', u: 'caisse', offers: [[6, 58.00]] },
+{ id: 'sacs', cat: 'emballage', name: 'Sacs pour emporter', brand: 'Marque Q', unit: 'caisse de 500', u: 'caisse', offers: [[6, 44.00]] },
+{ id: 'serviettes', cat: 'emballage', name: 'Serviettes de table', brand: 'Marque Q', unit: 'caisse de 6 000', u: 'caisse', offers: [[6, 36.00]] },
+{ id: 'ustensiles', cat: 'emballage', name: 'Ensembles d’ustensiles emballés', brand: 'Marque R', unit: 'caisse de 250', u: 'caisse', offers: [[6, 31.50]] },
+{ id: 'gants', cat: 'emballage', name: 'Gants en nitrile', brand: 'Marque R', unit: 'boîte de 100', u: 'boîte', offers: [[6, 12.75]] },
+{ id: 'alu', cat: 'emballage', name: 'Papier d’aluminium 18 po', brand: 'Marque R', unit: 'rouleau de 500 pi', u: 'rouleau', offers: [[6, 39.50]] }
+];
+}
+locations() {
+return [{ id: 'sl', name: 'Rayan Saint-Laurent', short: 'Saint-Laurent', addr: '1114, boul. Marcel-Laurin', code: 'SL' }, { id: 'cdn', name: 'Rayan Côte-des-Neiges', short: 'Côte-des-Neiges', addr: '6080, ch. de la Côte-des-Neiges', code: 'CDN' }];
+}
+sidebarVals() {
+const st = this.state || {};
+const loc = st.loc || 'sl';
+const L = this.locations();
+const cur = L.find((x) => x.id === loc) || L[0];
+return {
+locEyebrow: 'Succursale · 1 sur ' + L.length, locName: cur.name, locAddr: cur.addr, locShort: cur.short, locFile: cur.name.replace(/ /g, '-').normalize('NFD').replace(/[\u0300-\u036f]/g, ''),
+locOpen: !!st.locOpen, locExpanded: st.locOpen ? 'true' : 'false',
+toggleLoc: () => this.setState({ locOpen: !st.locOpen }),
+locList: L.map((x) => ({ name: x.name, addr: x.addr, current: x.id === loc, sel: x.id === loc ? 'true' : 'false', bg: x.id === loc ? '#F5F3EF' : '#FFFFFF', pick: () => {; this.setState({ loc: x.id, locOpen: false }); } }))
+};
+}
+supName(n) {
+return ['', 'Can-Am', 'Miron', 'Multi-Plus', 'Mersea', 'Distribution Le Fruitier', 'Emballage Amiri'][n] || '';
+}
+supShort(n) {
+return ['', 'Can-Am', 'Miron', 'Multi-Plus', 'Mersea', 'Le Fruitier', 'Amiri'][n] || '';
+}
+supCode(n) {
+return ['', 'CA', 'MI', 'MP', 'ME', 'LF', 'EA'][n] || 'F';
+}
+money(n) {
+return n.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' $';
+}
+now() {
+const parts = new Intl.DateTimeFormat('fr-CA', { timeZone: 'America/Toronto', weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
+const g = (t) => (parts.find((p) => p.type === t) || {}).value || '';
+return { weekday: g('weekday'), day: g('day'), month: g('month'), h: parseInt(g('hour'), 10) || 0, m: parseInt(g('minute'), 10) || 0 };
+}
+dateText() {
+const t = this.now();
+return (t.weekday + ' ' + t.day + ' ' + t.month).replace(/^./, (c) => c.toUpperCase());
+}
+cutoff() {
+const t = this.now();
+const left = 21 * 60 - (t.h * 60 + t.m);
+return left > 0 ? 'Il reste ' + Math.floor(left / 60) + ' h ' + String(left % 60).padStart(2, '0') + ' min' : 'Date limite passée pour ce soir';
+}
+dayLabel(daysAgo) {
+const d = new Date(Date.now() - daysAgo * 86400000);
+const s = new Intl.DateTimeFormat('fr-CA', { timeZone: 'America/Toronto', weekday: 'short', day: 'numeric', month: 'short' }).format(d);
+return s.replace(/^./, (c) => c.toUpperCase());
+}
+orderNo(daysAgo) {
+const d = new Date(Date.now() - daysAgo * 86400000);
+const p = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto', year: '2-digit', month: '2-digit', day: '2-digit' }).format(d).replace(/-/g, '');
+return ((this.locSeed || 0) ? 'CDN-' : 'SL-') + p;
+}
+orderStatus(a) {
+return a === 1 ? 'pending' : (a % 9 === 4 ? 'gap' : 'ok');
+}
+invoices() {
+this._invC = this._invC || {};
+if (this._invC[this.locSeed]) return this._invC[this.locSeed];
+const out = [];
+this.orders(350).forEach((o) => {
+const by = {};
+o.lines.forEach((l) => { if (!by[l.s]) by[l.s] = []; by[l.s].push(l); });
+const status = this.orderStatus(o.daysAgo);
+Object.keys(by).map(Number).sort((a, b) => a - b).forEach((s, i) => {
+const sub = by[s].reduce((t, l) => t + l.total, 0);
+const taxable = by[s].filter((l) => l.p.cat === 'emballage' || l.p.tax).reduce((t, l) => t + l.total, 0);
+const tps = taxable * 0.05, tvq = taxable * 0.09975;
+out.push({ a: o.daysAgo, s, sub, tps, tvq, total: sub + tps + tvq, status: status === 'gap' && i > 0 ? 'ok' : status });
+});
+});
+this._invC[this.locSeed] = out;
+return out;
+}
+payments() {
+this._payC = this._payC || {};
+if (this._payC[this.locSeed]) return this._payC[this.locSeed];
+const TH = { 1: 8, 2: 8, 3: 15, 4: 8, 5: 8, 6: 15 }, PER = { 1: 7, 2: 7, 3: 14, 4: 7, 5: 7, 6: 14 };
+const groups = {};
+this.invoices().forEach((v) => {
+if (v.status === 'pending' || v.a < TH[v.s]) return;
+const g = Math.floor((v.a - TH[v.s]) / PER[v.s]);
+const k = v.s + ':' + g;
+if (!groups[k]) groups[k] = { s: v.s, a: TH[v.s] - 3 + g * PER[v.s], inv: [] };
+groups[k].inv.push(v);
+});
+const list = Object.keys(groups).map((k) => groups[k]).sort((x, y) => (y.a - x.a) || (x.s - y.s));
+const base = [1200, 3400, 5100, 7800][this.locSeed || 0];
+list.forEach((c, i) => { c.no = String(base + i); c.inv.sort((x, y) => y.a - x.a); c.amount = Math.round(c.inv.reduce((t, v) => t + v.total, 0) * 100) / 100; });
+list.reverse();
+const paidBy = {};
+list.forEach((c) => c.inv.forEach((v) => { paidBy[v.a + '-' + v.s] = c; }));
+this._payC[this.locSeed] = { list, paidBy, next: base + list.length };
+return this._payC[this.locSeed];
+}
+findPay(q, seeds, extra) {
+const norm = (t) => String(t).toUpperCase().replace(/[^0-9A-Z]/g, '');
+const k = norm(q);
+if (k.length < 3) return { hits: [], short: k.length > 0 };
+const keep = this.locSeed;
+const hits = [];
+seeds.forEach((ls) => {
+this.locSeed = ls;
+const P = this.payments();
+const add = (extra && extra[ls]) || [];
+const paidBy = Object.assign({}, P.paidBy);
+add.forEach((c) => c.inv.forEach((v) => { paidBy[v.a + '-' + v.s] = c; }));
+add.concat(P.list).forEach((c) => { const n = norm(c.no); if (n.indexOf(k) >= 0) hits.push({ kind: 'cheque', ls, c, exact: n === k }); });
+this.invoices().forEach((v) => { if (v.status === 'pending') return; const no = this.invoiceNo(v.s, v.a); const n = norm(no); if (n.indexOf(k) >= 0) hits.push({ kind: 'inv', ls, v, no, c: paidBy[v.a + '-' + v.s] || null, exact: n === k }); });
+});
+this.locSeed = keep;
+hits.sort((x, y) => (y.exact - x.exact) || (x.kind === y.kind ? 0 : (x.kind === 'cheque' ? -1 : 1)));
+return { hits, short: false };
+}
+invoiceNo(s, daysAgo) {
+const d = new Date(Date.now() - daysAgo * 86400000);
+const p = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto', month: '2-digit', day: '2-digit' }).format(d).replace(/-/g, '');
+return this.supCode(s) + '-' + (4000 + ((daysAgo * 37 + s * 101 + (this.locSeed || 0) * 1777) % 5000)) + '-' + p;
+}
+orders(days) {
+const P = this.catalog();
+const ls = this.locSeed || 0;
+const out = [];
+for (let a = 1; a <= days; a++) {
+let seed = a * 9301 + 49297 + ls * 7777;
+const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+const lines = [];
+P.forEach((p) => {
+if (rnd() < 0.30) {
+const big = p.u === 'lb';
+const qty0 = big ? 10 + Math.round(rnd() * 30) : 1 + Math.round(rnd() * 3);
+const qty = ls ? Math.max(1, Math.round(qty0 * 0.68)) : qty0;
+const best = p.offers.slice().sort((x, y) => x[1] - y[1])[0];
+lines.push({ p, qty, s: best[0], price: best[1], total: qty * best[1] });
+}
+});
+const total = lines.reduce((t, l) => t + l.total, 0);
+const sups = Array.from(new Set(lines.map((l) => l.s))).sort((x, y) => x - y);
+out.push({ daysAgo: a, lines, total, sups });
+}
+return out;
+}
+locs() {
+return [
+{ id: 'sle', name: 'Saint-Léonard', addr: '7210, boul. Langelier', owner: 'Siège Rayan', seed: 2, qty: 1.12, sales: 1.24, pay: 1.12, fixed: 1.1 },
+{ id: 'sl', name: 'Saint-Laurent', addr: '1114, boul. Marcel-Laurin', owner: 'Franchisé exemple A', seed: 0, qty: 1, sales: 1, pay: 1, fixed: 1 },
+{ id: 'cdn', name: 'Côte-des-Neiges', addr: '6080, ch. de la Côte-des-Neiges', owner: 'Franchisé exemple A', seed: 1, qty: 0.68, sales: 0.82, pay: 1, fixed: 1 },
+{ id: 'cv', name: 'Centre-ville', addr: '2079, rue Sainte-Catherine O.', owner: 'Franchisé exemple B', seed: 3, qty: 0.96, sales: 0.88, pay: 0.92, fixed: 1.32 }
+];
+}
+orderFor(L, a) {
+const P = this.catalog();
+let seed = a * 9301 + 49297 + L.seed * 7777;
+const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+const lines = [];
+P.forEach((p) => {
+if (rnd() < 0.30) {
+const big = p.u === 'lb';
+const qty0 = big ? 10 + Math.round(rnd() * 30) : 1 + Math.round(rnd() * 3);
+const qty = L.qty === 1 ? qty0 : Math.max(1, Math.round(qty0 * L.qty));
+const best = p.offers.slice().sort((x, y) => x[1] - y[1])[0];
+lines.push({ p, qty, s: best[0], price: best[1], total: qty * best[1] });
+}
+});
+return { daysAgo: a, lines, total: lines.reduce((t, l) => t + l.total, 0), sups: Array.from(new Set(lines.map((l) => l.s))) };
+}
+salesDays(days, L) {
+const W = [0.78, 0.82, 0.86, 0.95, 1.22, 1.38, 1.05];
+return Array.from({ length: days }, (_, i) => {
+const a = i + 1;
+const d = new Date(Date.now() - a * 86400000);
+const wd = (d.getDay() + 6) % 7;
+let seed = a * 7919 + 104729 + L.seed * 3331;
+const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+const sales = Math.round((3300 * L.sales * W[wd] * (0.9 + rnd() * 0.2)) * 100) / 100;
+rnd();
+const tx = Math.round(sales / (39 + rnd() * 8));
+return { a, sales, tx };
+});
+}
+payPerDay() {
+let tot = 0;
+for (let k = 1; k <= 6; k++) {
+let seed = (k + 3) * 4271 + 2 * 17;
+const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+tot += Math.round(14 * 975 * (0.94 + rnd() * 0.12) * 100) / 100;
+}
+return tot / (6 * 14);
+}
+stats(L, days) {
+const S = this.salesDays(days, L);
+const O = Array.from({ length: days }, (_, i) => this.orderFor(L, i + 1));
+const sales = S.reduce((t, s) => t + s.sales, 0), tx = S.reduce((t, s) => t + s.tx, 0);
+const buy = O.reduce((t, o) => t + o.total, 0);
+const pay = this.payPerDay() * L.pay * days;
+const fixed = 12789 * L.fixed * days / (365 / 12);
+const profit = sales - buy - pay - fixed;
+const gaps = O.filter((o) => this.orderStatus(o.daysAgo) === 'gap').length;
+const pend = O.filter((o) => this.orderStatus(o.daysAgo) === 'pending').reduce((t, o) => t + o.sups.length, 0);
+return { L, sales, tx, buy, pay, fixed, profit, food: buy / sales * 100, labour: pay / sales * 100, fixedP: fixed / sales * 100, margin: profit / sales * 100, avg: sales / tx, gaps, pend };
+}
+pct(n) {
+return n.toFixed(1).replace('.', ',') + ' %';
+}
+clock() {
+const t = this.now();
+return t.h + ' h ' + String(t.m).padStart(2, '0');
+}
+parseMoney(v) {
+const n = parseFloat(String(v == null ? '' : v).replace(/\s/g, '').replace('$', '').replace(',', '.'));
+return isNaN(n) ? NaN : n;
+}
+renderVals() {
+const st = this.state;
+const set = (o) => this.setState(o);
+const LS = this.locs();
+const ROLES = [['admin', 'Administrateur'], ['proprio', 'Propriétaire'], ['gerant', 'Gérant']];
+const RN = { admin: 'Administrateur', proprio: 'Propriétaire', gerant: 'Gérant' };
+const HELP = { admin: 'Voit et gère tout le réseau. Réserve ce rôle au siège.', proprio: 'Voit les chiffres complets de ses succursales, y compris coûts et salaires.', gerant: 'Passe la commande et confirme les livraisons. Ne voit pas les coûts ni les marges.' };
+const locName = (id) => (LS.find((L) => L.id === id) || {}).name || id;
+const accVals = (d, onSave) => ({
+roles: ROLES.map((r) => ({ label: r[1], active: d.role === r[0], inactive: d.role !== r[0], pick: () => set({ draft: Object.assign({}, d, { role: r[0], locs: r[0] === 'admin' ? LS.map((L) => L.id) : d.locs }), err: '' }) })),
+roleHelp: HELP[d.role],
+locs: LS.map((L) => { const on = d.locs.indexOf(L.id) >= 0; return { label: L.name, pressed: on ? 'true' : 'false', bg: on ? '#083549' : '#FFFFFF', fg: on ? '#FFFFFF' : '#083549', bd: on ? '#083549' : '#D5CEC4',
+toggle: () => set({ draft: Object.assign({}, d, { locs: on ? d.locs.filter((x) => x !== L.id) : d.locs.concat([L.id]) }), err: '' }) }; }),
+hasError: !!st.err, error: st.err,
+save: onSave, cancel: () => set({ edit: null, inviting: false, draft: null, err: '' })
+});
+const users = st.users.map((u) => {
+const editing = st.edit === u.id, confirming = st.confirm === u.id;
+const off = u.st === 'off', invited = u.st === 'invited';
+const saveAcc = () => {
+const d = st.draft;
+if (!d.locs.length) return set({ err: 'Choisis au moins une succursale.' });
+set({ users: st.users.map((x) => x.id === u.id ? Object.assign({}, x, { role: d.role, locs: LS.map((L) => L.id).filter((id) => d.locs.indexOf(id) >= 0) }) : x), edit: null, draft: null, err: '', flash: 'Accès de ' + u.name + ' mis à jour.' });
+};
+return {
+name: u.name, email: u.email, role: RN[u.role],
+locs: u.locs.length === LS.length ? 'Toutes (4)' : u.locs.map(locName).join(', '),
+last: invited ? 'Pas encore connecté' : u.last,
+status: off ? 'Désactivé' : (invited ? 'Invitation envoyée' : 'Actif'),
+stBg: off ? '#E9E6E1' : (invited ? '#FFF1D6' : '#DCEFE4'), stFg: off ? '#4A6372' : (invited ? '#7A4B00' : '#1F5C3F'),
+opacity: off ? '.6' : '1',
+isYou: !!u.you, canEdit: !u.you && !off, canReset: !u.you && !off && !st.reset[u.id], wasReset: !!st.reset[u.id] && !off,
+canDisable: !u.you && !off, canEnable: off,
+editing, confirming,
+editLabel: 'Modifier l’accès de ' + u.name, resetLabel: 'Réinitialiser le mot de passe de ' + u.name, disableLabel: 'Désactiver ' + u.name,
+edit: () => set({ edit: u.id, confirm: null, err: '', flash: '', draft: { role: u.role, locs: u.locs.slice() } }),
+acc: editing ? accVals(st.draft, saveAcc) : {},
+reset: () => set({ reset: Object.assign({}, st.reset, { [u.id]: true }), flash: 'Un lien pour choisir un nouveau mot de passe est envoyé à ' + u.name + '.' }),
+askDisable: () => set({ confirm: u.id, edit: null, flash: '' }), cancelDisable: () => set({ confirm: null }),
+confirmTitle: 'Désactiver le compte de ' + u.name + ' ?',
+doDisable: () => set({ users: st.users.map((x) => x.id === u.id ? Object.assign({}, x, { st: 'off' }) : x), confirm: null, flash: 'Le compte de ' + u.name + ' est désactivé.' }),
+enable: () => set({ users: st.users.map((x) => x.id === u.id ? Object.assign({}, x, { st: 'active' }) : x), flash: 'Le compte de ' + u.name + ' est réactivé.' })
+};
+});
+const inv = st.inviting ? (() => {
+const d = st.draft;
+const upd = (k) => (e) => set({ draft: Object.assign({}, d, { [k]: e && e.target ? e.target.value : '' }), err: '' });
+const save = () => {
+const name = String(d.name).trim(), email = String(d.email).trim();
+if (!name) return set({ err: 'Ajoute le nom de la personne.' });
+if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return set({ err: 'Ajoute un courriel valide : l’invitation y sera envoyée.' });
+if (st.users.some((u) => u.email.toLowerCase() === email.toLowerCase())) return set({ err: 'Ce courriel a déjà un compte.' });
+if (!d.locs.length) return set({ err: 'Choisis au moins une succursale.' });
+const id = Math.max.apply(null, st.users.map((u) => u.id)) + 1;
+set({ users: st.users.concat([{ id, name, email, role: d.role, locs: LS.map((L) => L.id).filter((x) => d.locs.indexOf(x) >= 0), last: '', st: 'invited' }]), inviting: false, draft: null, err: '', flash: 'Invitation envoyée à ' + email + '.' });
+};
+return Object.assign(accVals(d, save), { name: d.name, email: d.email, setName: upd('name'), setEmail: upd('email') });
+})() : {};
+return {
+dateText: this.dateText(),
+startInvite: () => set({ inviting: true, edit: null, confirm: null, err: '', flash: '', draft: { name: '', email: '', role: 'gerant', locs: [] } }),
+inviting: !!st.inviting, inv,
+hasFlash: !!st.flash, flash: st.flash,
+locRows: LS.map((L) => { const p = st.users.filter((u) => u.st !== 'off' && u.role !== 'admin' && u.locs.indexOf(L.id) >= 0); return { name: 'Rayan ' + L.name, addr: L.addr, people: p.length ? p.map((u) => u.name + ' (' + RN[u.role].toLowerCase() + ')').join(', ') : 'Aucun compte', openLabel: 'Voir l’espace de ' + L.name + ' comme le franchisé' }; }),
+users
+};
+}
+}
+</script>
+</body>
+</html>

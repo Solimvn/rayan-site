@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rayan — Accueil</title>
+<link rel="icon" type="image/png" href="assets/fishmark-navy.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Fourth Ultra';src:url(assets/fourth-ultra.otf) format('opentype');font-display:swap}
+@font-face{font-family:'Rayan Times';src:url(assets/times-new-roman.ttf) format('truetype');font-display:swap}
+body{margin:0;background:#FFFFFF}
+a{color:inherit;text-decoration:none}a:hover{opacity:.85}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer}
+.menu-btn,.m-bar{display:none}
+@media (min-width:961px){.m-drawer{display:none !important}}
+@media (max-width:960px){.nav-desk{display:none !important}.menu-btn{display:inline-flex}}
+@media (max-width:700px){.m-bar{display:flex}.hdr-cta{display:none}.hero-ctrl{display:none}.hero-in{padding-top:36px!important;padding-bottom:36px!important}.hero{min-height:550px!important}}
+@keyframes rl-swim{0%{transform:translateX(-70px) rotate(-6deg);opacity:0}40%{opacity:1}70%{transform:translateX(6px) rotate(2deg)}100%{transform:translateX(0) rotate(0);opacity:1}}
+@keyframes rl-bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(-2deg)}}
+@keyframes rl-rise{0%{opacity:0;transform:translateY(16px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes rl-fill{from{width:0}to{width:100%}}
+@keyframes rl-out{to{opacity:0;visibility:hidden}}
+.rl-loader{position:fixed;inset:0;z-index:9999;background:#083549;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+.rl-loader.rl-done{animation:rl-out .5s ease forwards}
+.rl-fishwrap{animation:rl-swim .9s cubic-bezier(.2,.8,.2,1) both}
+.rl-fish{width:150px;height:auto;animation:rl-bob 1.6s ease-in-out .9s infinite}
+.rl-word{width:180px;height:auto;animation:rl-rise .6s ease .45s both}
+.rl-track{width:140px;height:3px;border-radius:3px;background:#2B5266;overflow:hidden;animation:rl-rise .4s ease .6s both}
+.rl-fill{height:100%;background:#C9897F;animation:rl-fill 1.2s ease .6s both}
+@media (prefers-reduced-motion:reduce){.rl-fishwrap,.rl-fish,.rl-word,.rl-track,.rl-fill{animation:none}}
+</style>
+<style>[id]{scroll-margin-top:90px}</style>
+<script src="js/rayan.js"></script>
+</head>
+<body>
+<div id="page"></div>
+<template id="page-template">
+
+<div style="font-family: 'Bicyclette', 'Outfit', system-ui, sans-serif; color: #083549; background: #FFFFFF; overflow-x: clip">
+<sc-if value="{{ loaderOn }}" hint-placeholder-val="{{ false }}">
+<div class="{{ loaderClass }}" role="status" aria-live="polite" aria-label="Chargement de Rayan">
+<div class="rl-fishwrap"><img class="rl-fish" src="assets/loader-fish-white.png" alt=""></div>
+<img class="rl-word" src="assets/loader-word-white.png" alt="Rayan">
+<div class="rl-track"><div class="rl-fill"></div></div>
+</div>
+</sc-if>
+
+
+<!-- Holiday announcement -->
+<a href="#fetes" onClick="{{ jump.fetes }}" style="display: block; background: #9A5B56; color: #FFFFFF; text-align: center; padding: 10px clamp(20px, 4vw, 48px); font-size: 15px; font-weight: 600">
+<span style="display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5"/></svg><strong>Temps des Fêtes :</strong> commande ton traiteur avant le 22 décembre (Saint-Léonard et Saint-Laurent) <span style="text-decoration: underline">En savoir plus →</span></span>
+</a>
+
+<!-- Top strip -->
+<div style="background: #062A3A; color: #EEEBE6; font-size: 13px; letter-spacing: .04em">
+<div style="max-width: 1320px; margin: 0 auto; padding: 9px clamp(20px, 4vw, 48px); display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: space-between; align-items: center">
+<span>4 adresses à Montréal · Ouvert 7 jours sur 7</span>
+<span style="display: flex; gap: 12px"><a href="#" style="font-weight: 700; color: #FFFFFF">FR</a><span aria-hidden="true" style="color: #A5B9C5">|</span><a href="#" style="color: #A5B9C5">EN</a></span>
+</div>
+</div>
+
+<!-- Sticky header -->
+<header style="position: sticky; top: 0; z-index: 30; background: rgba(255, 255, 255, .97); border-bottom: 1px solid #EEEBE6">
+<div style="max-width: 1320px; margin: 0 auto; padding: 14px clamp(20px, 4vw, 48px); display: flex; gap: 24px; align-items: center; justify-content: space-between">
+<a href="#" aria-label="Rayan — accueil"><img src="assets/lockup-navy.png" alt="Rayan Poissonnerie &amp; Restaurant" style="height: 42px; width: auto"></a>
+<nav class="nav-desk" aria-label="Navigation principale" style="display: flex; gap: 28px; font-size: 16px; font-weight: 500">
+<a href="#boil" onClick="{{ jump.boil }}" style="display: flex; align-items: center; gap: 6px">Seafood Boil <span style="font-size: 11px; font-weight: 700; letter-spacing: .06em; background: #A76560; color: #FFFFFF; padding: 3px 7px; border-radius: 999px">NOUVEAU</span></a>
+<a href="menu.html">Menu</a><a href="menu.html#comptoir">Poissonnerie</a><a href="adresses.html">Adresses</a><a href="traiteur.html">Traiteur</a>
+</nav>
+<div style="display: flex; gap: 10px; align-items: center">
+<a class="hdr-cta" href="adresses.html#trouver" style="padding: 12px 20px; border: 1.5px solid #083549; border-radius: 999px; font-weight: 600; font-size: 15px">Réserver</a>
+<a class="hdr-cta" href="adresses.html#trouver" style="padding: 12px 22px; background: #9A5B56; color: #FFFFFF; border-radius: 999px; font-weight: 600; font-size: 15px">Commander</a>
+<button class="menu-btn" type="button" onClick="{{ toggleMenu }}" aria-expanded="{{ menuExpanded }}" aria-controls="menu-mobile" aria-label="{{ menuLabel }}" style="width: 46px; height: 46px; border-radius: 999px; border: 1.5px solid #083549; background: #FFFFFF; color: #083549; align-items: center; justify-content: center"><sc-if value="{{ menuClosed }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></sc-if><sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></sc-if></button>
+</div>
+</div>
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+<div class="m-drawer" id="menu-mobile" style="border-top: 1px solid #EEEBE6; background: #FFFFFF; max-height: calc(100vh - 74px); overflow-y: auto">
+<nav aria-label="Navigation mobile" style="max-width: 1320px; margin: 0 auto; padding: 4px clamp(20px, 4vw, 48px) 28px; display: flex; flex-direction: column">
+<a href="#boil" onClick="{{ mjump.boil }}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; border-bottom: 1px solid #EEEBE6; font-size: 20px; font-weight: 600"><span>Seafood Boil <span style="font-size: 11px; font-weight: 700; letter-spacing: .06em; background: #A76560; color: #FFFFFF; padding: 3px 7px; border-radius: 999px; vertical-align: middle">NOUVEAU</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+<a href="menu.html" onClick="{{ closeMenu }}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; border-bottom: 1px solid #EEEBE6; font-size: 20px; font-weight: 600"><span>Menu</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+<a href="menu.html#comptoir" onClick="{{ closeMenu }}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; border-bottom: 1px solid #EEEBE6; font-size: 20px; font-weight: 600"><span>Poissonnerie</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+<a href="adresses.html" onClick="{{ closeMenu }}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; border-bottom: 1px solid #EEEBE6; font-size: 20px; font-weight: 600"><span>Adresses</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+<a href="traiteur.html" onClick="{{ closeMenu }}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; border-bottom: 1px solid #EEEBE6; font-size: 20px; font-weight: 600"><span>Traiteur</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+<a href="carrieres.html" onClick="{{ closeMenu }}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; border-bottom: 1px solid #EEEBE6; font-size: 20px; font-weight: 600"><span>Carrières</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 22px"><a href="adresses.html#trouver" onClick="{{ closeMenu }}" style="text-align: center; padding: 14px 12px; border: 1.5px solid #083549; border-radius: 999px; font-weight: 700; font-size: 16px">Réserver</a><a href="adresses.html#trouver" onClick="{{ closeMenu }}" style="text-align: center; padding: 14px 12px; background: #9A5B56; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 16px">Commander</a></div>
+<p style="margin: 18px 0 0; font-size: 14px; color: #4A6372; text-align: center">4 adresses à Montréal · Ouvert 7 jours sur 7</p>
+</nav>
+</div>
+</sc-if>
+</header>
+
+<!-- Hero: full-bleed promo carousel -->
+<section class="hero" aria-roledescription="carrousel" aria-label="À la une" style="position: relative; min-height: clamp(620px, 82vh, 820px); display: flex; align-items: center; overflow: hidden; background: #083549">
+<sc-if value="{{ isS0 }}" hint-placeholder-val="{{ true }}"><img src="assets/table-grilled-fish.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%"></sc-if>
+<sc-if value="{{ isS1 }}" hint-placeholder-val="{{ false }}"><img src="assets/seafood-boil.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 48%"></sc-if>
+<sc-if value="{{ isS2 }}" hint-placeholder-val="{{ false }}"><img src="assets/lobster-held.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 45%"></sc-if>
+<sc-if value="{{ isS3 }}" hint-placeholder-val="{{ false }}"><img src="assets/feast-overhead.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></sc-if>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6, 42, 58, .92) 0%, rgba(6, 42, 58, .72) 42%, rgba(6, 42, 58, .15) 78%, rgba(6, 42, 58, .05) 100%)"></div>
+<div class="hero-in" style="position: relative; width: 100%; max-width: 1320px; margin: 0 auto; padding: 72px clamp(20px, 4vw, 48px) 120px; box-sizing: border-box; color: #FFFFFF">
+<div style="max-width: 660px; display: flex; flex-direction: column; gap: 24px">
+<sc-if value="{{ isS0 }}" hint-placeholder-val="{{ true }}">
+<span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; letter-spacing: .14em; background: #FFFFFF; color: #083549; padding: 8px 14px; border-radius: 999px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9A5B56" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5"/></svg>TEMPS DES FÊTES · TRAITEUR</span>
+<h2 style="margin: 0; font-family: 'Fourth Ultra', 'Outfit', cursive; font-weight: 400; font-size: clamp(56px, 7vw, 108px); line-height: .98">Tes Fêtes, on s'en occupe.</h2>
+<p style="margin: 0; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.55; max-width: 560px; color: #EEEBE6">Commande ton festin de la mer pour les Fêtes avant le 22 décembre, à Saint-Léonard ou Saint-Laurent. On fait tout le travail, tu profites de tes proches.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 6px">
+<a href="traiteur.html#soumission" style="padding: 18px 30px; background: #9A5B56; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 17px">Commander pour les Fêtes</a>
+<a href="#fetes" onClick="{{ jump.fetes }}" style="padding: 18px 30px; background: #FFFFFF; color: #083549; border-radius: 999px; font-weight: 700; font-size: 17px">Horaire des Fêtes</a>
+</div>
+</sc-if>
+<sc-if value="{{ isS1 }}" hint-placeholder-val="{{ false }}">
+<span style="align-self: flex-start; font-size: 14px; font-weight: 700; letter-spacing: .14em; background: #A76560; color: #FFFFFF; padding: 8px 14px; border-radius: 999px">NOUVEAU · LE SEAFOOD BOIL AU POIDS</span>
+<h1 style="margin: 0; font-family: 'Fourth Ultra', 'Outfit', cursive; font-weight: 400; font-size: clamp(56px, 7vw, 108px); line-height: .98">Mets tes mains dedans.</h1>
+<p style="margin: 0; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.55; max-width: 540px; color: #EEEBE6">Choisis tes fruits de mer et la quantité que tu veux, on les pèse pour toi. Sauce cajun douce ou épicée, à partager entre amis.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 6px">
+<a href="adresses.html#trouver" style="padding: 18px 30px; background: #9A5B56; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 17px">Commander un boil</a>
+<a href="adresses.html#trouver" style="padding: 18px 30px; background: #FFFFFF; color: #083549; border-radius: 999px; font-weight: 700; font-size: 17px">Réserver une table</a>
+</div>
+</sc-if>
+<sc-if value="{{ isS2 }}" hint-placeholder-val="{{ false }}">
+<span style="align-self: flex-start; font-size: 14px; font-weight: 700; letter-spacing: .14em; background: #FFFFFF; color: #083549; padding: 8px 14px; border-radius: 999px">LE CONCEPT RAYAN · DEPUIS 2006</span>
+<h2 style="margin: 0; font-family: 'Fourth Ultra', 'Outfit', cursive; font-weight: 400; font-size: clamp(56px, 7vw, 108px); line-height: .98">Choisis ton poisson.</h2>
+<p style="margin: 0; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.55; max-width: 540px; color: #EEEBE6">Comme dans les marchés d'Égypte : choisi sur glace, payé au poids, puis grillé, sauté ou frit.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 6px">
+<a href="adresses.html#trouver" style="padding: 18px 30px; background: #9A5B56; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 17px">Réserver une table</a>
+<a href="menu.html#comptoir" style="padding: 18px 30px; background: #FFFFFF; color: #083549; border-radius: 999px; font-weight: 700; font-size: 17px">Voir le comptoir</a>
+</div>
+</sc-if>
+<sc-if value="{{ isS3 }}" hint-placeholder-val="{{ false }}">
+<span style="align-self: flex-start; font-size: 14px; font-weight: 700; letter-spacing: .14em; background: #FFFFFF; color: #083549; padding: 8px 14px; border-radius: 999px">TRAITEUR &amp; ÉVÉNEMENTS</span>
+<h2 style="margin: 0; font-family: 'Fourth Ultra', 'Outfit', cursive; font-weight: 400; font-size: clamp(56px, 7vw, 108px); line-height: .98">Un festin pour ta gang.</h2>
+<p style="margin: 0; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.55; max-width: 540px; color: #EEEBE6">Plateaux de poissons et fruits de mer pour 20 personnes et plus, sur commande 24 h à l'avance.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 6px">
+<a href="traiteur.html#soumission" style="padding: 18px 30px; background: #9A5B56; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 17px">Demander une soumission</a>
+<a href="#adresses" onClick="{{ jump.adresses }}" style="padding: 18px 30px; background: #FFFFFF; color: #083549; border-radius: 999px; font-weight: 700; font-size: 17px">Nous contacter</a>
+</div>
+</sc-if>
+</div>
+</div>
+<!-- carousel controls -->
+<div style="position: absolute; left: 0; right: 0; bottom: 96px">
+<div style="max-width: 1320px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); display: flex; align-items: center; gap: 18px; color: #FFFFFF">
+<div style="display: flex; gap: 8px">
+<sc-for list="{{ dots }}" as="d" hint-placeholder-count="3">
+<sc-if value="{{ d.active }}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="{{ d.label }}" aria-current="true" onClick="{{ d.go }}" style="width: 40px; height: 8px; border: 0; border-radius: 999px; background: #FFFFFF; padding: 0"></button></sc-if>
+<sc-if value="{{ d.idle }}" hint-placeholder-val="{{ true }}"><button type="button" aria-label="{{ d.label }}" onClick="{{ d.go }}" style="width: 16px; height: 8px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, .45); padding: 0"></button></sc-if>
+</sc-for>
+</div>
+<div class="hero-ctrl" style="display: flex; gap: 8px">
+<button type="button" aria-label="Diapositive précédente" onClick="{{ prev }}" style="width: 44px; height: 44px; border-radius: 999px; border: 1.5px solid rgba(255, 255, 255, .7); background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+<button type="button" aria-label="Diapositive suivante" onClick="{{ next }}" style="width: 44px; height: 44px; border-radius: 999px; border: 1.5px solid rgba(255, 255, 255, .7); background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Quick actions (overlap hero) -->
+<section style="position: relative; z-index: 2; margin-top: -64px; padding: 0 clamp(20px, 4vw, 48px)">
+<div style="max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px">
+<a href="adresses.html#trouver" style="background: #FFFFFF; border-radius: 14px; padding: 24px 26px; display: flex; gap: 18px; align-items: center; box-shadow: 0 10px 30px rgba(6, 42, 58, .14)">
+<span style="flex: none; width: 52px; height: 52px; border-radius: 999px; background: #F3E6E4; color: #9A5B56; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 19px">Commander en ligne</strong><span style="font-size: 15px; color: #4A5D68">Livraison ou pour emporter</span></span>
+<span aria-hidden="true" style="font-size: 22px">→</span>
+</a>
+<a href="adresses.html#trouver" style="background: #FFFFFF; border-radius: 14px; padding: 24px 26px; display: flex; gap: 18px; align-items: center; box-shadow: 0 10px 30px rgba(6, 42, 58, .14)">
+<span style="flex: none; width: 52px; height: 52px; border-radius: 999px; background: #E4ECF0; color: #083549; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 19px">Réserver une table</strong><span style="font-size: 15px; color: #4A5D68">En ligne ou par téléphone</span></span>
+<span aria-hidden="true" style="font-size: 22px">→</span>
+</a>
+<a href="#adresses" onClick="{{ jump.adresses }}" style="background: #FFFFFF; border-radius: 14px; padding: 24px 26px; display: flex; gap: 18px; align-items: center; box-shadow: 0 10px 30px rgba(6, 42, 58, .14)">
+<span style="flex: none; width: 52px; height: 52px; border-radius: 999px; background: #EEEBE6; color: #083549; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 19px">Nos 4 adresses</strong><span style="font-size: 15px; color: #4A5D68">Ouvert 7 jours sur 7</span></span>
+<span aria-hidden="true" style="font-size: 22px">→</span>
+</a>
+</div>
+</section>
+
+<!-- Holiday season -->
+<section id="fetes" style="position: relative; overflow: hidden; margin-top: clamp(56px, 6vw, 88px); background: #083549; color: #EEEBE6; padding: clamp(64px, 7vw, 96px) clamp(20px, 4vw, 48px)">
+<svg width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" style="position: absolute; right: 6%; top: 40px; opacity: .12"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5M4.5 9.5L3 7l3-.8M19.5 14.5L21 17l-3 .8M19.5 9.5L21 7l-3-.8M4.5 14.5L3 17l3 .8"/></svg><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" style="position: absolute; right: 22%; top: 120px; opacity: .1"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5M4.5 9.5L3 7l3-.8M19.5 14.5L21 17l-3 .8M19.5 9.5L21 7l-3-.8M4.5 14.5L3 17l3 .8"/></svg><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" style="position: absolute; left: 4%; bottom: 40px; opacity: .1"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5M4.5 9.5L3 7l3-.8M19.5 14.5L21 17l-3 .8M19.5 9.5L21 7l-3-.8M4.5 14.5L3 17l3 .8"/></svg><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" style="position: absolute; left: 30%; top: 36px; opacity: .08"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5M4.5 9.5L3 7l3-.8M19.5 14.5L21 17l-3 .8M19.5 9.5L21 7l-3-.8M4.5 14.5L3 17l3 .8"/></svg><svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" style="position: absolute; right: -30px; bottom: -20px; opacity: .08"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5M4.5 9.5L3 7l3-.8M19.5 14.5L21 17l-3 .8M19.5 9.5L21 7l-3-.8M4.5 14.5L3 17l3 .8"/></svg>
+<div style="position: relative; max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: flex-end; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: .16em; color: #C9897F">TEMPS DES FÊTES</span>
+<h2 style="margin: 0; font-family: 'Fourth Ultra', cursive; font-weight: 400; font-size: clamp(48px, 5.4vw, 84px); line-height: 1; color: #FFFFFF">Planifie d'avance, on fait le reste.</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6">C'est notre période la plus occupée de l'année. Commande tôt et on s'occupe de tout le travail, pour que tu profites pleinement du temps avec tes proches.</p>
+</div>
+<sc-if value="{{ fetesOpen }}" hint-placeholder-val="{{ true }}"><span style="display: inline-flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 800; background: #FFFFFF; color: #9A5B56; padding: 12px 18px; border-radius: 999px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>{{ daysText }}</span></sc-if>
+<sc-if value="{{ fetesClosed }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 800; background: #FFFFFF; color: #083549; padding: 12px 18px; border-radius: 999px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Les commandes des Fêtes sont terminées. Merci !</span></sc-if>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px">
+<article style="background: #9A5B56; color: #FFFFFF; border-radius: 20px; padding: clamp(26px, 3vw, 36px); display: flex; flex-direction: column; gap: 16px">
+<span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; letter-spacing: .1em; background: #FFFFFF; color: #9A5B56; padding: 7px 12px; border-radius: 999px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>DATE LIMITE : 22 DÉCEMBRE</span>
+<h3 style="margin: 0; font-size: 30px; line-height: 1.1; font-weight: 800">Traiteur des Fêtes</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #F6ECEA">Plateaux à partager, Seafood Boil ou assiettes individuelles pour ton réveillon et tes rassemblements. Nos poissonniers établissent les quantités selon ton groupe.</p>
+<div style="display: flex; flex-direction: column; gap: 6px; background: rgba(255, 255, 255, .12); border-radius: 12px; padding: 14px 16px">
+<strong style="font-size: 15px">Commandes des Fêtes disponibles à :</strong>
+<span style="font-size: 16px">Saint-Léonard · Saint-Laurent</span>
+</div>
+<a href="traiteur.html#soumission" style="align-self: flex-start; margin-top: auto; padding: 16px 28px; background: #FFFFFF; color: #9A5B56; border-radius: 999px; font-weight: 700; font-size: 16px">Commander pour les Fêtes</a>
+</article>
+<article style="background: rgba(255, 255, 255, .07); border: 1px solid rgba(165, 185, 197, .35); border-radius: 20px; padding: clamp(26px, 3vw, 36px); display: flex; flex-direction: column; gap: 16px">
+<span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; letter-spacing: .1em; background: #E3EFE5; color: #1F5A35; padding: 7px 12px; border-radius: 999px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 999px; background: #2E8B4E"></span>HORAIRE HABITUEL</span>
+<h3 style="margin: 0; font-size: 30px; line-height: 1.1; font-weight: 800; color: #FFFFFF">En restaurant pendant les Fêtes</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.6">Côte-des-Neiges, Centre-ville et Saint-Laurent restent ouverts selon l'horaire habituel.</p>
+<p style="margin: 0; display: flex; gap: 10px; align-items: flex-start; font-size: 16px; line-height: 1.55; background: rgba(255, 255, 255, .08); border-radius: 12px; padding: 14px 16px"><span style="flex: none; color: #F0C2B8"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span>Période très achalandée : les commandes faites sur place peuvent prendre plus de temps qu'à l'habitude. Pense à planifier d'avance !</span></p>
+<p style="margin: 0; font-size: 15px; color: #A5B9C5">Saint-Léonard : commandes traiteur des Fêtes seulement.</p>
+<a href="adresses.html" style="align-self: flex-start; margin-top: auto; padding: 15px 26px; border: 1.5px solid #FFFFFF; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 16px">Voir nos adresses</a>
+</article>
+</div>
+</div>
+</section>
+
+<!-- Seafood Boil -->
+<section id="boil" style="position: relative; overflow: hidden; background: #94544F; color: #FFFFFF; padding: clamp(72px, 8vw, 112px) clamp(20px, 4vw, 48px)">
+<img src="assets/wave-white.svg" alt="" aria-hidden="true" style="position: absolute; right: -80px; top: -30px; width: 560px; opacity: .14">
+<div style="position: relative; max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 56px 72px; align-items: center">
+<div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 22px">
+<span style="align-self: flex-start; font-size: 13px; font-weight: 700; letter-spacing: .16em; background: #FFFFFF; color: #94544F; padding: 7px 13px; border-radius: 999px">NOUVEAU CHEZ RAYAN</span>
+<h2 style="margin: 0; font-family: 'Fourth Ultra', 'Outfit', cursive; font-weight: 400; font-size: clamp(56px, 6vw, 96px); line-height: .98">Le Seafood Boil</h2>
+<p style="margin: 0; font-size: clamp(20px, 1.8vw, 26px); font-weight: 700; line-height: 1.3">Les mains dedans. La gang autour.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; max-width: 540px; color: #F6ECEA">Le concept Rayan, version boil. Comme au comptoir à poisson, c'est toi qui choisis : tes fruits de mer, ta quantité, ta sauce. On pèse, on cuit, tu partages.</p>
+<div style="display: flex; gap: 16px; align-items: flex-start; border: 1.5px solid #FFFFFF; border-radius: 14px; padding: 18px 20px">
+<span style="flex: none; width: 72px; height: 72px; border-radius: 999px; background: #FFFFFF; color: #94544F; display: flex; align-items: center; justify-content: center"><svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 8v30M15 40h18M10 14h28"/><circle cx="24" cy="8" r="2"/><path d="M10 14l-5 12M10 14l5 12M38 14l-5 12M38 14l5 12"/><path d="M5 26c0 3 2.5 5 5 5s5-2 5-5zM33 26c0 3 2.5 5 5 5s5-2 5-5z"/></svg></span>
+<span style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 19px">Une première : le seafood boil au poids</strong><span style="font-size: 16px; line-height: 1.5; color: #F6ECEA">Tu choisis tes fruits de mer et la quantité que tu veux, on les pèse pour toi. Tu paies exactement ce que tu choisis, au prix du marché.</span></span>
+</div>
+<ol style="list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px">
+<li style="background: rgba(255, 255, 255, .12); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<span style="font-weight: 700; font-size: 18px">1 · Choisis tes fruits de mer et ta quantité <span style="font-weight: 500; font-size: 15px; color: #F6ECEA">— pesés pour toi</span></span>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); gap: 16px 12px; text-align: center">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px"><span style="width: 100px; height: 100px; border-radius: 999px; background: #FFFFFF; color: #94544F; display: flex; align-items: center; justify-content: center"><svg width="62" height="62" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M34 12c-8-4-21 1-22 13-.7 8 5 14 12 14 4.5 0 8-2.5 8-6.5"/><path d="M32 32.5c0-3.5-2.5-5.5-5.5-5"/><path d="M26.5 27.5l-4-3.5M26.5 27.5l-5 1.5"/><path d="M17 16.5l3.5 4.5M13 24h6M14.5 31.5l5-3"/><path d="M34 12c3-3 7-5 11-5M35 14c3-1 6-1 9 0"/><circle cx="30.5" cy="14.5" r="1"/></svg></span><span style="font-size: 16px; font-weight: 700; line-height: 1.25">Crevettes</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px"><span style="width: 100px; height: 100px; border-radius: 999px; background: #FFFFFF; color: #94544F; display: flex; align-items: center; justify-content: center"><svg width="62" height="62" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 38c-2-6 4-18 14-25 6-4 13-5 14 0 1 5-4 13-12 20-6 5-14 9-16 5z"/><path d="M12 35c6-8 13-15 22-20"/><path d="M15 37c6-5 13-11 19-17M13 31c4-6 10-12 17-17"/></svg></span><span style="font-size: 16px; font-weight: 700; line-height: 1.25">Moules</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px"><span style="width: 100px; height: 100px; border-radius: 999px; background: #FFFFFF; color: #94544F; display: flex; align-items: center; justify-content: center"><svg width="62" height="62" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6h18c0 8-1 16-3 22H18c-2-6-3-14-3-22z"/><path d="M15.5 12h17M16.5 18h15M17.5 23.5h13"/><path d="M18 28l-6 12 8-3 4 5 4-5 8 3-6-12"/><path d="M24 28v13"/></svg></span><span style="font-size: 16px; font-weight: 700; line-height: 1.25">Queue de homard</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px"><span style="width: 100px; height: 100px; border-radius: 999px; background: #FFFFFF; color: #94544F; display: flex; align-items: center; justify-content: center"><svg width="62" height="62" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="24" cy="28" rx="11" ry="7"/><path d="M20 21v-3M28 21v-3"/><circle cx="20" cy="17" r="1"/><circle cx="28" cy="17" r="1"/><path d="M13 26c-4-2-6-6-5-10 2 1 4 1 5 0 0 3 1 5 3 6M35 26c4-2 6-6 5-10-2 1-4 1-5 0 0 3-1 5-3 6"/><path d="M14 30l-6 3M14 33l-5 5M34 30l6 3M34 33l5 5M18 34.5l-3 6M30 34.5l3 6"/></svg></span><span style="font-size: 16px; font-weight: 700; line-height: 1.25">Crabe des neiges</span></div>
+</div>
+</li>
+<li style="background: rgba(255, 255, 255, .12); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-weight: 700; font-size: 18px">2 · Choisis ta sauce</span>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 10px">
+<div style="background: #FFFFFF; color: #083549; border-radius: 12px; padding: 14px 16px; display: flex; align-items: center; gap: 12px"><span style="display: flex; color: #94544F"><svg width="36" height="36" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 36c10 1 20-6 22-17 1-3-3-4-4-1-2 7-8 12-17 13-3 .5-4 4-1 5z"/><path d="M32 18c1-3 3-5 6-6"/></svg></span><span style="display: flex; flex-direction: column"><strong style="font-size: 17px">Cajun doux</strong></span></div>
+<div style="background: #FFFFFF; color: #083549; border-radius: 12px; padding: 14px 16px; display: flex; align-items: center; gap: 12px"><span style="display: flex; color: #94544F"><svg width="36" height="36" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 36c10 1 20-6 22-17 1-3-3-4-4-1-2 7-8 12-17 13-3 .5-4 4-1 5z"/><path d="M32 18c1-3 3-5 6-6"/></svg><svg width="36" height="36" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 36c10 1 20-6 22-17 1-3-3-4-4-1-2 7-8 12-17 13-3 .5-4 4-1 5z"/><path d="M32 18c1-3 3-5 6-6"/></svg><svg width="36" height="36" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 36c10 1 20-6 22-17 1-3-3-4-4-1-2 7-8 12-17 13-3 .5-4 4-1 5z"/><path d="M32 18c1-3 3-5 6-6"/></svg></span><span style="display: flex; flex-direction: column"><strong style="font-size: 17px">Cajun épicé</strong></span></div>
+</div>
+</li>
+<li style="background: rgba(255, 255, 255, .12); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<span style="font-weight: 700; font-size: 18px">3 · Choisis ton accompagnement <span style="font-weight: 500; font-size: 15px; color: #F6ECEA">— cuit directement dans le boil</span></span>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); gap: 16px 12px; text-align: center">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px"><span style="width: 100px; height: 100px; border-radius: 999px; background: #FFFFFF; color: #94544F; display: flex; align-items: center; justify-content: center"><svg width="62" height="62" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6c4 0 6 6 6 14s-2 16-6 16-6-8-6-16 2-14 6-14z"/><path d="M19 14h10M18.5 20h11M18.5 26h11M19.5 31h9M24 7v28"/><path d="M18 22c-4 4-6 10-4 20 4-2 7-6 9-9M30 22c4 4 6 10 4 20-4-2-7-6-9-9"/></svg></span><span style="font-size: 16px; font-weight: 700; line-height: 1.25">Maïs</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px"><span style="width: 100px; height: 100px; border-radius: 999px; background: #FFFFFF; color: #94544F; display: flex; align-items: center; justify-content: center"><svg width="62" height="62" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 26c0-9 8-15 16-14s13 7 12 14-7 12-15 12-13-4-13-12z"/><circle cx="18.5" cy="22.5" r="1"/><circle cx="27.5" cy="19.5" r="1"/><circle cx="31" cy="29" r="1"/><circle cx="21.5" cy="31" r="1"/></svg></span><span style="font-size: 16px; font-weight: 700; line-height: 1.25">Pommes de terre</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px"><span style="width: 100px; height: 100px; border-radius: 999px; background: #FFFFFF; color: #94544F; display: flex; align-items: center; justify-content: center"><svg width="68" height="68" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(-4 6) scale(.75)" stroke-width="2.6"><path d="M24 6c4 0 6 6 6 14s-2 16-6 16-6-8-6-16 2-14 6-14z"/><path d="M19 14h10M18.5 20h11M18.5 26h11M19.5 31h9M24 7v28"/><path d="M18 22c-4 4-6 10-4 20 4-2 7-6 9-9M30 22c4 4 6 10 4 20-4-2-7-6-9-9"/></g><g transform="translate(21 13) scale(.6)" stroke-width="3.2"><path d="M10 26c0-9 8-15 16-14s13 7 12 14-7 12-15 12-13-4-13-12z"/><circle cx="18.5" cy="22.5" r="1"/><circle cx="27.5" cy="19.5" r="1"/><circle cx="31" cy="29" r="1"/></g></svg></span><span style="font-size: 16px; font-weight: 700; line-height: 1.25">Moitié-moitié</span><span style="font-size: 13px; line-height: 1.3; color: #F6ECEA; margin-top: -4px">maïs + pommes de terre</span></div>
+</div>
+</li>
+</ol>
+<div style="display: flex; align-items: center; gap: 16px; background: #FFFFFF; color: #083549; border-radius: 14px; padding: 16px 20px">
+<span style="flex: none; width: 76px; height: 76px; border-radius: 999px; background: #F6E9C8; color: #8A5A00; display: flex; align-items: center; justify-content: center"><svg width="52" height="52" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 24h32c0 9-7 15-16 15S8 33 8 24z"/><path d="M11 24c1-6 7-10 13-10s12 4 13 10"/><path d="M18 18.5l1 1M24 16.5v1.5M29.5 18.5l-1 1M21 21l1 .5M27 21.5l-1 .5"/><path d="M19 39v3h10v-3"/></svg></span>
+<span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 17px">Riz jaune inclus</strong><span style="font-size: 15px; line-height: 1.45; color: #4A5D68">Chaque commande est servie avec une portion de riz jaune par personne.</span></span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; margin-top: 6px">
+<a href="adresses.html#trouver" style="padding: 18px 30px; background: #FFFFFF; color: #94544F; border-radius: 999px; font-weight: 700; font-size: 17px">Commander un boil</a>
+<a href="adresses.html#trouver" style="padding: 18px 30px; border: 1.5px solid #FFFFFF; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 17px">Réserver entre amis</a>
+<span style="font-size: 15px; color: #F6ECEA">Payé au poids · prix du marché</span>
+</div>
+</div>
+<div style="flex: 1 1 420px; position: relative; max-width: 580px">
+<img src="assets/seafood-boil.jpg" alt="Seafood boil : queues de homard, pattes de crabe, crevettes, maïs, pommes de terre et saucisse" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; box-shadow: 0 20px 50px rgba(0, 0, 0, .25)">
+<div aria-hidden="true" style="position: absolute; left: -22px; bottom: 36px; width: 128px; height: 128px; border-radius: 999px; background: #083549; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-10deg); box-shadow: 0 10px 24px rgba(0, 0, 0, .2)">
+<span style="font-family: 'Fourth Ultra', cursive; font-size: 32px; line-height: 1">Nouveau</span>
+<span style="font-size: 11px; font-weight: 700; letter-spacing: .14em; margin-top: 4px">AU POIDS</span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- How it works -->
+<section style="background: #EEEBE6; padding: clamp(72px, 8vw, 112px) clamp(20px, 4vw, 48px)">
+<div style="max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 52px">
+<div style="display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: flex-end; justify-content: space-between">
+<div style="flex: 1 1 520px; display: flex; flex-direction: column; gap: 16px">
+<img src="assets/wave-navy.svg" alt="" aria-hidden="true" style="width: 150px; height: auto; margin-left: -20px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: .16em; color: #8E4F4A">LE CONCEPT · DEPUIS 2006</span>
+<h2 style="margin: 0; font-size: clamp(36px, 3.8vw, 56px); line-height: 1.05; font-weight: 800">Le marché de poisson, à l'égyptienne.</h2>
+</div>
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 20px; max-width: 480px">
+<p style="margin: 0; font-size: 18px; line-height: 1.6">Rayan a été le premier à proposer ce concept à Montréal : pas de menu figé, juste la pêche du jour, payée au poids et cuisinée pour toi.</p>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<div><div style="font-family: 'Fourth Ultra', cursive; font-size: 44px; color: #9A5B56; line-height: 1">16</div><div style="font-size: 14px; margin-top: 4px">poissons entiers</div></div>
+<div><div style="font-family: 'Fourth Ultra', cursive; font-size: 44px; color: #9A5B56; line-height: 1">11</div><div style="font-size: 14px; margin-top: 4px">fruits de mer</div></div>
+<div><div style="font-family: 'Fourth Ultra', cursive; font-size: 44px; color: #9A5B56; line-height: 1">5</div><div style="font-size: 14px; margin-top: 4px">filets</div></div>
+</div>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px">
+<article style="position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 4 / 5; display: flex; align-items: flex-end; color: #FFFFFF">
+<img src="assets/bream-ice.jpg" alt="Dorades fraîches sur glace" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div style="position: relative; width: 100%; padding: 80px 26px 26px; background: linear-gradient(180deg, rgba(6, 42, 58, 0) 0%, rgba(6, 42, 58, .9) 60%); display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: 'Fourth Ultra', cursive; font-size: 40px; line-height: 1">1</span>
+<h3 style="margin: 0; font-size: 26px; font-weight: 700">Choisis</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #EEEBE6">Dorade, bar rayé, vivaneau, crevettes royales… directement sur la glace.</p>
+</div>
+</article>
+<article style="position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 4 / 5; display: flex; align-items: flex-end; color: #FFFFFF">
+<img src="assets/bass-held.jpg" alt="Un poissonnier présente un bar rayé" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div style="position: relative; width: 100%; padding: 80px 26px 26px; background: linear-gradient(180deg, rgba(6, 42, 58, 0) 0%, rgba(6, 42, 58, .9) 60%); display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: 'Fourth Ultra', cursive; font-size: 40px; line-height: 1">2</span>
+<h3 style="margin: 0; font-size: 26px; font-weight: 700">On pèse</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #EEEBE6">Tu paies au poids, au prix du marché affiché au comptoir.</p>
+</div>
+</article>
+<article style="position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 4 / 5; display: flex; align-items: flex-end; color: #FFFFFF">
+<img src="assets/shrimp-pan.jpg" alt="Crevettes sautées sur le feu" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div style="position: relative; width: 100%; padding: 80px 26px 26px; background: linear-gradient(180deg, rgba(6, 42, 58, 0) 0%, rgba(6, 42, 58, .9) 60%); display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: 'Fourth Ultra', cursive; font-size: 40px; line-height: 1">3</span>
+<h3 style="margin: 0; font-size: 26px; font-weight: 700">Grillé, sauté ou frit</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #EEEBE6">Choisis la cuisson. On le prépare avec les épices de la maison.</p>
+</div>
+</article>
+</div>
+<a href="adresses.html#trouver" style="align-self: center; padding: 18px 30px; background: #083549; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 17px">Réserver une table</a>
+</div>
+</section>
+
+<!-- Favourites -->
+<section style="position: relative; overflow: hidden; background: #083549; color: #EEEBE6; padding: clamp(72px, 8vw, 112px) clamp(20px, 4vw, 48px)">
+<img src="assets/fish-white.png" alt="" aria-hidden="true" style="position: absolute; right: -60px; top: 40px; width: 420px; opacity: .12">
+<div style="position: relative; max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 44px">
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-end; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: .16em; color: #C9897F">À LA CARTE</span>
+<h2 style="margin: 0; font-size: clamp(36px, 3.8vw, 56px); line-height: 1.05; font-weight: 800; color: #FFFFFF">Les favoris de la maison</h2>
+</div>
+<a href="menu.html" style="padding: 16px 26px; border: 1.5px solid #FFFFFF; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 16px">Voir le menu complet</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px">
+<a href="#" style="display: flex; flex-direction: column; gap: 12px">
+<img src="assets/mussels.jpg" alt="Moules sauce tomate" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 14px">
+<span style="font-size: 21px; font-weight: 700; color: #FFFFFF; margin-top: 4px">Moules sauce tomate</span>
+<span style="font-size: 15px; line-height: 1.5; color: #A5B9C5">Moules noires mijotées dans une sauce tomate maison.</span>
+<span style="font-size: 13px; font-weight: 700; letter-spacing: .12em; color: #C9897F">PRIX DU MARCHÉ</span>
+</a>
+<a href="#" style="display: flex; flex-direction: column; gap: 12px">
+<img src="assets/octopus.jpg" alt="Pieuvre grillée aux oignons et citron" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 14px">
+<span style="font-size: 21px; font-weight: 700; color: #FFFFFF; margin-top: 4px">Pieuvre grillée</span>
+<span style="font-size: 15px; line-height: 1.5; color: #A5B9C5">Marinée puis grillée, servie avec oignons et citron.</span>
+<span style="font-size: 13px; font-weight: 700; letter-spacing: .12em; color: #C9897F">PRIX DU MARCHÉ</span>
+</a>
+<a href="#" style="display: flex; flex-direction: column; gap: 12px">
+<img src="assets/scallops.jpg" alt="Pétoncles grillés au citron" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 14px">
+<span style="font-size: 21px; font-weight: 700; color: #FFFFFF; margin-top: 4px">Pétoncles grillés</span>
+<span style="font-size: 15px; line-height: 1.5; color: #A5B9C5">Saisis sur le gril et relevés de citron frais.</span>
+<span style="font-size: 13px; font-weight: 700; letter-spacing: .12em; color: #C9897F">PRIX DU MARCHÉ</span>
+</a>
+<a href="#" style="display: flex; flex-direction: column; gap: 12px">
+<img src="assets/shrimp.jpg" alt="Crevettes royales grillées" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 14px">
+<span style="font-size: 21px; font-weight: 700; color: #FFFFFF; margin-top: 4px">Crevettes royales grillées</span>
+<span style="font-size: 15px; line-height: 1.5; color: #A5B9C5">Assaisonnées aux herbes et aux épices de la maison.</span>
+<span style="font-size: 13px; font-weight: 700; letter-spacing: .12em; color: #C9897F">PRIX DU MARCHÉ</span>
+</a>
+</div>
+</div>
+</section>
+
+<!-- Locations -->
+<section id="adresses" style="background: #FFFFFF; padding: clamp(72px, 8vw, 112px) clamp(20px, 4vw, 48px)">
+<div style="max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 44px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: .16em; color: #8E4F4A">NOS ADRESSES</span>
+<h2 style="margin: 0; font-size: clamp(36px, 3.8vw, 56px); line-height: 1.05; font-weight: 800">Quatre adresses à Montréal</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px">
+<article style="background: #EEEBE6; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-size: 24px; font-weight: 700">Côte-des-Neiges</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.5">6080, ch. de la Côte-des-Neiges<br>Montréal, QC H3S 1Z7</p>
+<a href="tel:+15147356866" style="font-size: 16px; font-weight: 700">(514) 735-6866</a>
+<p style="margin: 0; font-size: 15px; color: #4A5D68">Lun – dim · 11 h – 21 h</p>
+<span style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 14px"><sc-if value="{{ st0.isOpen }}" hint-placeholder-val="{{ true }}"><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; letter-spacing: .04em; color: #1F5A35; background: #E3EFE5; padding: 4px 10px; border-radius: 999px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 999px; background: #2E8B4E"></span>OUVERT</span></sc-if><sc-if value="{{ st0.isClosed }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; letter-spacing: .04em; color: #A3271B; background: #FBE4E1; padding: 4px 10px; border-radius: 999px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 999px; background: #C8372A"></span>FERMÉ</span></sc-if><span style="color: #4A5D68">{{ st0.note }}</span></span>
+<div style="margin-top: auto; padding-top: 10px; display: flex; flex-direction: column; gap: 10px">
+<a href="tel:+15147356866" style="text-align: center; padding: 14px 18px; background: #083549; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 15px">Appeler pour réserver ou commander</a>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<a href="#" aria-label="Uber Eats — Côte-des-Neiges" style="text-align: center; padding: 11px 8px; background: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 14px">Uber Eats</a>
+<a href="#" aria-label="DoorDash — Côte-des-Neiges" style="text-align: center; padding: 11px 8px; background: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 14px">DoorDash</a>
+</div>
+<a href="#" style="text-align: center; font-size: 15px; text-decoration: underline">Itinéraire</a>
+</div>
+</article>
+<article style="background: #EEEBE6; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-size: 24px; font-weight: 700">Centre-ville</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.5">2079, rue Sainte-Catherine O.<br>Montréal, QC H3H 1M6</p>
+<a href="tel:+15149310606" style="font-size: 16px; font-weight: 700">(514) 931-0606</a>
+<p style="margin: 0; font-size: 15px; color: #4A5D68">Lun – dim · 11 h – 21 h</p>
+<span style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 14px"><sc-if value="{{ st1.isOpen }}" hint-placeholder-val="{{ true }}"><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; letter-spacing: .04em; color: #1F5A35; background: #E3EFE5; padding: 4px 10px; border-radius: 999px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 999px; background: #2E8B4E"></span>OUVERT</span></sc-if><sc-if value="{{ st1.isClosed }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; letter-spacing: .04em; color: #A3271B; background: #FBE4E1; padding: 4px 10px; border-radius: 999px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 999px; background: #C8372A"></span>FERMÉ</span></sc-if><span style="color: #4A5D68">{{ st1.note }}</span></span>
+<div style="margin-top: auto; padding-top: 10px; display: flex; flex-direction: column; gap: 10px">
+<a href="tel:+15149310606" style="text-align: center; padding: 14px 18px; background: #083549; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 15px">Appeler pour réserver ou commander</a>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<a href="#" aria-label="Uber Eats — Centre-ville" style="text-align: center; padding: 11px 8px; background: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 14px">Uber Eats</a>
+<a href="#" aria-label="DoorDash — Centre-ville" style="text-align: center; padding: 11px 8px; background: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 14px">DoorDash</a>
+</div>
+<a href="#" style="text-align: center; font-size: 15px; text-decoration: underline">Itinéraire</a>
+</div>
+</article>
+<article style="background: #EEEBE6; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 12px; box-shadow: inset 0 0 0 2px #9A5B56">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><h3 style="margin: 0; font-size: 24px; font-weight: 700">Saint-Léonard</h3><span style="font-size: 12px; font-weight: 700; letter-spacing: .08em; color: #FFFFFF; background: #9A5B56; padding: 5px 10px; border-radius: 999px">EN LIGNE</span></div>
+<p style="margin: 0; font-size: 16px; line-height: 1.5">7210, boul. Langelier<br>Saint-Léonard, QC H1S 2X6</p>
+<a href="tel:+15147256868" style="font-size: 16px; font-weight: 700">(514) 725-6868</a>
+<p style="margin: 0; font-size: 15px; color: #4A5D68">Lun – dim · 11 h – 21 h</p>
+<span style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 14px"><sc-if value="{{ st2.isOpen }}" hint-placeholder-val="{{ true }}"><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; letter-spacing: .04em; color: #1F5A35; background: #E3EFE5; padding: 4px 10px; border-radius: 999px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 999px; background: #2E8B4E"></span>OUVERT</span></sc-if><sc-if value="{{ st2.isClosed }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; letter-spacing: .04em; color: #A3271B; background: #FBE4E1; padding: 4px 10px; border-radius: 999px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 999px; background: #C8372A"></span>FERMÉ</span></sc-if><span style="color: #4A5D68">{{ st2.note }}</span></span>
+<div style="margin-top: auto; padding-top: 10px; display: flex; flex-direction: column; gap: 10px">
+<a href="#" style="text-align: center; padding: 14px 18px; background: #9A5B56; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 15px">Réserver sur Libro</a>
+<a href="tel:+15147256868" style="text-align: center; padding: 12px 18px; border: 1.5px solid #083549; border-radius: 999px; font-weight: 700; font-size: 15px">Appeler pour réserver ou commander</a>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<a href="#" aria-label="Uber Eats — Saint-Léonard" style="text-align: center; padding: 11px 8px; background: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 14px">Uber Eats</a>
+<a href="#" aria-label="DoorDash — Saint-Léonard" style="text-align: center; padding: 11px 8px; background: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 14px">DoorDash</a>
+</div>
+<a href="#" style="text-align: center; font-size: 15px; text-decoration: underline">Itinéraire</a>
+</div>
+</article>
+<article style="background: #EEEBE6; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-size: 24px; font-weight: 700">Saint-Laurent</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.5">1114, boul. Marcel-Laurin<br>Saint-Laurent, QC H4R 1J7</p>
+<a href="tel:+15143316999" style="font-size: 16px; font-weight: 700">(514) 331-6999</a>
+<p style="margin: 0; font-size: 15px; color: #4A5D68">Lun – dim · 11 h – 21 h</p>
+<span style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 14px"><sc-if value="{{ st3.isOpen }}" hint-placeholder-val="{{ true }}"><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; letter-spacing: .04em; color: #1F5A35; background: #E3EFE5; padding: 4px 10px; border-radius: 999px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 999px; background: #2E8B4E"></span>OUVERT</span></sc-if><sc-if value="{{ st3.isClosed }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; letter-spacing: .04em; color: #A3271B; background: #FBE4E1; padding: 4px 10px; border-radius: 999px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 999px; background: #C8372A"></span>FERMÉ</span></sc-if><span style="color: #4A5D68">{{ st3.note }}</span></span>
+<div style="margin-top: auto; padding-top: 10px; display: flex; flex-direction: column; gap: 10px">
+<a href="tel:+15143316999" style="text-align: center; padding: 14px 18px; background: #083549; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 15px">Appeler pour réserver ou commander</a>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<a href="#" aria-label="Uber Eats — Saint-Laurent" style="text-align: center; padding: 11px 8px; background: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 14px">Uber Eats</a>
+<a href="#" aria-label="DoorDash — Saint-Laurent" style="text-align: center; padding: 11px 8px; background: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 14px">DoorDash</a>
+</div>
+<a href="#" style="text-align: center; font-size: 15px; text-decoration: underline">Itinéraire</a>
+</div>
+</article>
+</div>
+</div>
+</section>
+
+<!-- Catering + delivery -->
+<section style="display: flex; flex-wrap: wrap">
+<div style="flex: 1.6 1 560px; position: relative; min-height: 540px; display: flex; align-items: flex-end">
+<img src="assets/feast-overhead.jpg" alt="Table partagée de calmars, moules, crevettes, riz et salade" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div style="position: relative; margin: clamp(20px, 3vw, 40px); background: #083549; color: #EEEBE6; border-radius: 14px; padding: clamp(28px, 3vw, 42px); max-width: 540px; display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: .16em; color: #C9897F">TRAITEUR &amp; ÉVÉNEMENTS</span>
+<h2 style="margin: 0; font-size: clamp(30px, 2.8vw, 40px); line-height: 1.1; font-weight: 800; color: #FFFFFF">Un festin de la mer pour tes événements</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6">Plateaux de poissons et fruits de mer pour fêtes, réunions et événements d'entreprise. Pour 20 personnes et plus, commande au moins 24 h à l'avance.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center">
+<a href="traiteur.html#soumission" style="padding: 16px 26px; background: #9A5B56; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 16px">Demander une soumission</a>
+</div>
+</div>
+</div>
+<div id="livraison" style="flex: 1 1 360px; position: relative; overflow: hidden; background: #A5B9C5; padding: clamp(40px, 5vw, 72px) clamp(24px, 4vw, 56px); display: flex; flex-direction: column; justify-content: center; gap: 18px">
+<img src="assets/salmon-navy.svg" alt="" aria-hidden="true" style="position: absolute; right: -120px; bottom: -20px; width: 420px; opacity: .18">
+<span style="position: relative; font-size: 13px; font-weight: 700; letter-spacing: .16em">LIVRAISON &amp; POUR EMPORTER</span>
+<h2 style="position: relative; margin: 0; font-family: 'Fourth Ultra', cursive; font-weight: 400; font-size: clamp(44px, 4vw, 60px); line-height: 1.02">Rayan, chez toi.</h2>
+<p style="position: relative; margin: 0; font-size: 17px; line-height: 1.6">Tes plats préférés, livrés depuis ton Rayan. Choisis ton adresse et ta plateforme.</p>
+<div style="position: relative; display: flex; flex-direction: column; gap: 10px; margin-top: 6px">
+<div style="background: #FFFFFF; border-radius: 12px; padding: 12px 14px 12px 18px; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between">
+<strong style="font-size: 16px">Côte-des-Neiges</strong>
+<span style="display: flex; gap: 8px"><a href="#" aria-label="Uber Eats — Côte-des-Neiges" style="padding: 9px 14px; background: #083549; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 14px">Uber Eats</a><a href="#" aria-label="DoorDash — Côte-des-Neiges" style="padding: 8px 14px; border: 1.5px solid #083549; border-radius: 999px; font-weight: 700; font-size: 14px">DoorDash</a></span>
+</div>
+<div style="background: #FFFFFF; border-radius: 12px; padding: 12px 14px 12px 18px; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between">
+<strong style="font-size: 16px">Centre-ville</strong>
+<span style="display: flex; gap: 8px"><a href="#" aria-label="Uber Eats — Centre-ville" style="padding: 9px 14px; background: #083549; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 14px">Uber Eats</a><a href="#" aria-label="DoorDash — Centre-ville" style="padding: 8px 14px; border: 1.5px solid #083549; border-radius: 999px; font-weight: 700; font-size: 14px">DoorDash</a></span>
+</div>
+<div style="background: #FFFFFF; border-radius: 12px; padding: 12px 14px 12px 18px; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between">
+<strong style="font-size: 16px">Saint-Léonard</strong>
+<span style="display: flex; gap: 8px"><a href="#" aria-label="Uber Eats — Saint-Léonard" style="padding: 9px 14px; background: #083549; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 14px">Uber Eats</a><a href="#" aria-label="DoorDash — Saint-Léonard" style="padding: 8px 14px; border: 1.5px solid #083549; border-radius: 999px; font-weight: 700; font-size: 14px">DoorDash</a></span>
+</div>
+<div style="background: #FFFFFF; border-radius: 12px; padding: 12px 14px 12px 18px; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between">
+<strong style="font-size: 16px">Saint-Laurent</strong>
+<span style="display: flex; gap: 8px"><a href="#" aria-label="Uber Eats — Saint-Laurent" style="padding: 9px 14px; background: #083549; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 14px">Uber Eats</a><a href="#" aria-label="DoorDash — Saint-Laurent" style="padding: 8px 14px; border: 1.5px solid #083549; border-radius: 999px; font-weight: 700; font-size: 14px">DoorDash</a></span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Story -->
+<section style="background: #EEEBE6; padding: clamp(72px, 8vw, 112px) clamp(20px, 4vw, 48px)">
+<div style="max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px 80px; align-items: center">
+<img src="assets/chef-monkfish.jpg" alt="Poissonnier Rayan au comptoir, avec homards sur glace" style="flex: 1 1 380px; width: 100%; max-width: 520px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 14px">
+<div style="flex: 1 1 440px; display: flex; flex-direction: column; gap: 22px">
+<img src="assets/fishmark-navy.png" alt="" style="width: 104px; height: auto">
+<span style="font-family: 'Rayan Times', 'Times New Roman', serif; font-style: italic; font-size: 24px; color: #8E4F4A">Notre histoire, depuis 2006</span>
+<h2 style="margin: 0; font-size: clamp(36px, 3.8vw, 56px); line-height: 1.05; font-weight: 800">20 ans de poisson frais à Montréal.</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.7">En 2006, Rayan a apporté à Montréal une tradition des marchés de poisson d'Égypte : choisir son poisson, le payer au poids et le faire cuire sur place. Aujourd'hui, quatre adresses gardent cette façon simple et généreuse de manger la mer.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.7">Amateur de fruits de mer ou première fois ? Notre équipe est là pour te guider au comptoir.</p>
+</div>
+</div>
+</section>
+
+<!-- Footer -->
+<footer style="background: #083549; color: #EEEBE6; padding: 72px clamp(20px, 4vw, 48px) 32px">
+<div style="max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 44px">
+<div style="display: flex; flex-wrap: wrap; gap: 40px 64px; justify-content: space-between">
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 18px">
+<img src="assets/lockup-white.png" alt="Rayan Poissonnerie &amp; Restaurant" style="height: 50px; width: auto; align-self: flex-start">
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #A5B9C5; max-width: 300px">Poissonnerie et restaurant de fruits de mer à la façon des marchés égyptiens, depuis 2006.</p>
+</div>
+<nav aria-label="Adresses" style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: .14em; color: #C9897F">NOS ADRESSES</span>
+<span style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px"><a href="tel:+15147356866">Côte-des-Neiges · (514) 735-6866</a><sc-if value="{{ st0.isOpen }}" hint-placeholder-val="{{ true }}"><span style="display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 800; letter-spacing: .04em; color: #8FE0A8"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 999px; background: #5CCB7E"></span>OUVERT</span></sc-if><sc-if value="{{ st0.isClosed }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 800; letter-spacing: .04em; color: #FF9C90"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 999px; background: #F06A5B"></span>FERMÉ</span></sc-if></span>
+<span style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px"><a href="tel:+15149310606">Centre-ville · (514) 931-0606</a><sc-if value="{{ st1.isOpen }}" hint-placeholder-val="{{ true }}"><span style="display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 800; letter-spacing: .04em; color: #8FE0A8"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 999px; background: #5CCB7E"></span>OUVERT</span></sc-if><sc-if value="{{ st1.isClosed }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 800; letter-spacing: .04em; color: #FF9C90"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 999px; background: #F06A5B"></span>FERMÉ</span></sc-if></span>
+<span style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px"><a href="tel:+15147256868">Saint-Léonard · (514) 725-6868</a><sc-if value="{{ st2.isOpen }}" hint-placeholder-val="{{ true }}"><span style="display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 800; letter-spacing: .04em; color: #8FE0A8"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 999px; background: #5CCB7E"></span>OUVERT</span></sc-if><sc-if value="{{ st2.isClosed }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 800; letter-spacing: .04em; color: #FF9C90"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 999px; background: #F06A5B"></span>FERMÉ</span></sc-if></span>
+<span style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px"><a href="tel:+15143316999">Saint-Laurent · (514) 331-6999</a><sc-if value="{{ st3.isOpen }}" hint-placeholder-val="{{ true }}"><span style="display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 800; letter-spacing: .04em; color: #8FE0A8"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 999px; background: #5CCB7E"></span>OUVERT</span></sc-if><sc-if value="{{ st3.isClosed }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 800; letter-spacing: .04em; color: #FF9C90"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 999px; background: #F06A5B"></span>FERMÉ</span></sc-if></span>
+</nav>
+<nav aria-label="Explorer" style="flex: 0 1 160px; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: .14em; color: #C9897F">EXPLORER</span>
+<a href="#boil" onClick="{{ jump.boil }}">Seafood Boil</a><a href="menu.html">Menu</a><a href="menu.html#comptoir">Poissonnerie</a><a href="traiteur.html">Traiteur</a><a href="carrieres.html">Carrières</a>
+</nav>
+<nav aria-label="Commander" style="flex: 0 1 180px; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: .14em; color: #C9897F">COMMANDER</span>
+<a href="#">Réserver (Libro)</a><a href="adresses.html#trouver">Uber Eats</a><a href="adresses.html#trouver">DoorDash</a>
+</nav>
+<nav aria-label="Espace franchisés" style="flex: 0 1 200px; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: .14em; color: #C9897F">FRANCHISÉS</span>
+<a href="espace-franchises.html" style="display: inline-flex; align-items: center; gap: 8px; font-weight: 700"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Mon compte</a>
+<span style="font-size: 13px; line-height: 1.45; color: #A5B9C5">Commandes fournisseurs, réceptions et ventes de ta succursale.</span>
+</nav>
+</div>
+<div style="border-top: 1px solid rgba(165, 185, 197, .3); padding-top: 24px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 14px; color: #A5B9C5">
+<span>© 2026 Rayan Poissonnerie &amp; Restaurant</span>
+<span><a href="#" style="color: #FFFFFF">Français</a> · <a href="#">English</a></span>
+</div>
+</div>
+</footer>
+
+<!-- Mobile sticky action bar -->
+<div class="m-bar" style="position: sticky; bottom: 0; z-index: 40; gap: 10px; padding: 12px 16px; background: #FFFFFF; box-shadow: 0 -6px 20px rgba(6, 42, 58, .12)">
+<a href="adresses.html#trouver" style="flex: 1; text-align: center; padding: 15px 12px; border: 1.5px solid #083549; border-radius: 999px; font-weight: 700; font-size: 16px">Réserver</a>
+<a href="adresses.html#trouver" style="flex: 1; text-align: center; padding: 15px 12px; background: #9A5B56; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 16px">Commander</a>
+</div>
+
+</div>
+</template>
+<script>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { slide: 0 };
+}
+componentDidMount() {
+this.startLoader();
+this.clock = setInterval(() => this.forceUpdate(), 60000);
+this.timer = setInterval(() => {
+if (this.props.autoplay === false) return;
+this.setState({ slide: ((this.state.slide || 0) + 1) % 4 });
+}, 6500);
+}
+componentWillUnmount() {
+clearTimeout(this._rl1); clearTimeout(this._rl2); clearTimeout(this._rl3);
+clearInterval(this.clock);
+clearInterval(this.timer);
+}
+startLoader() {
+const start = Date.now();
+const done = () => {
+if (this._rlDone) return;
+this._rlDone = true;
+const wait = Math.max(0, 1500 - (Date.now() - start));
+this._rl1 = setTimeout(() => {
+this.setState({ loader: 'out' });
+this._rl2 = setTimeout(() => this.setState({ loader: 'off' }), 550);
+}, wait);
+};
+if (document.readyState === 'complete') done(); else window.addEventListener('load', done, { once: true });
+this._rl3 = setTimeout(done, 4000);
+}
+menuJump(e, id) {
+if (e && e.preventDefault) e.preventDefault();
+this.setState({ menuOpen: false });
+setTimeout(() => this.jumpTo(null, id), 60);
+}
+jumpTo(e, id) {
+const el = document.getElementById(id);
+if (!el) return;
+if (e && e.preventDefault) e.preventDefault();
+const hdr = document.querySelector('header');
+let off = el.tagName === 'SECTION' ? 0 : 24;
+if (hdr && getComputedStyle(hdr).position === 'sticky') off += hdr.offsetHeight;
+let sc = el.parentElement;
+while (sc && !(sc.scrollHeight > sc.clientHeight + 1 && /(auto|scroll)/.test(getComputedStyle(sc).overflowY))) sc = sc.parentElement;
+const delta = el.getBoundingClientRect().top - off;
+(sc || window).scrollBy({ top: delta, behavior: 'smooth' });
+}
+renderVals() {
+// Heures d'ouverture par adresse : [ouverture, fermeture] de dimanche à samedi. Temporaire : 11 h – 21 h tous les jours.
+const HRS = [11, 21];
+const WEEK = [HRS, HRS, HRS, HRS, HRS, HRS, HRS];
+const HOURS = [WEEK, WEEK, WEEK, WEEK]; // Côte-des-Neiges, Centre-ville, Saint-Léonard, Saint-Laurent
+const _p = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
+const _g = (k) => (_p.find((x) => x.type === k) || {}).value;
+const _d = Math.max(0, ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(_g('weekday')));
+const _t = Number(_g('hour')) + Number(_g('minute')) / 60;
+const _fh = (h) => Math.floor(h) + ' h' + (h % 1 ? String(Math.round((h % 1) * 60)).padStart(2, '0') : '');
+const _st = (w) => { const [o, c] = w[_d]; const open = _t >= o && _t < c; return { isOpen: open, isClosed: !open, note: open ? 'Ferme à ' + _fh(c) : (_t < o ? 'Ouvre à ' + _fh(o) : 'Ouvre demain à ' + _fh(w[(_d + 1) % 7][0])) }; };
+const st0 = _st(HOURS[0]), st1 = _st(HOURS[1]), st2 = _st(HOURS[2]), st3 = _st(HOURS[3]);
+const s = this.state.slide || 0;
+const go = (i) => () => this.setState({ slide: (i + 4) % 4 });
+// Date limite des commandes des Fêtes (heure de Montréal)
+const deadline = new Date('2026-12-22T23:59:59-05:00');
+const msLeft = deadline - new Date();
+const ymd = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto' }).format(new Date());
+const daysLeft = Math.round((Date.parse('2026-12-22') - Date.parse(ymd)) / 86400000);
+const fetesOpen = msLeft > 0;
+const labels = ['Temps des Fêtes', 'Seafood Boil', 'Le concept Rayan', 'Traiteur'];
+return {
+loaderOn: ((this.state && this.state.loader) || 'on') !== 'off', loaderClass: ((this.state && this.state.loader) === 'out') ? 'rl-loader rl-done' : 'rl-loader', menuOpen: !!(this.state && this.state.menuOpen), menuClosed: !(this.state && this.state.menuOpen), menuExpanded: (this.state && this.state.menuOpen) ? 'true' : 'false', menuLabel: (this.state && this.state.menuOpen) ? 'Fermer le menu' : 'Ouvrir le menu', toggleMenu: () => this.setState({ menuOpen: !(this.state && this.state.menuOpen) }), closeMenu: () => this.setState({ menuOpen: false }), mjump: { fetes: (e) => this.menuJump(e, 'fetes'), adresses: (e) => this.menuJump(e, 'adresses'), livraison: (e) => this.menuJump(e, 'livraison'), boil: (e) => this.menuJump(e, 'boil') },
+jump: { boil: (e) => this.jumpTo(e, 'boil'), fetes: (e) => this.jumpTo(e, 'fetes'), adresses: (e) => this.jumpTo(e, 'adresses'), livraison: (e) => this.jumpTo(e, 'livraison') },
+st0, st1, st2, st3,
+fetesOpen, fetesClosed: !fetesOpen, daysText: daysLeft <= 0 ? 'Dernier jour pour commander !' : (daysLeft === 1 ? 'Plus qu\'un jour pour commander' : 'Plus que ' + daysLeft + ' jours pour commander'),
+isS0: s === 0, isS1: s === 1, isS2: s === 2, isS3: s === 3,
+prev: go(s - 1), next: go(s + 1),
+dots: labels.map((l, i) => ({ label: 'Aller à : ' + l, active: i === s, idle: i !== s, go: go(i) }))
+};
+}
+}
+</script>
+</body>
+</html>
