@@ -4,7 +4,8 @@ Site statique (HTML, CSS, JavaScript) publié automatiquement sur Netlify à cha
 
 ## Contenu
 
-- `index.html`, `menu.html`, `traiteur.html`, `adresses.html`, `carrieres.html` : site public
+- `index.html`, `menu.html`, `traiteur.html`, `adresses.html`, `carrieres.html` : site public (français)
+- `en.html`, `menu-en.html`, `traiteur-en.html`, `adresses-en.html`, `carrieres-en.html` : site public (anglais)
 - `espace-franchises.html` et `franchise-*.html` : espace franchisés (prototype, données exemples)
 - `admin-*.html` : espace administration (prototype, données exemples)
 - `assets/` : photos, logos, polices

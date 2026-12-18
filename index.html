@@ -17,7 +17,8 @@ button{font:inherit;cursor:pointer}
 .menu-btn,.m-bar{display:none}
 @media (min-width:961px){.m-drawer{display:none !important}}
 @media (max-width:960px){.nav-desk{display:none !important}.menu-btn{display:inline-flex}}
-@media (max-width:700px){.m-bar{display:flex}.hdr-cta{display:none}.hero-ctrl{display:none}.hero-in{padding-top:36px!important;padding-bottom:36px!important}.hero{min-height:550px!important}}
+@media (max-width:700px){.m-bar{display:flex}.hdr-cta{display:none}}
+@container (max-width:700px){.hero{min-height:0!important;flex-direction:column!important;align-items:stretch!important}.hero-in{padding-top:40px!important;padding-bottom:28px!important}.hero-in>div{gap:18px!important}.hero-in h1,.hero-in h2{font-size:46px!important;line-height:1!important}.hero-in p{font-size:17px!important}.hero .hero-tag{font-size:12px!important;letter-spacing:.08em!important;padding:7px 12px!important}.hero .hero-btns{gap:10px!important}.hero .hero-btns a{flex:1 1 100%;text-align:center;padding:15px 20px!important;font-size:16px!important}.hero-dots{position:relative!important;bottom:auto!important;padding-bottom:24px}.hero-dots>div{justify-content:space-between}.qa{margin-top:0!important;padding-top:24px!important}.qa>div{gap:12px!important}.qa a{padding:16px 18px!important;gap:14px!important}.qa a>span:first-child{width:44px!important;height:44px!important}.qa strong{font-size:17px!important}.qa a span span{font-size:14px!important}}
 @keyframes rl-swim{0%{transform:translateX(-70px) rotate(-6deg);opacity:0}40%{opacity:1}70%{transform:translateX(6px) rotate(2deg)}100%{transform:translateX(0) rotate(0);opacity:1}}
 @keyframes rl-bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(-2deg)}}
 @keyframes rl-rise{0%{opacity:0;transform:translateY(16px)}100%{opacity:1;transform:translateY(0)}}
@@ -58,7 +59,7 @@ button{font:inherit;cursor:pointer}
 <div style="background: #062A3A; color: #EEEBE6; font-size: 13px; letter-spacing: .04em">
 <div style="max-width: 1320px; margin: 0 auto; padding: 9px clamp(20px, 4vw, 48px); display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: space-between; align-items: center">
 <span>4 adresses à Montréal · Ouvert 7 jours sur 7</span>
-<span style="display: flex; gap: 12px"><a href="#" style="font-weight: 700; color: #FFFFFF">FR</a><span aria-hidden="true" style="color: #A5B9C5">|</span><a href="#" style="color: #A5B9C5">EN</a></span>
+<span style="display: flex; gap: 12px"><a href="index.html" lang="fr" hreflang="fr" aria-current="true" style="font-weight: 700; color: #FFFFFF">FR</a><span aria-hidden="true" style="color: #A5B9C5">|</span><a href="en.html" lang="en" hreflang="en" style="color: #A5B9C5">EN</a></span>
 </div>
 </div>
 
@@ -92,6 +93,7 @@ button{font:inherit;cursor:pointer}
 </sc-if>
 </header>
 
+<div class="hero-wrap" style="container-type: inline-size">
 <!-- Hero: full-bleed promo carousel -->
 <section class="hero" aria-roledescription="carrousel" aria-label="À la une" style="position: relative; min-height: clamp(620px, 82vh, 820px); display: flex; align-items: center; overflow: hidden; background: #083549">
 <sc-if value="{{ isS0 }}" hint-placeholder-val="{{ true }}"><img src="assets/table-grilled-fish.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%"></sc-if>
@@ -102,37 +104,37 @@ button{font:inherit;cursor:pointer}
 <div class="hero-in" style="position: relative; width: 100%; max-width: 1320px; margin: 0 auto; padding: 72px clamp(20px, 4vw, 48px) 120px; box-sizing: border-box; color: #FFFFFF">
 <div style="max-width: 660px; display: flex; flex-direction: column; gap: 24px">
 <sc-if value="{{ isS0 }}" hint-placeholder-val="{{ true }}">
-<span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; letter-spacing: .14em; background: #FFFFFF; color: #083549; padding: 8px 14px; border-radius: 999px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9A5B56" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5"/></svg>TEMPS DES FÊTES · TRAITEUR</span>
+<span class="hero-tag" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; letter-spacing: .14em; background: #FFFFFF; color: #083549; padding: 8px 14px; border-radius: 999px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9A5B56" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5"/></svg>TEMPS DES FÊTES · TRAITEUR</span>
 <h2 style="margin: 0; font-family: 'Fourth Ultra', 'Outfit', cursive; font-weight: 400; font-size: clamp(56px, 7vw, 108px); line-height: .98">Tes Fêtes, on s'en occupe.</h2>
 <p style="margin: 0; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.55; max-width: 560px; color: #EEEBE6">Commande ton festin de la mer pour les Fêtes avant le 22 décembre, à Saint-Léonard ou Saint-Laurent. On fait tout le travail, tu profites de tes proches.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 6px">
+<div class="hero-btns" style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 6px">
 <a href="traiteur.html#soumission" style="padding: 18px 30px; background: #9A5B56; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 17px">Commander pour les Fêtes</a>
 <a href="#fetes" onClick="{{ jump.fetes }}" style="padding: 18px 30px; background: #FFFFFF; color: #083549; border-radius: 999px; font-weight: 700; font-size: 17px">Horaire des Fêtes</a>
 </div>
 </sc-if>
 <sc-if value="{{ isS1 }}" hint-placeholder-val="{{ false }}">
-<span style="align-self: flex-start; font-size: 14px; font-weight: 700; letter-spacing: .14em; background: #A76560; color: #FFFFFF; padding: 8px 14px; border-radius: 999px">NOUVEAU · LE SEAFOOD BOIL AU POIDS</span>
+<span class="hero-tag" style="align-self: flex-start; font-size: 14px; font-weight: 700; letter-spacing: .14em; background: #A76560; color: #FFFFFF; padding: 8px 14px; border-radius: 999px">NOUVEAU · LE SEAFOOD BOIL AU POIDS</span>
 <h1 style="margin: 0; font-family: 'Fourth Ultra', 'Outfit', cursive; font-weight: 400; font-size: clamp(56px, 7vw, 108px); line-height: .98">Mets tes mains dedans.</h1>
 <p style="margin: 0; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.55; max-width: 540px; color: #EEEBE6">Choisis tes fruits de mer et la quantité que tu veux, on les pèse pour toi. Sauce cajun douce ou épicée, à partager entre amis.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 6px">
+<div class="hero-btns" style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 6px">
 <a href="adresses.html#trouver" style="padding: 18px 30px; background: #9A5B56; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 17px">Commander un boil</a>
 <a href="adresses.html#trouver" style="padding: 18px 30px; background: #FFFFFF; color: #083549; border-radius: 999px; font-weight: 700; font-size: 17px">Réserver une table</a>
 </div>
 </sc-if>
 <sc-if value="{{ isS2 }}" hint-placeholder-val="{{ false }}">
-<span style="align-self: flex-start; font-size: 14px; font-weight: 700; letter-spacing: .14em; background: #FFFFFF; color: #083549; padding: 8px 14px; border-radius: 999px">LE CONCEPT RAYAN · DEPUIS 2006</span>
+<span class="hero-tag" style="align-self: flex-start; font-size: 14px; font-weight: 700; letter-spacing: .14em; background: #FFFFFF; color: #083549; padding: 8px 14px; border-radius: 999px">LE CONCEPT RAYAN · DEPUIS 2006</span>
 <h2 style="margin: 0; font-family: 'Fourth Ultra', 'Outfit', cursive; font-weight: 400; font-size: clamp(56px, 7vw, 108px); line-height: .98">Choisis ton poisson.</h2>
 <p style="margin: 0; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.55; max-width: 540px; color: #EEEBE6">Comme dans les marchés d'Égypte : choisi sur glace, payé au poids, puis grillé, sauté ou frit.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 6px">
+<div class="hero-btns" style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 6px">
 <a href="adresses.html#trouver" style="padding: 18px 30px; background: #9A5B56; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 17px">Réserver une table</a>
 <a href="menu.html#comptoir" style="padding: 18px 30px; background: #FFFFFF; color: #083549; border-radius: 999px; font-weight: 700; font-size: 17px">Voir le comptoir</a>
 </div>
 </sc-if>
 <sc-if value="{{ isS3 }}" hint-placeholder-val="{{ false }}">
-<span style="align-self: flex-start; font-size: 14px; font-weight: 700; letter-spacing: .14em; background: #FFFFFF; color: #083549; padding: 8px 14px; border-radius: 999px">TRAITEUR &amp; ÉVÉNEMENTS</span>
+<span class="hero-tag" style="align-self: flex-start; font-size: 14px; font-weight: 700; letter-spacing: .14em; background: #FFFFFF; color: #083549; padding: 8px 14px; border-radius: 999px">TRAITEUR &amp; ÉVÉNEMENTS</span>
 <h2 style="margin: 0; font-family: 'Fourth Ultra', 'Outfit', cursive; font-weight: 400; font-size: clamp(56px, 7vw, 108px); line-height: .98">Un festin pour ta gang.</h2>
 <p style="margin: 0; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.55; max-width: 540px; color: #EEEBE6">Plateaux de poissons et fruits de mer pour 20 personnes et plus, sur commande 24 h à l'avance.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 6px">
+<div class="hero-btns" style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 6px">
 <a href="traiteur.html#soumission" style="padding: 18px 30px; background: #9A5B56; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 17px">Demander une soumission</a>
 <a href="#adresses" onClick="{{ jump.adresses }}" style="padding: 18px 30px; background: #FFFFFF; color: #083549; border-radius: 999px; font-weight: 700; font-size: 17px">Nous contacter</a>
 </div>
@@ -140,7 +142,7 @@ button{font:inherit;cursor:pointer}
 </div>
 </div>
 <!-- carousel controls -->
-<div style="position: absolute; left: 0; right: 0; bottom: 96px">
+<div class="hero-dots" style="position: absolute; left: 0; right: 0; bottom: 96px">
 <div style="max-width: 1320px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); display: flex; align-items: center; gap: 18px; color: #FFFFFF">
 <div style="display: flex; gap: 8px">
 <sc-for list="{{ dots }}" as="d" hint-placeholder-count="3">
@@ -157,7 +159,7 @@ button{font:inherit;cursor:pointer}
 </section>
 
 <!-- Quick actions (overlap hero) -->
-<section style="position: relative; z-index: 2; margin-top: -64px; padding: 0 clamp(20px, 4vw, 48px)">
+<section class="qa" style="position: relative; z-index: 2; margin-top: -64px; padding: 0 clamp(20px, 4vw, 48px)">
 <div style="max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px">
 <a href="adresses.html#trouver" style="background: #FFFFFF; border-radius: 14px; padding: 24px 26px; display: flex; gap: 18px; align-items: center; box-shadow: 0 10px 30px rgba(6, 42, 58, .14)">
 <span style="flex: none; width: 52px; height: 52px; border-radius: 999px; background: #F3E6E4; color: #9A5B56; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></span>
@@ -176,6 +178,8 @@ button{font:inherit;cursor:pointer}
 </a>
 </div>
 </section>
+
+</div>
 
 <!-- Holiday season -->
 <section id="fetes" style="position: relative; overflow: hidden; margin-top: clamp(56px, 6vw, 88px); background: #083549; color: #EEEBE6; padding: clamp(64px, 7vw, 96px) clamp(20px, 4vw, 48px)">
@@ -517,7 +521,7 @@ button{font:inherit;cursor:pointer}
 </div>
 <div style="border-top: 1px solid rgba(165, 185, 197, .3); padding-top: 24px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 14px; color: #A5B9C5">
 <span>© 2026 Rayan Poissonnerie &amp; Restaurant</span>
-<span><a href="#" style="color: #FFFFFF">Français</a> · <a href="#">English</a></span>
+<span><a href="index.html" lang="fr" hreflang="fr" aria-current="true" style="color: #FFFFFF">Français</a> · <a href="en.html" lang="en" hreflang="en">English</a></span>
 </div>
 </div>
 </footer>

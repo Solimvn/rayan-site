@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rayan — Careers</title>
+<link rel="icon" type="image/png" href="assets/fishmark-navy.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Fourth Ultra';src:url(assets/fourth-ultra.otf) format('opentype');font-display:swap}
+@font-face{font-family:'Rayan Times';src:url(assets/times-new-roman.ttf) format('truetype');font-display:swap}
+body{margin:0;background:#FFFFFF}
+a{color:inherit;text-decoration:none}a:hover{opacity:.85}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer}
+.pat-light{background-image:url(assets/edge-left.svg),url(assets/edge-right.svg);background-repeat:repeat-y,repeat-y;background-position:left top,right top;background-size:120px auto,120px auto}
+.pat-dark{background-image:url(assets/edge-left-dark.svg),url(assets/edge-right-dark.svg);background-repeat:repeat-y,repeat-y;background-position:left top,right top;background-size:120px auto,120px auto}
+@media (max-width:1180px){.pat-light,.pat-dark{background-image:none}.step-arrow{display:none !important}}
+.menu-btn,.m-bar{display:none}
+@media (min-width:961px){.m-drawer{display:none !important}}
+@media (max-width:960px){.nav-desk{display:none !important}.menu-btn{display:inline-flex}}
+@media (max-width:700px){.m-bar{display:flex}.hdr-cta{display:none}}
+@keyframes rl-swim{0%{transform:translateX(-70px) rotate(-6deg);opacity:0}40%{opacity:1}70%{transform:translateX(6px) rotate(2deg)}100%{transform:translateX(0) rotate(0);opacity:1}}
+@keyframes rl-bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(-2deg)}}
+@keyframes rl-rise{0%{opacity:0;transform:translateY(16px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes rl-fill{from{width:0}to{width:100%}}
+@keyframes rl-out{to{opacity:0;visibility:hidden}}
+.rl-loader{position:fixed;inset:0;z-index:9999;background:#083549;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+.rl-loader.rl-done{animation:rl-out .5s ease forwards}
+.rl-fishwrap{animation:rl-swim .9s cubic-bezier(.2,.8,.2,1) both}
+.rl-fish{width:150px;height:auto;animation:rl-bob 1.6s ease-in-out .9s infinite}
+.rl-word{width:180px;height:auto;animation:rl-rise .6s ease .45s both}
+.rl-track{width:140px;height:3px;border-radius:3px;background:#2B5266;overflow:hidden;animation:rl-rise .4s ease .6s both}
+.rl-fill{height:100%;background:#C9897F;animation:rl-fill 1.2s ease .6s both}
+@media (prefers-reduced-motion:reduce){.rl-fishwrap,.rl-fish,.rl-word,.rl-track,.rl-fill{animation:none}}
+</style>
+<style>[id]{scroll-margin-top:90px}</style>
+<script src="js/rayan.js"></script>
+</head>
+<body>
+<div id="page"></div>
+<template id="page-template">
+
+<div style="font-family: 'Bicyclette', 'Outfit', system-ui, sans-serif; color: #083549; background: #FFFFFF; overflow-x: clip">
+<sc-if value="{{ loaderOn }}" hint-placeholder-val="{{ false }}">
+<div class="{{ loaderClass }}" role="status" aria-live="polite" aria-label="Loading Rayan">
+<div class="rl-fishwrap"><img class="rl-fish" src="assets/loader-fish-white.png" alt=""></div>
+<img class="rl-word" src="assets/loader-word-white.png" alt="Rayan">
+<div class="rl-track"><div class="rl-fill"></div></div>
+</div>
+</sc-if>
+
+
+<!-- Top strip -->
+<div style="background: #062A3A; color: #EEEBE6; font-size: 13px; letter-spacing: .04em">
+<div style="max-width: 1320px; margin: 0 auto; padding: 9px clamp(20px, 4vw, 48px); display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: space-between; align-items: center">
+<span>4 locations in Montreal · Open 7 days a week</span>
+<span style="display: flex; gap: 12px"><a href="carrieres.html" lang="fr" hreflang="fr" style="color: #A5B9C5">FR</a><span aria-hidden="true" style="color: #A5B9C5">|</span><a href="carrieres-en.html" lang="en" hreflang="en" aria-current="true" style="font-weight: 700; color: #FFFFFF">EN</a></span>
+</div>
+</div>
+
+<!-- Sticky header -->
+<header style="position: sticky; top: 0; z-index: 30; background: rgba(255, 255, 255, .97); border-bottom: 1px solid #EEEBE6">
+<div style="max-width: 1320px; margin: 0 auto; padding: 14px clamp(20px, 4vw, 48px); display: flex; gap: 24px; align-items: center; justify-content: space-between">
+<a href="en.html" aria-label="Rayan — home"><img src="assets/lockup-navy.png" alt="Rayan Fish Market &amp; Restaurant" style="height: 42px; width: auto"></a>
+<nav class="nav-desk" aria-label="Main navigation" style="display: flex; gap: 28px; font-size: 16px; font-weight: 500">
+<a href="menu-en.html#boil" style="display: flex; align-items: center; gap: 6px">Seafood Boil <span style="font-size: 11px; font-weight: 700; letter-spacing: .06em; background: #A76560; color: #FFFFFF; padding: 3px 7px; border-radius: 999px">NEW</span></a>
+<a href="menu-en.html">Menu</a><a href="menu-en.html#comptoir">Fish market</a><a href="adresses-en.html">Locations</a><a href="traiteur-en.html">Catering</a>
+</nav>
+<div style="display: flex; gap: 10px; align-items: center">
+<a class="hdr-cta" href="adresses-en.html#trouver" style="padding: 12px 20px; border: 1.5px solid #083549; border-radius: 999px; font-weight: 600; font-size: 15px">Reserve</a>
+<a class="hdr-cta" href="adresses-en.html#trouver" style="padding: 12px 22px; background: #9A5B56; color: #FFFFFF; border-radius: 999px; font-weight: 600; font-size: 15px">Order</a>
+<button class="menu-btn" type="button" onClick="{{ toggleMenu }}" aria-expanded="{{ menuExpanded }}" aria-controls="menu-mobile" aria-label="{{ menuLabel }}" style="width: 46px; height: 46px; border-radius: 999px; border: 1.5px solid #083549; background: #FFFFFF; color: #083549; align-items: center; justify-content: center"><sc-if value="{{ menuClosed }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></sc-if><sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></sc-if></button>
+</div>
+</div>
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+<div class="m-drawer" id="menu-mobile" style="border-top: 1px solid #EEEBE6; background: #FFFFFF; max-height: calc(100vh - 74px); overflow-y: auto">
+<nav aria-label="Mobile navigation" style="max-width: 1320px; margin: 0 auto; padding: 4px clamp(20px, 4vw, 48px) 28px; display: flex; flex-direction: column">
+<a href="menu-en.html#boil" onClick="{{ closeMenu }}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; border-bottom: 1px solid #EEEBE6; font-size: 20px; font-weight: 600"><span>Seafood Boil <span style="font-size: 11px; font-weight: 700; letter-spacing: .06em; background: #A76560; color: #FFFFFF; padding: 3px 7px; border-radius: 999px; vertical-align: middle">NEW</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+<a href="menu-en.html" onClick="{{ closeMenu }}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; border-bottom: 1px solid #EEEBE6; font-size: 20px; font-weight: 600"><span>Menu</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+<a href="menu-en.html#comptoir" onClick="{{ closeMenu }}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; border-bottom: 1px solid #EEEBE6; font-size: 20px; font-weight: 600"><span>Fish market</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+<a href="adresses-en.html" onClick="{{ closeMenu }}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; border-bottom: 1px solid #EEEBE6; font-size: 20px; font-weight: 600"><span>Locations</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+<a href="traiteur-en.html" onClick="{{ closeMenu }}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; border-bottom: 1px solid #EEEBE6; font-size: 20px; font-weight: 600"><span>Catering</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+<a href="carrieres-en.html" onClick="{{ closeMenu }}" aria-current="page" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; border-bottom: 1px solid #EEEBE6; font-size: 20px; font-weight: 600; color: #9A5B56"><span>Careers</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 22px"><a href="adresses-en.html#trouver" onClick="{{ closeMenu }}" style="text-align: center; padding: 14px 12px; border: 1.5px solid #083549; border-radius: 999px; font-weight: 700; font-size: 16px">Reserve</a><a href="adresses-en.html#trouver" onClick="{{ closeMenu }}" style="text-align: center; padding: 14px 12px; background: #9A5B56; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 16px">Order</a></div>
+<p style="margin: 18px 0 0; font-size: 14px; color: #4A6372; text-align: center">4 locations in Montreal · Open 7 days a week</p>
+</nav>
+</div>
+</sc-if>
+</header>
+
+<!-- Page hero -->
+<section style="position: relative; min-height: 500px; display: flex; align-items: center; overflow: hidden; background: #083549">
+<img src="assets/chef-monkfish.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 25%">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6, 42, 58, .94) 0%, rgba(6, 42, 58, .78) 45%, rgba(6, 42, 58, .2) 85%)"></div>
+<div style="position: relative; width: 100%; max-width: 1320px; margin: 0 auto; padding: 72px clamp(20px, 4vw, 48px); box-sizing: border-box; color: #FFFFFF; display: flex; flex-direction: column; gap: 18px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: .16em; color: #EEEBE6">CAREERS · WE'RE HIRING</span>
+<h1 style="margin: 0; font-family: 'Fourth Ultra', 'Outfit', cursive; font-weight: 400; font-size: clamp(52px, 6vw, 92px); line-height: 1">Join the Rayan team.</h1>
+<p style="margin: 0; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.55; max-width: 580px; color: #EEEBE6">At the counter, in the kitchen or on the floor, we're looking for people who love fresh fish, teamwork and welcoming guests.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px">
+<a href="#postes" onClick="{{ jump.postes }}" style="padding: 16px 28px; background: #9A5B56; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 16px">See the jobs</a>
+<a href="#postuler" onClick="{{ jump.postuler }}" style="padding: 16px 28px; background: #FFFFFF; color: #083549; border-radius: 999px; font-weight: 700; font-size: 16px">Apply now</a>
+</div>
+</div>
+</section>
+
+<!-- Why Rayan -->
+<section class="pat-light" style="background-color: #EEEBE6; padding: clamp(56px, 6vw, 88px) clamp(20px, 4vw, 48px)">
+<div style="max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: .16em; color: #8E4F4A">WHY RAYAN</span>
+<h2 style="margin: 0; font-size: clamp(32px, 3.4vw, 50px); line-height: 1.05; font-weight: 800">Working with us</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px">
+<div style="background: #FFFFFF; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
+<span style="width: 52px; height: 52px; border-radius: 999px; background: #083549; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c3-4 8-5.5 13-3l5-3v12l-5-3c-5 2.5-10 1-13-3z"/><circle cx="7.5" cy="11" r=".8"/></svg></span>
+<h3 style="margin: 0; font-size: 20px; font-weight: 800">A unique trade</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55">The Egyptian-style fish counter: a skill you won't find anywhere else in Montreal.</p>
+</div>
+<div style="background: #FFFFFF; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
+<span style="width: 52px; height: 52px; border-radius: 999px; background: #083549; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.4 6.8 19.2l1-5.9L3.5 9.2l5.9-.8z"/></svg></span>
+<h3 style="margin: 0; font-size: 20px; font-weight: 800">Established in 2006</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55">A solid Montreal business, with loyal customers for nearly 20 years.</p>
+</div>
+<div style="background: #FFFFFF; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
+<span style="width: 52px; height: 52px; border-radius: 999px; background: #083549; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+<h3 style="margin: 0; font-size: 20px; font-weight: 800">4 locations</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55">Côte-des-Neiges, Downtown, Saint-Léonard and Saint-Laurent: pick the one closest to you.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Open positions -->
+<section id="postes" class="pat-light" style="background-color: #FFFFFF; padding: clamp(56px, 6vw, 88px) clamp(20px, 4vw, 48px)">
+<div style="max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px 48px; align-items: flex-end; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: .16em; color: #8E4F4A">OPEN POSITIONS</span>
+<h2 style="margin: 0; font-size: clamp(32px, 3.4vw, 50px); line-height: 1.05; font-weight: 800">We're looking for</h2>
+</div>
+<span style="font-size: 12px; font-weight: 700; letter-spacing: .06em; color: #5A3D00; background: #F6E3A8; padding: 6px 11px; border-radius: 999px">SAMPLE POSITIONS · TO BE CONFIRMED</span>
+</div>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px">
+<li style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; justify-content: space-between; background: #FFFFFF; border-radius: 14px; padding: 22px 24px; box-shadow: 0 4px 16px rgba(6, 42, 58, .06)">
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 6px">
+<h3 style="margin: 0; font-size: 21px; font-weight: 800">Fishmonger</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5">Welcome customers at the counter, give advice, weigh and prepare the fish.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; font-size: 13px; font-weight: 700">
+<span style="background: #E4ECF0; padding: 5px 10px; border-radius: 999px">Full time or part time</span>
+<span style="background: #E4ECF0; padding: 5px 10px; border-radius: 999px">All our locations</span>
+</div>
+</div>
+<a href="#postuler" onClick="{{ jump.postuler }}" style="padding: 13px 22px; background: #083549; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 15px">Apply</a>
+</li>
+<li style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; justify-content: space-between; background: #FFFFFF; border-radius: 14px; padding: 22px 24px; box-shadow: 0 4px 16px rgba(6, 42, 58, .06)">
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 6px">
+<h3 style="margin: 0; font-size: 21px; font-weight: 800">Cook</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5">Grill, sauté and fry fish and seafood following our recipes.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; font-size: 13px; font-weight: 700">
+<span style="background: #E4ECF0; padding: 5px 10px; border-radius: 999px">Full time or part time</span>
+<span style="background: #E4ECF0; padding: 5px 10px; border-radius: 999px">All our locations</span>
+</div>
+</div>
+<a href="#postuler" onClick="{{ jump.postuler }}" style="padding: 13px 22px; background: #083549; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 15px">Apply</a>
+</li>
+<li style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; justify-content: space-between; background: #FFFFFF; border-radius: 14px; padding: 22px 24px; box-shadow: 0 4px 16px rgba(6, 42, 58, .06)">
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 6px">
+<h3 style="margin: 0; font-size: 21px; font-weight: 800">Server</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5">Welcome tables, explain the counter concept and handle service.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; font-size: 13px; font-weight: 700">
+<span style="background: #E4ECF0; padding: 5px 10px; border-radius: 999px">Part time</span>
+<span style="background: #E4ECF0; padding: 5px 10px; border-radius: 999px">All our locations</span>
+</div>
+</div>
+<a href="#postuler" onClick="{{ jump.postuler }}" style="padding: 13px 22px; background: #083549; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 15px">Apply</a>
+</li>
+<li style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; justify-content: space-between; background: #FFFFFF; border-radius: 14px; padding: 22px 24px; box-shadow: 0 4px 16px rgba(6, 42, 58, .06)">
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 6px">
+<h3 style="margin: 0; font-size: 21px; font-weight: 800">Cashier</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5">Handle payments, takeout orders and greeting guests.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; font-size: 13px; font-weight: 700">
+<span style="background: #E4ECF0; padding: 5px 10px; border-radius: 999px">Part time</span>
+<span style="background: #E4ECF0; padding: 5px 10px; border-radius: 999px">All our locations</span>
+</div>
+</div>
+<a href="#postuler" onClick="{{ jump.postuler }}" style="padding: 13px 22px; background: #083549; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 15px">Apply</a>
+</li>
+<li style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; justify-content: space-between; background: #FFFFFF; border-radius: 14px; padding: 22px 24px; box-shadow: 0 4px 16px rgba(6, 42, 58, .06)">
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 6px">
+<h3 style="margin: 0; font-size: 21px; font-weight: 800">Dishwasher</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5">Keep the kitchen clean and organized during service.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; font-size: 13px; font-weight: 700">
+<span style="background: #E4ECF0; padding: 5px 10px; border-radius: 999px">Part time</span>
+<span style="background: #E4ECF0; padding: 5px 10px; border-radius: 999px">All our locations</span>
+</div>
+</div>
+<a href="#postuler" onClick="{{ jump.postuler }}" style="padding: 13px 22px; background: #083549; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 15px">Apply</a>
+</li>
+</ul>
+<p style="margin: 0; font-size: 16px">No position fits you? <a href="#postuler" onClick="{{ jump.postuler }}" style="font-weight: 700; text-decoration: underline">Send a general application</a>, we'll keep your résumé on file.</p>
+</div>
+</section>
+
+<!-- Application form -->
+<section id="postuler" style="background: #083549; color: #EEEBE6; padding: clamp(56px, 6vw, 88px) clamp(20px, 4vw, 48px)">
+<div style="max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px 72px; align-items: flex-start">
+<div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: .16em; color: #C9897F">APPLY</span>
+<h2 style="margin: 0; font-family: 'Fourth Ultra', cursive; font-weight: 400; font-size: clamp(48px, 5vw, 72px); line-height: 1; color: #FFFFFF">We can't wait to meet you.</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6">Fill in the form and attach your résumé. Our team will contact you if your profile fits a position.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #A5B9C5">You can also drop off your résumé at any of our four locations.</p>
+</div>
+<form style="flex: 1.4 1 520px; min-width: 0; background: #EEEBE6; color: #083549; border-radius: 18px; padding: clamp(24px, 3vw, 36px); display: flex; flex-direction: column; gap: 18px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="prenom" style="font-size: 15px; font-weight: 700">First name</label><input id="prenom" type="text" style="padding: 13px 14px; border: 1.5px solid #C9C3B8; border-radius: 10px; font: inherit; font-size: 16px; background: #FFFFFF; color: #083549"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="nom" style="font-size: 15px; font-weight: 700">Name</label><input id="nom" type="text" style="padding: 13px 14px; border: 1.5px solid #C9C3B8; border-radius: 10px; font: inherit; font-size: 16px; background: #FFFFFF; color: #083549"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="courriel" style="font-size: 15px; font-weight: 700">Email</label><input id="courriel" type="email" style="padding: 13px 14px; border: 1.5px solid #C9C3B8; border-radius: 10px; font: inherit; font-size: 16px; background: #FFFFFF; color: #083549"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="tel" style="font-size: 15px; font-weight: 700">Phone</label><input id="tel" type="tel" style="padding: 13px 14px; border: 1.5px solid #C9C3B8; border-radius: 10px; font: inherit; font-size: 16px; background: #FFFFFF; color: #083549"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="poste" style="font-size: 15px; font-weight: 700">Desired position</label><select id="poste" style="padding: 13px 14px; border: 1.5px solid #C9C3B8; border-radius: 10px; font: inherit; font-size: 16px; background: #FFFFFF; color: #083549"><option>Choose a position</option><option>Fishmonger</option><option>Cook</option><option>Server</option><option>Cashier</option><option>Dishwasher</option><option>General application</option></select></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="adresse" style="font-size: 15px; font-weight: 700">Preferred location</label><select id="adresse" style="padding: 13px 14px; border: 1.5px solid #C9C3B8; border-radius: 10px; font: inherit; font-size: 16px; background: #FFFFFF; color: #083549"><option>Choose a location</option><option>Côte-des-Neiges</option><option>Downtown</option><option>Saint-Léonard</option><option>Saint-Laurent</option><option>Any</option></select></div>
+</div>
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px">
+<legend style="font-size: 15px; font-weight: 700; margin-bottom: 8px">Availability</legend>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px">
+<label for="dispo-sem" style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1.5px solid #C9C3B8; border-radius: 10px; font-size: 15px; font-weight: 600; background: #FFFFFF"><input id="dispo-sem" type="checkbox" style="width: 20px; height: 20px; accent-color: #9A5B56">Weekdays</label>
+<label for="dispo-soir" style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1.5px solid #C9C3B8; border-radius: 10px; font-size: 15px; font-weight: 600; background: #FFFFFF"><input id="dispo-soir" type="checkbox" style="width: 20px; height: 20px; accent-color: #9A5B56">Evenings</label>
+<label for="dispo-we" style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1.5px solid #C9C3B8; border-radius: 10px; font-size: 15px; font-weight: 600; background: #FFFFFF"><input id="dispo-we" type="checkbox" style="width: 20px; height: 20px; accent-color: #9A5B56">Weekends</label>
+</div>
+</fieldset>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="cv" style="font-size: 15px; font-weight: 700">Résumé (PDF or Word)</label><input id="cv" type="file" style="padding: 12px; border: 1.5px dashed #9A5B56; border-radius: 10px; font: inherit; font-size: 15px; background: #FFFFFF"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="msg" style="font-size: 15px; font-weight: 700">Tell us about yourself <span style="font-weight: 500; color: #56656F">(optional)</span></label><textarea id="msg" rows="4" style="padding: 13px 14px; border: 1.5px solid #C9C3B8; border-radius: 10px; font: inherit; font-size: 16px; resize: vertical"></textarea></div>
+<button type="button" style="align-self: flex-start; padding: 16px 30px; border: 0; background: #9A5B56; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 16px">Send my application</button>
+</form>
+</div>
+</section>
+
+<!-- Footer -->
+<footer style="background: #083549; color: #EEEBE6; padding: 72px clamp(20px, 4vw, 48px) 32px">
+<div style="max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 44px">
+<div style="display: flex; flex-wrap: wrap; gap: 40px 64px; justify-content: space-between">
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 18px">
+<img src="assets/lockup-white.png" alt="Rayan Fish Market &amp; Restaurant" style="height: 50px; width: auto; align-self: flex-start">
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #A5B9C5; max-width: 300px">A fish market and seafood restaurant in the style of Egypt's fish markets, since 2006.</p>
+</div>
+<nav aria-label="Locations" style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: .14em; color: #C9897F">OUR LOCATIONS</span>
+<span style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px"><a href="tel:+15147356866">Côte-des-Neiges · (514) 735-6866</a><sc-if value="{{ st0.isOpen }}" hint-placeholder-val="{{ true }}"><span style="display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 800; letter-spacing: .04em; color: #8FE0A8"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 999px; background: #5CCB7E"></span>OPEN</span></sc-if><sc-if value="{{ st0.isClosed }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 800; letter-spacing: .04em; color: #FF9C90"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 999px; background: #F06A5B"></span>CLOSED</span></sc-if></span>
+<span style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px"><a href="tel:+15149310606">Downtown · (514) 931-0606</a><sc-if value="{{ st1.isOpen }}" hint-placeholder-val="{{ true }}"><span style="display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 800; letter-spacing: .04em; color: #8FE0A8"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 999px; background: #5CCB7E"></span>OPEN</span></sc-if><sc-if value="{{ st1.isClosed }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 800; letter-spacing: .04em; color: #FF9C90"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 999px; background: #F06A5B"></span>CLOSED</span></sc-if></span>
+<span style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px"><a href="tel:+15147256868">Saint-Léonard · (514) 725-6868</a><sc-if value="{{ st2.isOpen }}" hint-placeholder-val="{{ true }}"><span style="display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 800; letter-spacing: .04em; color: #8FE0A8"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 999px; background: #5CCB7E"></span>OPEN</span></sc-if><sc-if value="{{ st2.isClosed }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 800; letter-spacing: .04em; color: #FF9C90"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 999px; background: #F06A5B"></span>CLOSED</span></sc-if></span>
+<span style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px"><a href="tel:+15143316999">Saint-Laurent · (514) 331-6999</a><sc-if value="{{ st3.isOpen }}" hint-placeholder-val="{{ true }}"><span style="display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 800; letter-spacing: .04em; color: #8FE0A8"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 999px; background: #5CCB7E"></span>OPEN</span></sc-if><sc-if value="{{ st3.isClosed }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 800; letter-spacing: .04em; color: #FF9C90"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 999px; background: #F06A5B"></span>CLOSED</span></sc-if></span>
+</nav>
+<nav aria-label="Explore" style="flex: 0 1 160px; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: .14em; color: #C9897F">EXPLORE</span>
+<a href="en.html">Home</a><a href="menu-en.html#boil">Seafood Boil</a><a href="menu-en.html#comptoir">Fish market</a><a href="traiteur-en.html">Catering</a><a href="carrieres-en.html" aria-current="page" style="font-weight: 700; color: #FFFFFF">Careers</a>
+</nav>
+<nav aria-label="Order" style="flex: 0 1 180px; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: .14em; color: #C9897F">ORDER</span>
+<a href="#">Reserve (Libro)</a><a href="adresses-en.html#trouver">Uber Eats</a><a href="adresses-en.html#trouver">DoorDash</a>
+</nav>
+<nav aria-label="Franchisee portal" style="flex: 0 1 200px; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: .14em; color: #C9897F">FRANCHISEES</span>
+<a href="espace-franchises.html" style="display: inline-flex; align-items: center; gap: 8px; font-weight: 700"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>My account</a>
+<span style="font-size: 13px; line-height: 1.45; color: #A5B9C5">Supplier orders, deliveries and sales for your location.</span>
+</nav>
+</div>
+<div style="border-top: 1px solid rgba(165, 185, 197, .3); padding-top: 24px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 14px; color: #A5B9C5">
+<span>© 2026 Rayan Fish Market &amp; Restaurant</span>
+<span><a href="carrieres.html" lang="fr" hreflang="fr">Français</a> · <a href="carrieres-en.html" lang="en" hreflang="en" aria-current="true" style="color: #FFFFFF">English</a></span>
+</div>
+</div>
+</footer>
+
+<!-- Mobile sticky action bar -->
+<div class="m-bar" style="position: sticky; bottom: 0; z-index: 40; gap: 10px; padding: 12px 16px; background: #FFFFFF; box-shadow: 0 -6px 20px rgba(6, 42, 58, .12)">
+<a href="#postuler" onClick="{{ jump.postuler }}" style="flex: 1; text-align: center; padding: 15px 12px; background: #9A5B56; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 16px">Apply now</a>
+</div>
+
+</div>
+</template>
+<script>
+class Component extends DCLogic {
+componentDidMount() {
+this.startLoader();
+this.clock = setInterval(() => this.forceUpdate(), 60000);
+}
+componentWillUnmount() {
+clearTimeout(this._rl1); clearTimeout(this._rl2); clearTimeout(this._rl3);
+clearInterval(this.clock);
+}
+startLoader() {
+const start = Date.now();
+const done = () => {
+if (this._rlDone) return;
+this._rlDone = true;
+const wait = Math.max(0, 1500 - (Date.now() - start));
+this._rl1 = setTimeout(() => {
+this.setState({ loader: 'out' });
+this._rl2 = setTimeout(() => this.setState({ loader: 'off' }), 550);
+}, wait);
+};
+if (document.readyState === 'complete') done(); else window.addEventListener('load', done, { once: true });
+this._rl3 = setTimeout(done, 4000);
+}
+menuJump(e, id) {
+if (e && e.preventDefault) e.preventDefault();
+this.setState({ menuOpen: false });
+setTimeout(() => this.jumpTo(null, id), 60);
+}
+jumpTo(e, id) {
+const el = document.getElementById(id);
+if (!el) return;
+if (e && e.preventDefault) e.preventDefault();
+const hdr = document.querySelector('header');
+let off = el.tagName === 'SECTION' ? 0 : 24;
+if (hdr && getComputedStyle(hdr).position === 'sticky') off += hdr.offsetHeight;
+let sc = el.parentElement;
+while (sc && !(sc.scrollHeight > sc.clientHeight + 1 && /(auto|scroll)/.test(getComputedStyle(sc).overflowY))) sc = sc.parentElement;
+const delta = el.getBoundingClientRect().top - off;
+(sc || window).scrollBy({ top: delta, behavior: 'smooth' });
+}
+renderVals() {
+// Heures d'ouverture par adresse : [ouverture, fermeture] de dimanche à samedi. Temporaire : 11 h – 21 h tous les jours.
+const HRS = [11, 21];
+const WEEK = [HRS, HRS, HRS, HRS, HRS, HRS, HRS];
+const HOURS = [WEEK, WEEK, WEEK, WEEK]; // Côte-des-Neiges, Centre-ville, Saint-Léonard, Saint-Laurent
+const _p = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
+const _g = (k) => (_p.find((x) => x.type === k) || {}).value;
+const _d = Math.max(0, ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(_g('weekday')));
+const _t = Number(_g('hour')) + Number(_g('minute')) / 60;
+const _fh = (h) => ((Math.floor(h) + 11) % 12 + 1) + (h % 1 ? ':' + String(Math.round((h % 1) * 60)).padStart(2, '0') : '') + (h >= 12 && h < 24 ? ' p.m.' : ' a.m.');
+const _st = (w) => { const [o, c] = w[_d]; const open = _t >= o && _t < c; return { isOpen: open, isClosed: !open, note: open ? 'Closes at ' + _fh(c) : (_t < o ? 'Opens at ' + _fh(o) : 'Opens tomorrow at ' + _fh(w[(_d + 1) % 7][0])) }; };
+const st0 = _st(HOURS[0]), st1 = _st(HOURS[1]), st2 = _st(HOURS[2]), st3 = _st(HOURS[3]);
+return { loaderOn: ((this.state && this.state.loader) || 'on') !== 'off', loaderClass: ((this.state && this.state.loader) === 'out') ? 'rl-loader rl-done' : 'rl-loader', menuOpen: !!(this.state && this.state.menuOpen), menuClosed: !(this.state && this.state.menuOpen), menuExpanded: (this.state && this.state.menuOpen) ? 'true' : 'false', menuLabel: (this.state && this.state.menuOpen) ? 'Close menu' : 'Open menu', toggleMenu: () => this.setState({ menuOpen: !(this.state && this.state.menuOpen) }), closeMenu: () => this.setState({ menuOpen: false }), mjump: { postes: (e) => this.menuJump(e, 'postes'), postuler: (e) => this.menuJump(e, 'postuler') },
+jump: { postes: (e) => this.jumpTo(e, 'postes'), postuler: (e) => this.jumpTo(e, 'postuler') }, st0, st1, st2, st3 };
+}
+}
+</script>
+</body>
+</html>

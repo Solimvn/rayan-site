@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rayan — Our locations</title>
+<link rel="icon" type="image/png" href="assets/fishmark-navy.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Fourth Ultra';src:url(assets/fourth-ultra.otf) format('opentype');font-display:swap}
+@font-face{font-family:'Rayan Times';src:url(assets/times-new-roman.ttf) format('truetype');font-display:swap}
+body{margin:0;background:#FFFFFF}
+a{color:inherit;text-decoration:none}a:hover{opacity:.85}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer}
+.pat-light{background-image:url(assets/edge-left.svg),url(assets/edge-right.svg);background-repeat:repeat-y,repeat-y;background-position:left top,right top;background-size:120px auto,120px auto}
+.pat-dark{background-image:url(assets/edge-left-dark.svg),url(assets/edge-right-dark.svg);background-repeat:repeat-y,repeat-y;background-position:left top,right top;background-size:120px auto,120px auto}
+@media (max-width:1180px){.pat-light,.pat-dark{background-image:none}.step-arrow{display:none !important}}
+.menu-btn,.m-bar{display:none}
+@media (min-width:961px){.m-drawer{display:none !important}}
+@media (max-width:960px){.nav-desk{display:none !important}.menu-btn{display:inline-flex}}
+@media (max-width:700px){.m-bar{display:flex}.hdr-cta{display:none}}
+@keyframes rl-swim{0%{transform:translateX(-70px) rotate(-6deg);opacity:0}40%{opacity:1}70%{transform:translateX(6px) rotate(2deg)}100%{transform:translateX(0) rotate(0);opacity:1}}
+@keyframes rl-bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(-2deg)}}
+@keyframes rl-rise{0%{opacity:0;transform:translateY(16px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes rl-fill{from{width:0}to{width:100%}}
+@keyframes rl-out{to{opacity:0;visibility:hidden}}
+.rl-loader{position:fixed;inset:0;z-index:9999;background:#083549;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+.rl-loader.rl-done{animation:rl-out .5s ease forwards}
+.rl-fishwrap{animation:rl-swim .9s cubic-bezier(.2,.8,.2,1) both}
+.rl-fish{width:150px;height:auto;animation:rl-bob 1.6s ease-in-out .9s infinite}
+.rl-word{width:180px;height:auto;animation:rl-rise .6s ease .45s both}
+.rl-track{width:140px;height:3px;border-radius:3px;background:#2B5266;overflow:hidden;animation:rl-rise .4s ease .6s both}
+.rl-fill{height:100%;background:#C9897F;animation:rl-fill 1.2s ease .6s both}
+@media (prefers-reduced-motion:reduce){.rl-fishwrap,.rl-fish,.rl-word,.rl-track,.rl-fill{animation:none}}
+</style>
+<style>[id]{scroll-margin-top:90px}</style>
+<script src="js/rayan.js"></script>
+</head>
+<body>
+<div id="page"></div>
+<template id="page-template">
+
+<div style="font-family: 'Bicyclette', 'Outfit', system-ui, sans-serif; color: #083549; background: #FFFFFF; overflow-x: clip">
+<sc-if value="{{ loaderOn }}" hint-placeholder-val="{{ false }}">
+<div class="{{ loaderClass }}" role="status" aria-live="polite" aria-label="Loading Rayan">
+<div class="rl-fishwrap"><img class="rl-fish" src="assets/loader-fish-white.png" alt=""></div>
+<img class="rl-word" src="assets/loader-word-white.png" alt="Rayan">
+<div class="rl-track"><div class="rl-fill"></div></div>
+</div>
+</sc-if>
+
+
+<!-- Top strip -->
+<div style="background: #062A3A; color: #EEEBE6; font-size: 13px; letter-spacing: .04em">
+<div style="max-width: 1320px; margin: 0 auto; padding: 9px clamp(20px, 4vw, 48px); display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: space-between; align-items: center">
+<span>4 locations in Montreal · Open 7 days a week</span>
+<span style="display: flex; gap: 12px"><a href="adresses.html" lang="fr" hreflang="fr" style="color: #A5B9C5">FR</a><span aria-hidden="true" style="color: #A5B9C5">|</span><a href="adresses-en.html" lang="en" hreflang="en" aria-current="true" style="font-weight: 700; color: #FFFFFF">EN</a></span>
+</div>
+</div>
+
+<!-- Sticky header -->
+<header style="position: sticky; top: 0; z-index: 30; background: rgba(255, 255, 255, .97); border-bottom: 1px solid #EEEBE6">
+<div style="max-width: 1320px; margin: 0 auto; padding: 14px clamp(20px, 4vw, 48px); display: flex; gap: 24px; align-items: center; justify-content: space-between">
+<a href="en.html" aria-label="Rayan — home"><img src="assets/lockup-navy.png" alt="Rayan Fish Market &amp; Restaurant" style="height: 42px; width: auto"></a>
+<nav class="nav-desk" aria-label="Main navigation" style="display: flex; gap: 28px; font-size: 16px; font-weight: 500">
+<a href="menu-en.html#boil" style="display: flex; align-items: center; gap: 6px">Seafood Boil <span style="font-size: 11px; font-weight: 700; letter-spacing: .06em; background: #A76560; color: #FFFFFF; padding: 3px 7px; border-radius: 999px">NEW</span></a>
+<a href="menu-en.html">Menu</a><a href="menu-en.html#comptoir">Fish market</a><a href="adresses-en.html" aria-current="page" style="font-weight: 700; border-bottom: 2px solid #9A5B56; padding-bottom: 2px">Locations</a><a href="traiteur-en.html">Catering</a>
+</nav>
+<div style="display: flex; gap: 10px; align-items: center">
+<a class="hdr-cta" href="#trouver" onClick="{{ jump.trouver }}" style="padding: 12px 20px; border: 1.5px solid #083549; border-radius: 999px; font-weight: 600; font-size: 15px">Reserve</a>
+<a class="hdr-cta" href="#trouver" onClick="{{ jump.trouver }}" style="padding: 12px 22px; background: #9A5B56; color: #FFFFFF; border-radius: 999px; font-weight: 600; font-size: 15px">Order</a>
+<button class="menu-btn" type="button" onClick="{{ toggleMenu }}" aria-expanded="{{ menuExpanded }}" aria-controls="menu-mobile" aria-label="{{ menuLabel }}" style="width: 46px; height: 46px; border-radius: 999px; border: 1.5px solid #083549; background: #FFFFFF; color: #083549; align-items: center; justify-content: center"><sc-if value="{{ menuClosed }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></sc-if><sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></sc-if></button>
+</div>
+</div>
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+<div class="m-drawer" id="menu-mobile" style="border-top: 1px solid #EEEBE6; background: #FFFFFF; max-height: calc(100vh - 74px); overflow-y: auto">
+<nav aria-label="Mobile navigation" style="max-width: 1320px; margin: 0 auto; padding: 4px clamp(20px, 4vw, 48px) 28px; display: flex; flex-direction: column">
+<a href="menu-en.html#boil" onClick="{{ closeMenu }}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; border-bottom: 1px solid #EEEBE6; font-size: 20px; font-weight: 600"><span>Seafood Boil <span style="font-size: 11px; font-weight: 700; letter-spacing: .06em; background: #A76560; color: #FFFFFF; padding: 3px 7px; border-radius: 999px; vertical-align: middle">NEW</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+<a href="menu-en.html" onClick="{{ closeMenu }}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; border-bottom: 1px solid #EEEBE6; font-size: 20px; font-weight: 600"><span>Menu</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+<a href="menu-en.html#comptoir" onClick="{{ closeMenu }}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; border-bottom: 1px solid #EEEBE6; font-size: 20px; font-weight: 600"><span>Fish market</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+<a href="adresses-en.html" onClick="{{ closeMenu }}" aria-current="page" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; border-bottom: 1px solid #EEEBE6; font-size: 20px; font-weight: 600; color: #9A5B56"><span>Locations</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+<a href="traiteur-en.html" onClick="{{ closeMenu }}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; border-bottom: 1px solid #EEEBE6; font-size: 20px; font-weight: 600"><span>Catering</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+<a href="carrieres-en.html" onClick="{{ closeMenu }}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; border-bottom: 1px solid #EEEBE6; font-size: 20px; font-weight: 600"><span>Careers</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 22px"><a href="#trouver" onClick="{{ mjump.trouver }}" style="text-align: center; padding: 14px 12px; border: 1.5px solid #083549; border-radius: 999px; font-weight: 700; font-size: 16px">Reserve</a><a href="#trouver" onClick="{{ mjump.trouver }}" style="text-align: center; padding: 14px 12px; background: #9A5B56; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 16px">Order</a></div>
+<p style="margin: 18px 0 0; font-size: 14px; color: #4A6372; text-align: center">4 locations in Montreal · Open 7 days a week</p>
+</nav>
+</div>
+</sc-if>
+</header>
+
+<!-- Page hero -->
+<section style="position: relative; min-height: 380px; display: flex; align-items: center; overflow: hidden; background: #083549">
+<img src="assets/chef-monkfish.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 30%">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6, 42, 58, .94) 0%, rgba(6, 42, 58, .8) 50%, rgba(6, 42, 58, .3) 90%)"></div>
+<div style="position: relative; width: 100%; max-width: 1320px; margin: 0 auto; padding: 64px clamp(20px, 4vw, 48px); box-sizing: border-box; color: #FFFFFF; display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: .16em; color: #EEEBE6">OUR LOCATIONS</span>
+<h1 style="margin: 0; font-family: 'Fourth Ultra', 'Outfit', cursive; font-weight: 400; font-size: clamp(52px, 6vw, 88px); line-height: 1">Four Rayans in Montreal.</h1>
+<p style="margin: 0; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.55; max-width: 560px; color: #EEEBE6">Open 7 days a week. Find the Rayan closest to you.</p>
+</div>
+</section>
+
+<!-- Location finder -->
+<section id="trouver" class="pat-light" style="background-color: #EEEBE6; padding: clamp(48px, 5vw, 80px) clamp(20px, 4vw, 48px)">
+<div style="max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<!-- list -->
+<div role="group" aria-label="Our locations" style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{ cards }}" as="c" hint-placeholder-count="4">
+<sc-if value="{{ c.active }}" hint-placeholder-val="{{ false }}"><div style="border-radius: 14px; border: 2px solid #9A5B56; background: #FFFFFF; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 8px 20px rgba(6, 42, 58, .1)">
+<button type="button" aria-pressed="true" onClick="{{ c.pick }}" style="display: flex; gap: 14px; align-items: flex-start; border: 0; background: transparent; padding: 0; color: #083549; text-align: left"><span style="flex: none; width: 40px; height: 40px; border-radius: 999px; background: #9A5B56; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 19px">{{ c.name }}</strong><span style="font-size: 15px; line-height: 1.45">{{ c.l1 }}<br>{{ c.l2 }}</span></span></button>
+<div style="display: flex; flex-direction: column; gap: 8px; padding-left: 54px">
+<a href="{{ c.telHref }}" style="font-size: 15px; font-weight: 700">{{ c.tel }}</a>
+<span style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 14px"><sc-if value="{{ c.isOpen }}" hint-placeholder-val="{{ true }}"><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; letter-spacing: .04em; color: #1F5A35; background: #E3EFE5; padding: 4px 10px; border-radius: 999px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 999px; background: #2E8B4E"></span>OPEN</span></sc-if><sc-if value="{{ c.isClosed }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; letter-spacing: .04em; color: #A3271B; background: #FBE4E1; padding: 4px 10px; border-radius: 999px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 999px; background: #C8372A"></span>CLOSED</span></sc-if><span style="color: #4A5D68">{{ c.note }}</span></span>
+<span style="font-size: 14px; color: #4A5D68">{{ c.hoursText }}</span>
+<sc-if value="{{ c.libro }}" hint-placeholder-val="{{ false }}"><a href="#" style="text-align: center; padding: 11px 14px; background: #9A5B56; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 14px">Reserve on Libro</a></sc-if>
+<sc-if value="{{ c.call }}" hint-placeholder-val="{{ true }}"><a href="{{ c.telHref }}" style="text-align: center; padding: 10px 14px; border: 1.5px solid #083549; border-radius: 999px; font-weight: 700; font-size: 14px">Call to reserve or order</a></sc-if>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<a href="#" aria-label="{{ c.ueLabel }}" style="text-align: center; padding: 10px 8px; background: #083549; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 14px">Uber Eats</a>
+<a href="#" aria-label="{{ c.ddLabel }}" style="text-align: center; padding: 9px 8px; border: 1.5px solid #083549; border-radius: 999px; font-weight: 700; font-size: 14px">DoorDash</a>
+</div>
+</div>
+</div></sc-if>
+<sc-if value="{{ c.idle }}" hint-placeholder-val="{{ true }}"><div style="border-radius: 14px; border: 2px solid transparent; background: rgba(255, 255, 255, .75); padding: 16px 18px; display: flex; flex-direction: column; gap: 12px">
+<button type="button" aria-pressed="false" onClick="{{ c.pick }}" style="display: flex; gap: 14px; align-items: flex-start; border: 0; background: transparent; padding: 0; color: #083549; text-align: left"><span style="flex: none; width: 40px; height: 40px; border-radius: 999px; background: #DCE5EA; color: #083549; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 19px">{{ c.name }}</strong><span style="font-size: 15px; line-height: 1.45">{{ c.l1 }}<br>{{ c.l2 }}</span></span></button>
+<div style="display: flex; flex-direction: column; gap: 8px; padding-left: 54px">
+<a href="{{ c.telHref }}" style="font-size: 15px; font-weight: 700">{{ c.tel }}</a>
+<span style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 14px"><sc-if value="{{ c.isOpen }}" hint-placeholder-val="{{ true }}"><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; letter-spacing: .04em; color: #1F5A35; background: #E3EFE5; padding: 4px 10px; border-radius: 999px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 999px; background: #2E8B4E"></span>OPEN</span></sc-if><sc-if value="{{ c.isClosed }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; letter-spacing: .04em; color: #A3271B; background: #FBE4E1; padding: 4px 10px; border-radius: 999px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 999px; background: #C8372A"></span>CLOSED</span></sc-if><span style="color: #4A5D68">{{ c.note }}</span></span>
+<span style="font-size: 14px; color: #4A5D68">{{ c.hoursText }}</span>
+<sc-if value="{{ c.libro }}" hint-placeholder-val="{{ false }}"><a href="#" style="text-align: center; padding: 11px 14px; background: #9A5B56; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 14px">Reserve on Libro</a></sc-if>
+<sc-if value="{{ c.call }}" hint-placeholder-val="{{ true }}"><a href="{{ c.telHref }}" style="text-align: center; padding: 10px 14px; border: 1.5px solid #083549; border-radius: 999px; font-weight: 700; font-size: 14px">Call to reserve or order</a></sc-if>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<a href="#" aria-label="{{ c.ueLabel }}" style="text-align: center; padding: 10px 8px; background: #083549; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 14px">Uber Eats</a>
+<a href="#" aria-label="{{ c.ddLabel }}" style="text-align: center; padding: 9px 8px; border: 1.5px solid #083549; border-radius: 999px; font-weight: 700; font-size: 14px">DoorDash</a>
+</div>
+</div>
+</div></sc-if>
+</sc-for>
+</div>
+<!-- map + details -->
+<div style="flex: 2 1 560px; display: flex; flex-direction: column; gap: 16px">
+<div style="position: relative; width: 100%; aspect-ratio: 600 / 440; border-radius: 18px; overflow: hidden; background: #CFDDE5">
+<img src="assets/map.svg" alt="Simplified map of the island of Montreal with our four locations" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<sc-if value="{{ p0on }}" hint-placeholder-val="{{ true }}"><button type="button" aria-label="Côte-des-Neiges (selected)" onClick="{{ go0 }}" style="position: absolute; left: 49.7%; top: 66.4%; transform: translate(-50%, -100%); border: 0; background: transparent; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 4px"><span style="white-space: nowrap; font-size: 13px; font-weight: 800; color: #FFFFFF; background: #9A5B56; padding: 5px 10px; border-radius: 999px; box-shadow: 0 4px 10px rgba(0, 0, 0, .2)">Côte-des-Neiges</span><span aria-hidden="true" style="display: flex; flex-direction: column; align-items: center"><span style="width: 62px; height: 62px; border-radius: 999px; background: #9A5B56; border: 3px solid #FFFFFF; box-shadow: 0 6px 16px rgba(0, 0, 0, .25); display: flex; align-items: center; justify-content: center; box-sizing: border-box"><img src="assets/fishmark-white.png" alt="" style="width: 72%; height: auto"></span><span style="width: 0; height: 0; margin-top: -2px; border-left: 14px solid transparent; border-right: 14px solid transparent; border-top: 18px solid #FFFFFF"></span></span></button></sc-if>
+<sc-if value="{{ p0off }}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="Côte-des-Neiges" onClick="{{ go0 }}" style="position: absolute; left: 49.7%; top: 66.4%; transform: translate(-50%, -100%); border: 0; background: transparent; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 4px"><span style="white-space: nowrap; font-size: 12px; font-weight: 700; color: #083549; background: #FFFFFF; padding: 4px 9px; border-radius: 999px; box-shadow: 0 2px 6px rgba(0, 0, 0, .12)">Côte-des-Neiges</span><span aria-hidden="true" style="display: flex; flex-direction: column; align-items: center"><span style="width: 46px; height: 46px; border-radius: 999px; background: #083549; border: 3px solid #FFFFFF; box-shadow: 0 3px 8px rgba(0, 0, 0, .18); display: flex; align-items: center; justify-content: center; box-sizing: border-box"><img src="assets/fishmark-white.png" alt="" style="width: 72%; height: auto"></span><span style="width: 0; height: 0; margin-top: -2px; border-left: 10px solid transparent; border-right: 10px solid transparent; border-top: 13px solid #FFFFFF"></span></span></button></sc-if>
+<sc-if value="{{ p1on }}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="Downtown (selected)" onClick="{{ go1 }}" style="position: absolute; left: 56.3%; top: 75.5%; transform: translate(-50%, -100%); border: 0; background: transparent; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 4px"><span style="white-space: nowrap; font-size: 13px; font-weight: 800; color: #FFFFFF; background: #9A5B56; padding: 5px 10px; border-radius: 999px; box-shadow: 0 4px 10px rgba(0, 0, 0, .2)">Downtown</span><span aria-hidden="true" style="display: flex; flex-direction: column; align-items: center"><span style="width: 62px; height: 62px; border-radius: 999px; background: #9A5B56; border: 3px solid #FFFFFF; box-shadow: 0 6px 16px rgba(0, 0, 0, .25); display: flex; align-items: center; justify-content: center; box-sizing: border-box"><img src="assets/fishmark-white.png" alt="" style="width: 72%; height: auto"></span><span style="width: 0; height: 0; margin-top: -2px; border-left: 14px solid transparent; border-right: 14px solid transparent; border-top: 18px solid #FFFFFF"></span></span></button></sc-if>
+<sc-if value="{{ p1off }}" hint-placeholder-val="{{ true }}"><button type="button" aria-label="Downtown" onClick="{{ go1 }}" style="position: absolute; left: 56.3%; top: 75.5%; transform: translate(-50%, -100%); border: 0; background: transparent; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 4px"><span style="white-space: nowrap; font-size: 12px; font-weight: 700; color: #083549; background: #FFFFFF; padding: 4px 9px; border-radius: 999px; box-shadow: 0 2px 6px rgba(0, 0, 0, .12)">Downtown</span><span aria-hidden="true" style="display: flex; flex-direction: column; align-items: center"><span style="width: 46px; height: 46px; border-radius: 999px; background: #083549; border: 3px solid #FFFFFF; box-shadow: 0 3px 8px rgba(0, 0, 0, .18); display: flex; align-items: center; justify-content: center; box-sizing: border-box"><img src="assets/fishmark-white.png" alt="" style="width: 72%; height: auto"></span><span style="width: 0; height: 0; margin-top: -2px; border-left: 10px solid transparent; border-right: 10px solid transparent; border-top: 13px solid #FFFFFF"></span></span></button></sc-if>
+<sc-if value="{{ p2on }}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="Saint-Léonard (selected)" onClick="{{ go2 }}" style="position: absolute; left: 72.0%; top: 40.5%; transform: translate(-50%, -100%); border: 0; background: transparent; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 4px"><span style="white-space: nowrap; font-size: 13px; font-weight: 800; color: #FFFFFF; background: #9A5B56; padding: 5px 10px; border-radius: 999px; box-shadow: 0 4px 10px rgba(0, 0, 0, .2)">Saint-Léonard</span><span aria-hidden="true" style="display: flex; flex-direction: column; align-items: center"><span style="width: 62px; height: 62px; border-radius: 999px; background: #9A5B56; border: 3px solid #FFFFFF; box-shadow: 0 6px 16px rgba(0, 0, 0, .25); display: flex; align-items: center; justify-content: center; box-sizing: border-box"><img src="assets/fishmark-white.png" alt="" style="width: 72%; height: auto"></span><span style="width: 0; height: 0; margin-top: -2px; border-left: 14px solid transparent; border-right: 14px solid transparent; border-top: 18px solid #FFFFFF"></span></span></button></sc-if>
+<sc-if value="{{ p2off }}" hint-placeholder-val="{{ true }}"><button type="button" aria-label="Saint-Léonard" onClick="{{ go2 }}" style="position: absolute; left: 72.0%; top: 40.5%; transform: translate(-50%, -100%); border: 0; background: transparent; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 4px"><span style="white-space: nowrap; font-size: 12px; font-weight: 700; color: #083549; background: #FFFFFF; padding: 4px 9px; border-radius: 999px; box-shadow: 0 2px 6px rgba(0, 0, 0, .12)">Saint-Léonard</span><span aria-hidden="true" style="display: flex; flex-direction: column; align-items: center"><span style="width: 46px; height: 46px; border-radius: 999px; background: #083549; border: 3px solid #FFFFFF; box-shadow: 0 3px 8px rgba(0, 0, 0, .18); display: flex; align-items: center; justify-content: center; box-sizing: border-box"><img src="assets/fishmark-white.png" alt="" style="width: 72%; height: auto"></span><span style="width: 0; height: 0; margin-top: -2px; border-left: 10px solid transparent; border-right: 10px solid transparent; border-top: 13px solid #FFFFFF"></span></span></button></sc-if>
+<sc-if value="{{ p3on }}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="Saint-Laurent (selected)" onClick="{{ go3 }}" style="position: absolute; left: 41.7%; top: 52.7%; transform: translate(-50%, -100%); border: 0; background: transparent; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 4px"><span style="white-space: nowrap; font-size: 13px; font-weight: 800; color: #FFFFFF; background: #9A5B56; padding: 5px 10px; border-radius: 999px; box-shadow: 0 4px 10px rgba(0, 0, 0, .2)">Saint-Laurent</span><span aria-hidden="true" style="display: flex; flex-direction: column; align-items: center"><span style="width: 62px; height: 62px; border-radius: 999px; background: #9A5B56; border: 3px solid #FFFFFF; box-shadow: 0 6px 16px rgba(0, 0, 0, .25); display: flex; align-items: center; justify-content: center; box-sizing: border-box"><img src="assets/fishmark-white.png" alt="" style="width: 72%; height: auto"></span><span style="width: 0; height: 0; margin-top: -2px; border-left: 14px solid transparent; border-right: 14px solid transparent; border-top: 18px solid #FFFFFF"></span></span></button></sc-if>
+<sc-if value="{{ p3off }}" hint-placeholder-val="{{ true }}"><button type="button" aria-label="Saint-Laurent" onClick="{{ go3 }}" style="position: absolute; left: 41.7%; top: 52.7%; transform: translate(-50%, -100%); border: 0; background: transparent; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 4px"><span style="white-space: nowrap; font-size: 12px; font-weight: 700; color: #083549; background: #FFFFFF; padding: 4px 9px; border-radius: 999px; box-shadow: 0 2px 6px rgba(0, 0, 0, .12)">Saint-Laurent</span><span aria-hidden="true" style="display: flex; flex-direction: column; align-items: center"><span style="width: 46px; height: 46px; border-radius: 999px; background: #083549; border: 3px solid #FFFFFF; box-shadow: 0 3px 8px rgba(0, 0, 0, .18); display: flex; align-items: center; justify-content: center; box-sizing: border-box"><img src="assets/fishmark-white.png" alt="" style="width: 72%; height: auto"></span><span style="width: 0; height: 0; margin-top: -2px; border-left: 10px solid transparent; border-right: 10px solid transparent; border-top: 13px solid #FFFFFF"></span></span></button></sc-if>
+</div>
+<div style="background: #FFFFFF; border-radius: 18px; padding: 26px; display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: center; justify-content: space-between; box-shadow: 0 8px 24px rgba(6, 42, 58, .08)">
+<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 30px; font-weight: 800">{{ cur.name }}</h2>
+<span style="display: flex; gap: 10px; align-items: flex-start; font-size: 16px; line-height: 1.45"><span style="color: #9A5B56; margin-top: 2px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span>{{ cur.l1 }}<br>{{ cur.l2 }}</span></span>
+<span style="display: flex; gap: 10px; align-items: center; font-size: 16px"><span style="color: #9A5B56"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><a href="{{ cur.telHref }}" style="font-weight: 700">{{ cur.tel }}</a></span>
+<span style="display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; font-size: 16px"><span style="color: #9A5B56"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>{{ cur.hoursText }} <sc-if value="{{ cur.isOpen }}" hint-placeholder-val="{{ true }}"><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; letter-spacing: .04em; color: #1F5A35; background: #E3EFE5; padding: 4px 10px; border-radius: 999px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 999px; background: #2E8B4E"></span>OPEN</span></sc-if><sc-if value="{{ cur.isClosed }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; letter-spacing: .04em; color: #A3271B; background: #FBE4E1; padding: 4px 10px; border-radius: 999px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 999px; background: #C8372A"></span>CLOSED</span></sc-if><span style="font-size: 14px; color: #4A5D68">{{ cur.note }}</span></span>
+</div>
+<div style="flex: 1 1 280px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<a href="{{ cur.map }}" style="grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 18px; background: #083549; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 15px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>Directions</a>
+<sc-if value="{{ curLibro }}" hint-placeholder-val="{{ false }}"><a href="#" style="grid-column: 1 / -1; text-align: center; padding: 14px 18px; background: #9A5B56; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 15px">Reserve on Libro</a></sc-if>
+<sc-if value="{{ curCall }}" hint-placeholder-val="{{ true }}"><a href="{{ cur.telHref }}" style="grid-column: 1 / -1; text-align: center; padding: 14px 18px; background: #9A5B56; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 15px">Call to reserve or order</a></sc-if>
+<sc-if value="{{ curLibro }}" hint-placeholder-val="{{ false }}"><a href="{{ cur.telHref }}" style="grid-column: 1 / -1; text-align: center; padding: 12px 18px; border: 1.5px solid #083549; border-radius: 999px; font-weight: 700; font-size: 15px">Call to reserve or order</a></sc-if>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Contact -->
+<section id="contact" style="background: #083549; color: #EEEBE6; padding: clamp(56px, 6vw, 88px) clamp(20px, 4vw, 48px)">
+<div style="max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px 72px; align-items: flex-start">
+<div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: .16em; color: #C9897F">CONTACT US</span>
+<h2 style="margin: 0; font-family: 'Fourth Ultra', cursive; font-weight: 400; font-size: clamp(48px, 5vw, 72px); line-height: 1; color: #FFFFFF">Have a question?</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6">For a last-minute reservation or a quick question, call your Rayan directly. For anything else, write to us.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #A5B9C5">For an event of 20 people or more, use our <a href="traiteur-en.html#soumission" style="color: #FFFFFF; font-weight: 700; text-decoration: underline">catering quote request</a>.</p>
+</div>
+<form style="flex: 1.4 1 520px; min-width: 0; background: #EEEBE6; color: #083549; border-radius: 18px; padding: clamp(24px, 3vw, 36px); display: flex; flex-direction: column; gap: 18px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="c-nom" style="font-size: 15px; font-weight: 700">Name</label><input id="c-nom" type="text" style="padding: 13px 14px; border: 1.5px solid #C9C3B8; border-radius: 10px; font: inherit; font-size: 16px; background: #FFFFFF; color: #083549"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="c-courriel" style="font-size: 15px; font-weight: 700">Email</label><input id="c-courriel" type="email" style="padding: 13px 14px; border: 1.5px solid #C9C3B8; border-radius: 10px; font: inherit; font-size: 16px; background: #FFFFFF; color: #083549"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="c-adresse" style="font-size: 15px; font-weight: 700">Location</label><select id="c-adresse" style="padding: 13px 14px; border: 1.5px solid #C9C3B8; border-radius: 10px; font: inherit; font-size: 16px; background: #FFFFFF; color: #083549"><option>Any</option><option>Côte-des-Neiges</option><option>Downtown</option><option>Saint-Léonard</option><option>Saint-Laurent</option></select></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="c-sujet" style="font-size: 15px; font-weight: 700">Subject</label><select id="c-sujet" style="padding: 13px 14px; border: 1.5px solid #C9C3B8; border-radius: 10px; font: inherit; font-size: 16px; background: #FFFFFF; color: #083549"><option>General question</option><option>Feedback on my visit</option><option>Partnership</option><option>Other</option></select></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="c-msg" style="font-size: 15px; font-weight: 700">Message</label><textarea id="c-msg" rows="5" style="padding: 13px 14px; border: 1.5px solid #C9C3B8; border-radius: 10px; font: inherit; font-size: 16px; resize: vertical"></textarea></div>
+<button type="button" style="align-self: flex-start; padding: 16px 30px; border: 0; background: #9A5B56; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 16px">Send</button>
+</form>
+</div>
+</section>
+
+<!-- Footer -->
+<footer style="background: #083549; color: #EEEBE6; padding: 72px clamp(20px, 4vw, 48px) 32px">
+<div style="max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 44px">
+<div style="display: flex; flex-wrap: wrap; gap: 40px 64px; justify-content: space-between">
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 18px">
+<img src="assets/lockup-white.png" alt="Rayan Fish Market &amp; Restaurant" style="height: 50px; width: auto; align-self: flex-start">
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #A5B9C5; max-width: 300px">A fish market and seafood restaurant in the style of Egypt's fish markets, since 2006.</p>
+</div>
+<nav aria-label="Locations" style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: .14em; color: #C9897F">OUR LOCATIONS</span>
+<span style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px"><a href="tel:+15147356866">Côte-des-Neiges · (514) 735-6866</a><sc-if value="{{ st0.isOpen }}" hint-placeholder-val="{{ true }}"><span style="display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 800; letter-spacing: .04em; color: #8FE0A8"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 999px; background: #5CCB7E"></span>OPEN</span></sc-if><sc-if value="{{ st0.isClosed }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 800; letter-spacing: .04em; color: #FF9C90"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 999px; background: #F06A5B"></span>CLOSED</span></sc-if></span>
+<span style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px"><a href="tel:+15149310606">Downtown · (514) 931-0606</a><sc-if value="{{ st1.isOpen }}" hint-placeholder-val="{{ true }}"><span style="display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 800; letter-spacing: .04em; color: #8FE0A8"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 999px; background: #5CCB7E"></span>OPEN</span></sc-if><sc-if value="{{ st1.isClosed }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 800; letter-spacing: .04em; color: #FF9C90"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 999px; background: #F06A5B"></span>CLOSED</span></sc-if></span>
+<span style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px"><a href="tel:+15147256868">Saint-Léonard · (514) 725-6868</a><sc-if value="{{ st2.isOpen }}" hint-placeholder-val="{{ true }}"><span style="display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 800; letter-spacing: .04em; color: #8FE0A8"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 999px; background: #5CCB7E"></span>OPEN</span></sc-if><sc-if value="{{ st2.isClosed }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 800; letter-spacing: .04em; color: #FF9C90"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 999px; background: #F06A5B"></span>CLOSED</span></sc-if></span>
+<span style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px"><a href="tel:+15143316999">Saint-Laurent · (514) 331-6999</a><sc-if value="{{ st3.isOpen }}" hint-placeholder-val="{{ true }}"><span style="display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 800; letter-spacing: .04em; color: #8FE0A8"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 999px; background: #5CCB7E"></span>OPEN</span></sc-if><sc-if value="{{ st3.isClosed }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 800; letter-spacing: .04em; color: #FF9C90"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 999px; background: #F06A5B"></span>CLOSED</span></sc-if></span>
+</nav>
+<nav aria-label="Explore" style="flex: 0 1 160px; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: .14em; color: #C9897F">EXPLORE</span>
+<a href="en.html">Home</a><a href="menu-en.html#boil">Seafood Boil</a><a href="menu-en.html#comptoir">Fish market</a><a href="traiteur-en.html">Catering</a><a href="carrieres-en.html">Careers</a>
+</nav>
+<nav aria-label="Order" style="flex: 0 1 180px; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: .14em; color: #C9897F">ORDER</span>
+<a href="#">Reserve (Libro)</a><a href="#trouver" onClick="{{ jump.trouver }}">Uber Eats</a><a href="#trouver" onClick="{{ jump.trouver }}">DoorDash</a>
+</nav>
+<nav aria-label="Franchisee portal" style="flex: 0 1 200px; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: .14em; color: #C9897F">FRANCHISEES</span>
+<a href="espace-franchises.html" style="display: inline-flex; align-items: center; gap: 8px; font-weight: 700"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>My account</a>
+<span style="font-size: 13px; line-height: 1.45; color: #A5B9C5">Supplier orders, deliveries and sales for your location.</span>
+</nav>
+</div>
+<div style="border-top: 1px solid rgba(165, 185, 197, .3); padding-top: 24px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 14px; color: #A5B9C5">
+<span>© 2026 Rayan Fish Market &amp; Restaurant</span>
+<span><a href="adresses.html" lang="fr" hreflang="fr">Français</a> · <a href="adresses-en.html" lang="en" hreflang="en" aria-current="true" style="color: #FFFFFF">English</a></span>
+</div>
+</div>
+</footer>
+
+<!-- Mobile sticky action bar -->
+<div class="m-bar" style="position: sticky; bottom: 0; z-index: 40; gap: 10px; padding: 12px 16px; background: #FFFFFF; box-shadow: 0 -6px 20px rgba(6, 42, 58, .12)">
+<a href="#trouver" onClick="{{ jump.trouver }}" style="flex: 1; text-align: center; padding: 15px 12px; border: 1.5px solid #083549; border-radius: 999px; font-weight: 700; font-size: 16px">Reserve</a>
+<a href="#trouver" onClick="{{ jump.trouver }}" style="flex: 1; text-align: center; padding: 15px 12px; background: #9A5B56; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 16px">Order</a>
+</div>
+
+</div>
+</template>
+<script>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { sel: 0 };
+}
+componentDidMount() {
+this.startLoader();
+this.timer = setInterval(() => this.forceUpdate(), 60000);
+}
+componentWillUnmount() {
+clearTimeout(this._rl1); clearTimeout(this._rl2); clearTimeout(this._rl3);
+clearInterval(this.timer);
+}
+startLoader() {
+const start = Date.now();
+const done = () => {
+if (this._rlDone) return;
+this._rlDone = true;
+const wait = Math.max(0, 1500 - (Date.now() - start));
+this._rl1 = setTimeout(() => {
+this.setState({ loader: 'out' });
+this._rl2 = setTimeout(() => this.setState({ loader: 'off' }), 550);
+}, wait);
+};
+if (document.readyState === 'complete') done(); else window.addEventListener('load', done, { once: true });
+this._rl3 = setTimeout(done, 4000);
+}
+menuJump(e, id) {
+if (e && e.preventDefault) e.preventDefault();
+this.setState({ menuOpen: false });
+setTimeout(() => this.jumpTo(null, id), 60);
+}
+jumpTo(e, id) {
+const el = document.getElementById(id);
+if (!el) return;
+if (e && e.preventDefault) e.preventDefault();
+const hdr = document.querySelector('header');
+let off = el.tagName === 'SECTION' ? 0 : 24;
+if (hdr && getComputedStyle(hdr).position === 'sticky') off += hdr.offsetHeight;
+let sc = el.parentElement;
+while (sc && !(sc.scrollHeight > sc.clientHeight + 1 && /(auto|scroll)/.test(getComputedStyle(sc).overflowY))) sc = sc.parentElement;
+const delta = el.getBoundingClientRect().top - off;
+(sc || window).scrollBy({ top: delta, behavior: 'smooth' });
+}
+renderVals() {
+const L = [
+{ name: "Côte-des-Neiges", l1: "6080, ch. de la Côte-des-Neiges", l2: "Montréal, QC H3S 1Z7", tel: "(514) 735-6866", telHref: 'tel:+15147356866', libro: false, map: "https://www.google.com/maps/dir/?api=1&destination=6080%2C+ch.+de+la+C%C3%B4te-des-Neiges%2C+Montr%C3%A9al%2C+QC+H3S+1Z7" },
+{ name: "Downtown", l1: "2079, rue Sainte-Catherine O.", l2: "Montréal, QC H3H 1M6", tel: "(514) 931-0606", telHref: 'tel:+15149310606', libro: false, map: "https://www.google.com/maps/dir/?api=1&destination=2079%2C+rue+Sainte-Catherine+O.%2C+Montr%C3%A9al%2C+QC+H3H+1M6" },
+{ name: "Saint-Léonard", l1: "7210, boul. Langelier", l2: "Saint-Léonard, QC H1S 2X6", tel: "(514) 725-6868", telHref: 'tel:+15147256868', libro: true, map: "https://www.google.com/maps/dir/?api=1&destination=7210%2C+boul.+Langelier%2C+Saint-L%C3%A9onard%2C+QC+H1S+2X6" },
+{ name: "Saint-Laurent", l1: "1114, boul. Marcel-Laurin", l2: "Saint-Laurent, QC H4R 1J7", tel: "(514) 331-6999", telHref: 'tel:+15143316999', libro: false, map: "https://www.google.com/maps/dir/?api=1&destination=1114%2C+boul.+Marcel-Laurin%2C+Saint-Laurent%2C+QC+H4R+1J7" }
+];
+// Heures d'ouverture [ouverture, fermeture] en heures, de dimanche (0) à samedi (6). Temporaire : 11 h – 21 h tous les jours.
+const H = [[11, 21], [11, 21], [11, 21], [11, 21], [11, 21], [11, 21], [11, 21]];
+const now = new Date();
+const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(now);
+const get = (t) => (parts.find((x) => x.type === t) || {}).value;
+const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
+const t = Number(get('hour')) + Number(get('minute')) / 60;
+const fmtH = (h) => ((Math.floor(h) + 11) % 12 + 1) + (h % 1 ? ':' + String(Math.round((h % 1) * 60)).padStart(2, '0') : '') + (h >= 12 && h < 24 ? ' p.m.' : ' a.m.');
+const statusFor = () => {
+const [o, c] = H[day < 0 ? 0 : day];
+const open = t >= o && t < c;
+const next = H[(day + 1) % 7][0];
+return { isOpen: open, isClosed: !open, note: open ? 'Closes at ' + fmtH(c) : (t < o ? 'Opens at ' + fmtH(o) : 'Opens tomorrow at ' + fmtH(next)), hoursText: 'Mon – Sun · ' + fmtH(H[1][0]) + ' – ' + fmtH(H[1][1]) };
+};
+L.forEach((l) => Object.assign(l, statusFor()));
+const sel = this.state.sel || 0;
+const cur = L[sel];
+const cards = L.map((l, i) => ({ ...l, call: true, ueLabel: 'Uber Eats — ' + l.name, ddLabel: 'DoorDash — ' + l.name, active: i === sel, idle: i !== sel, pick: () => this.setState({ sel: i }) }));
+const pins = {};
+L.forEach((l, i) => { pins['p' + i + 'on'] = i === sel; pins['p' + i + 'off'] = i !== sel; pins['go' + i] = () => this.setState({ sel: i }); });
+return { loaderOn: ((this.state && this.state.loader) || 'on') !== 'off', loaderClass: ((this.state && this.state.loader) === 'out') ? 'rl-loader rl-done' : 'rl-loader', menuOpen: !!(this.state && this.state.menuOpen), menuClosed: !(this.state && this.state.menuOpen), menuExpanded: (this.state && this.state.menuOpen) ? 'true' : 'false', menuLabel: (this.state && this.state.menuOpen) ? 'Close menu' : 'Open menu', toggleMenu: () => this.setState({ menuOpen: !(this.state && this.state.menuOpen) }), closeMenu: () => this.setState({ menuOpen: false }), mjump: { trouver: (e) => this.menuJump(e, 'trouver'), contact: (e) => this.menuJump(e, 'contact') },
+jump: { trouver: (e) => this.jumpTo(e, 'trouver'), contact: (e) => this.jumpTo(e, 'contact') }, cards, cur, curLibro: cur.libro, curCall: !cur.libro, ...pins, st0: L[0], st1: L[1], st2: L[2], st3: L[3] };
+}
+}
+</script>
+</body>
+</html>
