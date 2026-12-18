@@ -65,7 +65,6 @@ button{font:inherit;cursor:pointer}
 <div style="max-width: 1320px; margin: 0 auto; padding: 14px clamp(20px, 4vw, 48px); display: flex; gap: 24px; align-items: center; justify-content: space-between">
 <a href="en.html" aria-label="Rayan — home"><img src="assets/lockup-navy.png" alt="Rayan Fish Market &amp; Restaurant" style="height: 42px; width: auto"></a>
 <nav class="nav-desk" aria-label="Main navigation" style="display: flex; gap: 28px; font-size: 16px; font-weight: 500">
-<a href="menu-en.html#boil" style="display: flex; align-items: center; gap: 6px">Seafood Boil <span style="font-size: 11px; font-weight: 700; letter-spacing: .06em; background: #A76560; color: #FFFFFF; padding: 3px 7px; border-radius: 999px">NEW</span></a>
 <a href="menu-en.html">Menu</a><a href="menu-en.html#comptoir">Fish market</a><a href="adresses-en.html">Locations</a><a href="traiteur-en.html" aria-current="page" style="font-weight: 700; border-bottom: 2px solid #9A5B56; padding-bottom: 2px">Catering</a>
 </nav>
 <div style="display: flex; gap: 10px; align-items: center">
@@ -77,7 +76,6 @@ button{font:inherit;cursor:pointer}
 <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
 <div class="m-drawer" id="menu-mobile" style="border-top: 1px solid #EEEBE6; background: #FFFFFF; max-height: calc(100vh - 74px); overflow-y: auto">
 <nav aria-label="Mobile navigation" style="max-width: 1320px; margin: 0 auto; padding: 4px clamp(20px, 4vw, 48px) 28px; display: flex; flex-direction: column">
-<a href="menu-en.html#boil" onClick="{{ closeMenu }}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; border-bottom: 1px solid #EEEBE6; font-size: 20px; font-weight: 600"><span>Seafood Boil <span style="font-size: 11px; font-weight: 700; letter-spacing: .06em; background: #A76560; color: #FFFFFF; padding: 3px 7px; border-radius: 999px; vertical-align: middle">NEW</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
 <a href="menu-en.html" onClick="{{ closeMenu }}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; border-bottom: 1px solid #EEEBE6; font-size: 20px; font-weight: 600"><span>Menu</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
 <a href="menu-en.html#comptoir" onClick="{{ closeMenu }}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; border-bottom: 1px solid #EEEBE6; font-size: 20px; font-weight: 600"><span>Fish market</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
 <a href="adresses-en.html" onClick="{{ closeMenu }}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; border-bottom: 1px solid #EEEBE6; font-size: 20px; font-weight: 600"><span>Locations</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
@@ -97,7 +95,7 @@ button{font:inherit;cursor:pointer}
 <div style="position: relative; width: 100%; max-width: 1320px; margin: 0 auto; padding: 72px clamp(20px, 4vw, 48px); box-sizing: border-box; color: #FFFFFF; display: flex; flex-direction: column; gap: 18px">
 <span style="font-size: 13px; font-weight: 700; letter-spacing: .16em; color: #EEEBE6">CATERING &amp; EVENTS</span>
 <h1 style="margin: 0; font-family: 'Fourth Ultra', 'Outfit', cursive; font-weight: 400; font-size: clamp(52px, 6vw, 92px); line-height: 1">A seafood feast<br>for your event.</h1>
-<p style="margin: 0; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.55; max-width: 580px; color: #EEEBE6">Sharing platters, Seafood Boil or individual plates for your gatherings. For 20 people or more.</p>
+<p style="margin: 0; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.55; max-width: 580px; color: #EEEBE6">Sharing platters or individual plates for your gatherings. For 20 people or more.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px">
 <a href="#soumission" onClick="{{ jump.soumission }}" style="padding: 16px 28px; background: #9A5B56; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 16px">Request a quote</a>
 <a href="#formules" onClick="{{ jump.formules }}" style="padding: 16px 28px; background: #FFFFFF; color: #083549; border-radius: 999px; font-weight: 700; font-size: 16px">See the options</a>
@@ -162,7 +160,7 @@ button{font:inherit;cursor:pointer}
 <div style="display: flex; flex-wrap: wrap; gap: 12px 48px; align-items: flex-end; justify-content: space-between">
 <div style="display: flex; flex-direction: column; gap: 10px">
 <span style="font-size: 13px; font-weight: 700; letter-spacing: .16em; color: #8E4F4A">OUR OPTIONS</span>
-<h2 style="margin: 0; font-size: clamp(32px, 3.4vw, 50px); line-height: 1.05; font-weight: 800">Three options for your group</h2>
+<h2 style="margin: 0; font-size: clamp(32px, 3.4vw, 50px); line-height: 1.05; font-weight: 800">Two options for your group</h2>
 </div>
 <p style="margin: 0; font-size: 16px; line-height: 1.55; max-width: 440px">Not sure how much to order? Tell us how many of you there will be: our expert fishmongers work out the quantities for you. We do the heavy lifting.</p>
 </div>
@@ -183,15 +181,6 @@ button{font:inherit;cursor:pointer}
 <h3 style="margin: 0; font-size: 30px; line-height: 1.1; font-weight: 800">Individual plates</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.6">One plate per guest, handy for meetings and business lunches.</p>
 <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px"><li style="display: flex; gap: 10px; align-items: flex-start; font-size: 16px; line-height: 1.5"><span aria-hidden="true" style="flex: none; margin-top: 8px; width: 7px; height: 7px; border-radius: 999px; background: #8E4F4A"></span>Choice of our individual plates</li><li style="display: flex; gap: 10px; align-items: flex-start; font-size: 16px; line-height: 1.5"><span aria-hidden="true" style="flex: none; margin-top: 8px; width: 7px; height: 7px; border-radius: 999px; background: #8E4F4A"></span>Individually packed</li><li style="display: flex; gap: 10px; align-items: flex-start; font-size: 16px; line-height: 1.5"><span aria-hidden="true" style="flex: none; margin-top: 8px; width: 7px; height: 7px; border-radius: 999px; background: #8E4F4A"></span>Easy to serve and hand out</li></ul>
-</div>
-</article>
-<article style="flex: 1 1 340px; background: #94544F; color: #FFFFFF; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column">
-<img src="assets/seafood-boil.jpg" alt="Seafood boil: lobster, crab, shrimp, corn and potatoes" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover">
-<div style="padding: 30px; display: flex; flex-direction: column; gap: 14px; flex: 1">
-<span style="align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: .14em; background: #FFFFFF; color: #94544F; padding: 5px 10px; border-radius: 999px">NEW · BY WEIGHT</span>
-<h3 style="margin: 0; font-size: 30px; line-height: 1.1; font-weight: 800">Seafood Boil</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #F6ECEA">The ultimate sharing feast. Know the weight you want? Perfect. If not, our expert fishmongers will suggest the right quantities for your group. We take care of the rest.</p>
-<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px"><li style="display: flex; gap: 10px; align-items: flex-start; font-size: 16px; line-height: 1.5"><span aria-hidden="true" style="flex: none; margin-top: 8px; width: 7px; height: 7px; border-radius: 999px; background: #FFFFFF"></span>Shrimp, mussels, lobster tail and snow crab, by weight</li><li style="display: flex; gap: 10px; align-items: flex-start; font-size: 16px; line-height: 1.5"><span aria-hidden="true" style="flex: none; margin-top: 8px; width: 7px; height: 7px; border-radius: 999px; background: #FFFFFF"></span>Mild or spicy Cajun sauce</li><li style="display: flex; gap: 10px; align-items: flex-start; font-size: 16px; line-height: 1.5"><span aria-hidden="true" style="flex: none; margin-top: 8px; width: 7px; height: 7px; border-radius: 999px; background: #FFFFFF"></span>Corn, potatoes or half and half</li><li style="display: flex; gap: 10px; align-items: flex-start; font-size: 16px; line-height: 1.5"><span aria-hidden="true" style="flex: none; margin-top: 8px; width: 7px; height: 7px; border-radius: 999px; background: #FFFFFF"></span>Yellow rice included for every guest</li></ul>
 </div>
 </article>
 </div>
@@ -242,7 +231,7 @@ button{font:inherit;cursor:pointer}
 <div style="display: flex; flex-direction: column; gap: 6px"><label for="t-tel" style="font-size: 15px; font-weight: 700">Phone</label><input id="t-tel" type="tel" style="padding: 13px 14px; border: 1.5px solid #C9C3B8; border-radius: 10px; font: inherit; font-size: 16px; background: #FFFFFF; color: #083549"></div>
 <div style="display: flex; flex-direction: column; gap: 6px"><label for="t-date" style="font-size: 15px; font-weight: 700">Event date</label><input id="t-date" type="date" style="padding: 13px 14px; border: 1.5px solid #C9C3B8; border-radius: 10px; font: inherit; font-size: 16px; background: #FFFFFF; color: #083549"></div>
 <div style="display: flex; flex-direction: column; gap: 6px"><label for="t-nb" style="font-size: 15px; font-weight: 700">Number of people</label><input id="t-nb" type="number" min="20" placeholder="20 or more" style="padding: 13px 14px; border: 1.5px solid #C9C3B8; border-radius: 10px; font: inherit; font-size: 16px; background: #FFFFFF; color: #083549"></div>
-<div style="display: flex; flex-direction: column; gap: 6px"><label for="t-formule" style="font-size: 15px; font-weight: 700">Option</label><select id="t-formule" style="padding: 13px 14px; border: 1.5px solid #C9C3B8; border-radius: 10px; font: inherit; font-size: 16px; background: #FFFFFF; color: #083549"><option>Choose an option</option><option>Sharing platters</option><option>Individual plates</option><option>Seafood Boil</option><option>A bit of all three</option><option>I don't know yet</option></select></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="t-formule" style="font-size: 15px; font-weight: 700">Option</label><select id="t-formule" style="padding: 13px 14px; border: 1.5px solid #C9C3B8; border-radius: 10px; font: inherit; font-size: 16px; background: #FFFFFF; color: #083549"><option>Choose an option</option><option>Sharing platters</option><option>Individual plates</option><option>A bit of both</option><option>I don't know yet</option></select></div>
 <div style="display: flex; flex-direction: column; gap: 6px"><label for="t-adresse" style="font-size: 15px; font-weight: 700">Rayan location</label><select id="t-adresse" style="padding: 13px 14px; border: 1.5px solid #C9C3B8; border-radius: 10px; font: inherit; font-size: 16px; background: #FFFFFF; color: #083549"><option>Choose a location</option><option>Côte-des-Neiges</option><option>Downtown</option><option>Saint-Léonard</option><option>Saint-Laurent</option></select></div>
 <div style="display: flex; flex-direction: column; gap: 6px"><label for="t-mode" style="font-size: 15px; font-weight: 700">Pickup or delivery</label><select id="t-mode" style="padding: 13px 14px; border: 1.5px solid #C9C3B8; border-radius: 10px; font: inherit; font-size: 16px; background: #FFFFFF; color: #083549"><option>Pickup in store</option><option>Delivery by Uber (extra fee)</option></select></div>
 <div style="display: flex; flex-direction: column; gap: 6px"><label for="t-adr-liv" style="font-size: 15px; font-weight: 700">Delivery address <span style="font-weight: 500; color: #56656F">(if delivery)</span></label><input id="t-adr-liv" type="text" style="padding: 13px 14px; border: 1.5px solid #C9C3B8; border-radius: 10px; font: inherit; font-size: 16px; background: #FFFFFF; color: #083549"></div>
@@ -270,7 +259,7 @@ button{font:inherit;cursor:pointer}
 </nav>
 <nav aria-label="Explore" style="flex: 0 1 160px; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
 <span style="font-size: 13px; font-weight: 700; letter-spacing: .14em; color: #C9897F">EXPLORE</span>
-<a href="en.html">Home</a><a href="menu-en.html#boil">Seafood Boil</a><a href="menu-en.html#comptoir">Fish market</a><a href="traiteur-en.html" aria-current="page" style="font-weight: 700; color: #FFFFFF">Catering</a><a href="carrieres-en.html">Careers</a>
+<a href="en.html">Home</a><a href="menu-en.html#comptoir">Fish market</a><a href="traiteur-en.html" aria-current="page" style="font-weight: 700; color: #FFFFFF">Catering</a><a href="carrieres-en.html">Careers</a>
 </nav>
 <nav aria-label="Order" style="flex: 0 1 180px; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
 <span style="font-size: 13px; font-weight: 700; letter-spacing: .14em; color: #C9897F">ORDER</span>

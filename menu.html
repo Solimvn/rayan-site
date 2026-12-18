@@ -67,7 +67,6 @@ section[id] { scroll-margin-top: 128px; }
 <div style="max-width: 1320px; margin: 0 auto; padding: 14px clamp(20px, 4vw, 48px); display: flex; gap: 24px; align-items: center; justify-content: space-between">
 <a href="index.html" aria-label="Rayan — accueil"><img src="assets/lockup-navy.png" alt="Rayan Poissonnerie &amp; Restaurant" style="height: 42px; width: auto"></a>
 <nav class="nav-desk" aria-label="Navigation principale" style="display: flex; gap: 28px; font-size: 16px; font-weight: 500">
-<a href="#boil" onClick="{{ jump.boil }}" style="display: flex; align-items: center; gap: 6px">Seafood Boil <span style="font-size: 11px; font-weight: 700; letter-spacing: .06em; background: #A76560; color: #FFFFFF; padding: 3px 7px; border-radius: 999px">NOUVEAU</span></a>
 <a href="menu.html" aria-current="page" style="font-weight: 700; border-bottom: 2px solid #9A5B56; padding-bottom: 2px">Menu</a><a href="#comptoir" onClick="{{ jump.comptoir }}">Poissonnerie</a><a href="adresses.html">Adresses</a><a href="traiteur.html">Traiteur</a>
 </nav>
 <div style="display: flex; gap: 10px; align-items: center">
@@ -79,7 +78,6 @@ section[id] { scroll-margin-top: 128px; }
 <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
 <div class="m-drawer" id="menu-mobile" style="border-top: 1px solid #EEEBE6; background: #FFFFFF; max-height: calc(100vh - 74px); overflow-y: auto">
 <nav aria-label="Navigation mobile" style="max-width: 1320px; margin: 0 auto; padding: 4px clamp(20px, 4vw, 48px) 28px; display: flex; flex-direction: column">
-<a href="#boil" onClick="{{ mjump.boil }}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; border-bottom: 1px solid #EEEBE6; font-size: 20px; font-weight: 600"><span>Seafood Boil <span style="font-size: 11px; font-weight: 700; letter-spacing: .06em; background: #A76560; color: #FFFFFF; padding: 3px 7px; border-radius: 999px; vertical-align: middle">NOUVEAU</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
 <a href="menu.html" onClick="{{ closeMenu }}" aria-current="page" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; border-bottom: 1px solid #EEEBE6; font-size: 20px; font-weight: 600; color: #9A5B56"><span>Menu</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
 <a href="#comptoir" onClick="{{ mjump.comptoir }}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; border-bottom: 1px solid #EEEBE6; font-size: 20px; font-weight: 600"><span>Poissonnerie</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
 <a href="adresses.html" onClick="{{ closeMenu }}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; border-bottom: 1px solid #EEEBE6; font-size: 20px; font-weight: 600"><span>Adresses</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
@@ -112,7 +110,6 @@ section[id] { scroll-margin-top: 128px; }
 <!-- Category tabs -->
 <nav aria-label="Catégories du menu" style="position: sticky; top: 71px; z-index: 20; background: #FFFFFF; border-bottom: 1px solid #EEEBE6">
 <div style="max-width: 1320px; margin: 0 auto; padding: 12px clamp(20px, 4vw, 48px); display: flex; gap: 8px; overflow-x: auto; white-space: nowrap; font-size: 15px; font-weight: 600">
-<a href="#boil" onClick="{{ jump.boil }}" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: #94544F; color: #FFFFFF">Seafood Boil <span style="font-size: 11px; font-weight: 800; letter-spacing: .06em; background: #FFFFFF; color: #94544F; padding: 2px 7px; border-radius: 999px">NOUVEAU</span></a>
 <a href="#comment" onClick="{{ jump.comment }}" style="padding: 10px 16px; border-radius: 999px; background: #EEEBE6">Comment ça marche</a>
 <a href="#comptoir" onClick="{{ jump.comptoir }}" style="padding: 10px 16px; border-radius: 999px; background: #083549; color: #FFFFFF">Le comptoir</a>
 <a href="#entrees" onClick="{{ jump.entrees }}" style="padding: 10px 16px; border-radius: 999px; background: #EEEBE6">Accompagnements</a>
@@ -121,24 +118,6 @@ section[id] { scroll-margin-top: 128px; }
 </div>
 </nav>
 
-<!-- Seafood Boil recap -->
-<section id="boil" style="background: #94544F; color: #FFFFFF; padding: clamp(56px, 6vw, 88px) clamp(20px, 4vw, 48px)">
-<div style="max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px 64px; align-items: center">
-<img src="assets/seafood-boil.jpg" alt="Seafood boil : queues de homard, pattes de crabe, crevettes, maïs et pommes de terre" style="flex: 1 1 360px; width: 100%; max-width: 480px; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 16px">
-<div style="flex: 1 1 520px; display: flex; flex-direction: column; gap: 18px">
-<span style="align-self: flex-start; font-size: 13px; font-weight: 700; letter-spacing: .16em; background: #FFFFFF; color: #94544F; padding: 7px 13px; border-radius: 999px">NOUVEAU · AU POIDS</span>
-<h2 style="margin: 0; font-family: 'Fourth Ultra', 'Outfit', cursive; font-weight: 400; font-size: clamp(48px, 5vw, 76px); line-height: 1">Seafood Boil</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #F6ECEA; max-width: 600px">Tu choisis tes fruits de mer et la quantité que tu veux, on les pèse pour toi. Payé au poids, au prix du marché.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px">
-<div style="background: rgba(255, 255, 255, .12); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px"><strong style="font-size: 16px">1 · Fruits de mer</strong><span style="font-size: 15px; line-height: 1.5; color: #F6ECEA">Crevettes, moules, queue de homard, crabe des neiges</span></div>
-<div style="background: rgba(255, 255, 255, .12); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px"><strong style="font-size: 16px">2 · Sauce</strong><span style="font-size: 15px; line-height: 1.5; color: #F6ECEA">Cajun doux ou cajun épicé</span></div>
-<div style="background: rgba(255, 255, 255, .12); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px"><strong style="font-size: 16px">3 · Accompagnement</strong><span style="font-size: 15px; line-height: 1.5; color: #F6ECEA">Maïs, pommes de terre ou moitié-moitié</span></div>
-</div>
-<p style="margin: 0; font-size: 16px; font-weight: 600">Riz jaune inclus : une portion par personne avec chaque commande.</p>
-<a href="adresses.html#trouver" style="align-self: flex-start; padding: 16px 28px; background: #FFFFFF; color: #94544F; border-radius: 999px; font-weight: 700; font-size: 16px">Commander un boil</a>
-</div>
-</div>
-</section>
 
 <!-- How it works -->
 <section id="comment" class="pat-light" style="background-color: #EEEBE6; padding: clamp(56px, 6vw, 88px) clamp(20px, 4vw, 48px)">
@@ -274,7 +253,6 @@ section[id] { scroll-margin-top: 128px; }
 <div style="display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; font-size: 14px">
 <span style="display: flex; align-items: center; gap: 6px"><span style="font-size: 12px; font-weight: 700; color: #FFFFFF; background: #9A5B56; padding: 4px 9px; border-radius: 999px">Favori</span>les préférés de nos clients</span>
 <span style="display: flex; align-items: center; gap: 6px"><span style="font-size: 12px; font-weight: 700; color: #FFFFFF; background: #083549; padding: 4px 9px; border-radius: 999px">Signature Rayan</span>nos recettes emblématiques</span>
-<span style="display: flex; align-items: center; gap: 6px"><span style="font-size: 12px; font-weight: 700; color: #5A3D00; background: #F6E3A8; padding: 4px 9px; border-radius: 999px">Nouveau</span>ajouté récemment</span>
 </div>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 40px 64px; align-items: flex-start">
@@ -516,7 +494,7 @@ section[id] { scroll-margin-top: 128px; }
 </nav>
 <nav aria-label="Explorer" style="flex: 0 1 160px; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
 <span style="font-size: 13px; font-weight: 700; letter-spacing: .14em; color: #C9897F">EXPLORER</span>
-<a href="index.html">Accueil</a><a href="#boil" onClick="{{ jump.boil }}">Seafood Boil</a><a href="#comptoir" onClick="{{ jump.comptoir }}">Poissonnerie</a><a href="traiteur.html">Traiteur</a><a href="carrieres.html">Carrières</a>
+<a href="index.html">Accueil</a><a href="#comptoir" onClick="{{ jump.comptoir }}">Poissonnerie</a><a href="traiteur.html">Traiteur</a><a href="carrieres.html">Carrières</a>
 </nav>
 <nav aria-label="Commander" style="flex: 0 1 180px; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
 <span style="font-size: 13px; font-weight: 700; letter-spacing: .14em; color: #C9897F">COMMANDER</span>
