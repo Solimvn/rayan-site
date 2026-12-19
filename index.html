@@ -18,7 +18,7 @@ button{font:inherit;cursor:pointer}
 @media (min-width:961px){.m-drawer{display:none !important}}
 @media (max-width:960px){.nav-desk{display:none !important}.menu-btn{display:inline-flex}}
 @media (max-width:700px){.m-bar{display:flex}.hdr-cta{display:none}}
-@container (max-width:700px){.hero{min-height:0!important;flex-direction:column!important;align-items:stretch!important}.hero-in{padding-top:40px!important;padding-bottom:28px!important}.hero-in>div{gap:18px!important}.hero-in h1,.hero-in h2{font-size:46px!important;line-height:1!important}.hero-in p{font-size:17px!important}.hero .hero-tag{font-size:12px!important;letter-spacing:.08em!important;padding:7px 12px!important}.hero .hero-btns{gap:10px!important}.hero .hero-btns a{flex:1 1 100%;text-align:center;padding:15px 20px!important;font-size:16px!important}.hero-dots{position:relative!important;bottom:auto!important;padding-bottom:24px}.hero-dots>div{justify-content:space-between}.qa{margin-top:0!important;padding-top:24px!important}.qa>div{gap:12px!important}.qa a{padding:16px 18px!important;gap:14px!important}.qa a>span:first-child{width:44px!important;height:44px!important}.qa strong{font-size:17px!important}.qa a span span{font-size:14px!important}}
+@container (max-width:700px){.hero{min-height:0!important;flex-direction:column!important;align-items:stretch!important}.hero-in{padding-top:40px!important;padding-bottom:28px!important}.hero-in .hero-slide{gap:18px!important}.hero-in h1,.hero-in h2{font-size:46px!important;line-height:1!important}.hero-in p{font-size:17px!important}.hero .hero-tag{font-size:12px!important;letter-spacing:.08em!important;padding:7px 12px!important}.hero .hero-btns{gap:10px!important}.hero .hero-btns a{flex:1 1 100%;text-align:center;padding:15px 20px!important;font-size:16px!important}.hero-dots{position:relative!important;bottom:auto!important;padding-bottom:24px}.hero-dots>div{justify-content:space-between}.qa{margin-top:0!important;padding-top:24px!important}.qa>div{gap:12px!important}.qa a{padding:16px 18px!important;gap:14px!important}.qa a>span:first-child{width:44px!important;height:44px!important}.qa strong{font-size:17px!important}.qa a span span{font-size:14px!important}}
 @keyframes rl-swim{0%{transform:translateX(-70px) rotate(-6deg);opacity:0}40%{opacity:1}70%{transform:translateX(6px) rotate(2deg)}100%{transform:translateX(0) rotate(0);opacity:1}}
 @keyframes rl-bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(-2deg)}}
 @keyframes rl-rise{0%{opacity:0;transform:translateY(16px)}100%{opacity:1;transform:translateY(0)}}
@@ -32,6 +32,7 @@ button{font:inherit;cursor:pointer}
 .rl-track{width:140px;height:3px;border-radius:3px;background:#2B5266;overflow:hidden;animation:rl-rise .4s ease .6s both}
 .rl-fill{height:100%;background:#C9897F;animation:rl-fill 1.2s ease .6s both}
 @container (min-width:701px){.hero-dots>div{justify-content:flex-end!important;filter:drop-shadow(0 1px 4px rgba(6,42,58,.6))}}
+@media (prefers-reduced-motion:reduce){.hero-slide,.hero-wrap img{transition:none!important}}
 @media (prefers-reduced-motion:reduce){.rl-fishwrap,.rl-fish,.rl-word,.rl-track,.rl-fill{animation:none}}
 </style>
 <style>[id]{scroll-margin-top:90px}</style>
@@ -95,13 +96,13 @@ button{font:inherit;cursor:pointer}
 <div class="hero-wrap" style="container-type: inline-size">
 <!-- Hero: full-bleed promo carousel -->
 <section class="hero" aria-roledescription="carrousel" aria-label="À la une" style="position: relative; min-height: clamp(620px, 82vh, 820px); display: flex; align-items: center; overflow: hidden; background: #083549">
-<sc-if value="{{ isS0 }}" hint-placeholder-val="{{ true }}"><img src="assets/table-grilled-fish.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%"></sc-if>
-<sc-if value="{{ isS2 }}" hint-placeholder-val="{{ false }}"><img src="assets/lobster-held.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 45%"></sc-if>
-<sc-if value="{{ isS3 }}" hint-placeholder-val="{{ false }}"><img src="assets/feast-overhead.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></sc-if>
+<img src="assets/table-grilled-fish.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; opacity: {{ op0 }}; transition: opacity .6s ease">
+<img src="assets/lobster-held.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 45%; opacity: {{ op2 }}; transition: opacity .6s ease">
+<img src="assets/feast-overhead.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: {{ op3 }}; transition: opacity .6s ease">
 <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6, 42, 58, .92) 0%, rgba(6, 42, 58, .72) 42%, rgba(6, 42, 58, .15) 78%, rgba(6, 42, 58, .05) 100%)"></div>
 <div class="hero-in" style="position: relative; width: 100%; max-width: 1320px; margin: 0 auto; padding: 72px clamp(20px, 4vw, 48px) 120px; box-sizing: border-box; color: #FFFFFF">
-<div style="max-width: 660px; display: flex; flex-direction: column; gap: 24px">
-<sc-if value="{{ isS0 }}" hint-placeholder-val="{{ true }}">
+<div class="hero-stack" style="max-width: 660px; display: grid">
+<div class="hero-slide" aria-hidden="{{ hid0 }}" style="grid-area: 1 / 1; display: flex; flex-direction: column; justify-content: center; gap: 24px; opacity: {{ op0 }}; visibility: {{ vis0 }}; transition: {{ tr0 }}">
 <span class="hero-tag" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; letter-spacing: .14em; background: #FFFFFF; color: #083549; padding: 8px 14px; border-radius: 999px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9A5B56" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5"/></svg>TEMPS DES FÊTES · TRAITEUR</span>
 <h2 style="margin: 0; font-family: 'Fourth Ultra', 'Outfit', cursive; font-weight: 400; font-size: clamp(56px, 7vw, 108px); line-height: .98">Tes Fêtes, on s'en occupe.</h2>
 <p style="margin: 0; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.55; max-width: 560px; color: #EEEBE6">Commande ton festin de la mer pour les Fêtes avant le 22 décembre, à Saint-Léonard ou Saint-Laurent. On fait tout le travail, tu profites de tes proches.</p>
@@ -109,8 +110,8 @@ button{font:inherit;cursor:pointer}
 <a href="traiteur.html#soumission" style="padding: 18px 30px; background: #9A5B56; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 17px">Commander pour les Fêtes</a>
 <a href="#fetes" onClick="{{ jump.fetes }}" style="padding: 18px 30px; background: #FFFFFF; color: #083549; border-radius: 999px; font-weight: 700; font-size: 17px">Horaire des Fêtes</a>
 </div>
-</sc-if>
-<sc-if value="{{ isS2 }}" hint-placeholder-val="{{ false }}">
+</div>
+<div class="hero-slide" aria-hidden="{{ hid2 }}" style="grid-area: 1 / 1; display: flex; flex-direction: column; justify-content: center; gap: 24px; opacity: {{ op2 }}; visibility: {{ vis2 }}; transition: {{ tr2 }}">
 <span class="hero-tag" style="align-self: flex-start; font-size: 14px; font-weight: 700; letter-spacing: .14em; background: #FFFFFF; color: #083549; padding: 8px 14px; border-radius: 999px">LE CONCEPT RAYAN · DEPUIS 2006</span>
 <h2 style="margin: 0; font-family: 'Fourth Ultra', 'Outfit', cursive; font-weight: 400; font-size: clamp(56px, 7vw, 108px); line-height: .98">Choisis ton poisson.</h2>
 <p style="margin: 0; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.55; max-width: 540px; color: #EEEBE6">Comme dans les marchés d'Égypte : choisi sur glace, payé au poids, puis grillé, sauté ou frit.</p>
@@ -118,8 +119,8 @@ button{font:inherit;cursor:pointer}
 <a href="adresses.html#trouver" style="padding: 18px 30px; background: #9A5B56; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 17px">Réserver une table</a>
 <a href="menu.html#comptoir" style="padding: 18px 30px; background: #FFFFFF; color: #083549; border-radius: 999px; font-weight: 700; font-size: 17px">Voir le comptoir</a>
 </div>
-</sc-if>
-<sc-if value="{{ isS3 }}" hint-placeholder-val="{{ false }}">
+</div>
+<div class="hero-slide" aria-hidden="{{ hid3 }}" style="grid-area: 1 / 1; display: flex; flex-direction: column; justify-content: center; gap: 24px; opacity: {{ op3 }}; visibility: {{ vis3 }}; transition: {{ tr3 }}">
 <span class="hero-tag" style="align-self: flex-start; font-size: 14px; font-weight: 700; letter-spacing: .14em; background: #FFFFFF; color: #083549; padding: 8px 14px; border-radius: 999px">TRAITEUR &amp; ÉVÉNEMENTS</span>
 <h2 style="margin: 0; font-family: 'Fourth Ultra', 'Outfit', cursive; font-weight: 400; font-size: clamp(56px, 7vw, 108px); line-height: .98">Un festin pour ta gang.</h2>
 <p style="margin: 0; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.55; max-width: 540px; color: #EEEBE6">Plateaux de poissons et fruits de mer pour 20 personnes et plus, sur commande 24 h à l'avance.</p>
@@ -127,7 +128,7 @@ button{font:inherit;cursor:pointer}
 <a href="traiteur.html#soumission" style="padding: 18px 30px; background: #9A5B56; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 17px">Demander une soumission</a>
 <a href="#adresses" onClick="{{ jump.adresses }}" style="padding: 18px 30px; background: #FFFFFF; color: #083549; border-radius: 999px; font-weight: 700; font-size: 17px">Nous contacter</a>
 </div>
-</sc-if>
+</div>
 </div>
 </div>
 <!-- carousel controls -->
@@ -312,8 +313,8 @@ button{font:inherit;cursor:pointer}
 <div style="margin-top: auto; padding-top: 10px; display: flex; flex-direction: column; gap: 10px">
 <a href="tel:+15147356866" style="text-align: center; padding: 14px 18px; background: #083549; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 15px">Appeler pour réserver ou commander</a>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
-<a href="#" aria-label="Uber Eats — Côte-des-Neiges" style="text-align: center; padding: 11px 8px; background: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 14px">Uber Eats</a>
-<a href="#" aria-label="DoorDash — Côte-des-Neiges" style="text-align: center; padding: 11px 8px; background: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 14px">DoorDash</a>
+<a href="#" aria-label="Uber Eats — Côte-des-Neiges" style="text-align: center; padding: 11px 8px; border-radius: 999px; font-weight: 700; font-size: 14px; background: #06C167; color: #000000; border: 1.5px solid #06C167">Uber Eats</a>
+<a href="#" aria-label="DoorDash — Côte-des-Neiges" style="text-align: center; padding: 11px 8px; border-radius: 999px; font-weight: 700; font-size: 14px; background: #EB1700; color: #FFFFFF; border: 1.5px solid #EB1700">DoorDash</a>
 </div>
 <a href="#" style="text-align: center; font-size: 15px; text-decoration: underline">Itinéraire</a>
 </div>
@@ -327,8 +328,8 @@ button{font:inherit;cursor:pointer}
 <div style="margin-top: auto; padding-top: 10px; display: flex; flex-direction: column; gap: 10px">
 <a href="tel:+15149310606" style="text-align: center; padding: 14px 18px; background: #083549; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 15px">Appeler pour réserver ou commander</a>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
-<a href="#" aria-label="Uber Eats — Centre-ville" style="text-align: center; padding: 11px 8px; background: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 14px">Uber Eats</a>
-<a href="#" aria-label="DoorDash — Centre-ville" style="text-align: center; padding: 11px 8px; background: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 14px">DoorDash</a>
+<a href="#" aria-label="Uber Eats — Centre-ville" style="text-align: center; padding: 11px 8px; border-radius: 999px; font-weight: 700; font-size: 14px; background: #06C167; color: #000000; border: 1.5px solid #06C167">Uber Eats</a>
+<a href="#" aria-label="DoorDash — Centre-ville" style="text-align: center; padding: 11px 8px; border-radius: 999px; font-weight: 700; font-size: 14px; background: #EB1700; color: #FFFFFF; border: 1.5px solid #EB1700">DoorDash</a>
 </div>
 <a href="#" style="text-align: center; font-size: 15px; text-decoration: underline">Itinéraire</a>
 </div>
@@ -343,8 +344,8 @@ button{font:inherit;cursor:pointer}
 <a href="#" style="text-align: center; padding: 14px 18px; background: #9A5B56; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 15px">Réserver sur Libro</a>
 <a href="tel:+15147256868" style="text-align: center; padding: 12px 18px; border: 1.5px solid #083549; border-radius: 999px; font-weight: 700; font-size: 15px">Appeler pour réserver ou commander</a>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
-<a href="#" aria-label="Uber Eats — Saint-Léonard" style="text-align: center; padding: 11px 8px; background: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 14px">Uber Eats</a>
-<a href="#" aria-label="DoorDash — Saint-Léonard" style="text-align: center; padding: 11px 8px; background: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 14px">DoorDash</a>
+<a href="#" aria-label="Uber Eats — Saint-Léonard" style="text-align: center; padding: 11px 8px; border-radius: 999px; font-weight: 700; font-size: 14px; background: #06C167; color: #000000; border: 1.5px solid #06C167">Uber Eats</a>
+<a href="#" aria-label="DoorDash — Saint-Léonard" style="text-align: center; padding: 11px 8px; border-radius: 999px; font-weight: 700; font-size: 14px; background: #EB1700; color: #FFFFFF; border: 1.5px solid #EB1700">DoorDash</a>
 </div>
 <a href="#" style="text-align: center; font-size: 15px; text-decoration: underline">Itinéraire</a>
 </div>
@@ -358,8 +359,8 @@ button{font:inherit;cursor:pointer}
 <div style="margin-top: auto; padding-top: 10px; display: flex; flex-direction: column; gap: 10px">
 <a href="tel:+15143316999" style="text-align: center; padding: 14px 18px; background: #083549; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 15px">Appeler pour réserver ou commander</a>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
-<a href="#" aria-label="Uber Eats — Saint-Laurent" style="text-align: center; padding: 11px 8px; background: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 14px">Uber Eats</a>
-<a href="#" aria-label="DoorDash — Saint-Laurent" style="text-align: center; padding: 11px 8px; background: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 14px">DoorDash</a>
+<a href="#" aria-label="Uber Eats — Saint-Laurent" style="text-align: center; padding: 11px 8px; border-radius: 999px; font-weight: 700; font-size: 14px; background: #06C167; color: #000000; border: 1.5px solid #06C167">Uber Eats</a>
+<a href="#" aria-label="DoorDash — Saint-Laurent" style="text-align: center; padding: 11px 8px; border-radius: 999px; font-weight: 700; font-size: 14px; background: #EB1700; color: #FFFFFF; border: 1.5px solid #EB1700">DoorDash</a>
 </div>
 <a href="#" style="text-align: center; font-size: 15px; text-decoration: underline">Itinéraire</a>
 </div>
@@ -389,19 +390,19 @@ button{font:inherit;cursor:pointer}
 <div style="position: relative; display: flex; flex-direction: column; gap: 10px; margin-top: 6px">
 <div style="background: #FFFFFF; border-radius: 12px; padding: 12px 14px 12px 18px; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between">
 <strong style="font-size: 16px">Côte-des-Neiges</strong>
-<span style="display: flex; gap: 8px"><a href="#" aria-label="Uber Eats — Côte-des-Neiges" style="padding: 9px 14px; background: #083549; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 14px">Uber Eats</a><a href="#" aria-label="DoorDash — Côte-des-Neiges" style="padding: 8px 14px; border: 1.5px solid #083549; border-radius: 999px; font-weight: 700; font-size: 14px">DoorDash</a></span>
+<span style="display: flex; gap: 8px"><a href="#" aria-label="Uber Eats — Côte-des-Neiges" style="padding: 9px 14px; border-radius: 999px; font-weight: 700; font-size: 14px; background: #06C167; color: #000000; border: 1.5px solid #06C167">Uber Eats</a><a href="#" aria-label="DoorDash — Côte-des-Neiges" style="padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 14px; background: #EB1700; color: #FFFFFF; border: 1.5px solid #EB1700">DoorDash</a></span>
 </div>
 <div style="background: #FFFFFF; border-radius: 12px; padding: 12px 14px 12px 18px; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between">
 <strong style="font-size: 16px">Centre-ville</strong>
-<span style="display: flex; gap: 8px"><a href="#" aria-label="Uber Eats — Centre-ville" style="padding: 9px 14px; background: #083549; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 14px">Uber Eats</a><a href="#" aria-label="DoorDash — Centre-ville" style="padding: 8px 14px; border: 1.5px solid #083549; border-radius: 999px; font-weight: 700; font-size: 14px">DoorDash</a></span>
+<span style="display: flex; gap: 8px"><a href="#" aria-label="Uber Eats — Centre-ville" style="padding: 9px 14px; border-radius: 999px; font-weight: 700; font-size: 14px; background: #06C167; color: #000000; border: 1.5px solid #06C167">Uber Eats</a><a href="#" aria-label="DoorDash — Centre-ville" style="padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 14px; background: #EB1700; color: #FFFFFF; border: 1.5px solid #EB1700">DoorDash</a></span>
 </div>
 <div style="background: #FFFFFF; border-radius: 12px; padding: 12px 14px 12px 18px; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between">
 <strong style="font-size: 16px">Saint-Léonard</strong>
-<span style="display: flex; gap: 8px"><a href="#" aria-label="Uber Eats — Saint-Léonard" style="padding: 9px 14px; background: #083549; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 14px">Uber Eats</a><a href="#" aria-label="DoorDash — Saint-Léonard" style="padding: 8px 14px; border: 1.5px solid #083549; border-radius: 999px; font-weight: 700; font-size: 14px">DoorDash</a></span>
+<span style="display: flex; gap: 8px"><a href="#" aria-label="Uber Eats — Saint-Léonard" style="padding: 9px 14px; border-radius: 999px; font-weight: 700; font-size: 14px; background: #06C167; color: #000000; border: 1.5px solid #06C167">Uber Eats</a><a href="#" aria-label="DoorDash — Saint-Léonard" style="padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 14px; background: #EB1700; color: #FFFFFF; border: 1.5px solid #EB1700">DoorDash</a></span>
 </div>
 <div style="background: #FFFFFF; border-radius: 12px; padding: 12px 14px 12px 18px; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between">
 <strong style="font-size: 16px">Saint-Laurent</strong>
-<span style="display: flex; gap: 8px"><a href="#" aria-label="Uber Eats — Saint-Laurent" style="padding: 9px 14px; background: #083549; color: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 14px">Uber Eats</a><a href="#" aria-label="DoorDash — Saint-Laurent" style="padding: 8px 14px; border: 1.5px solid #083549; border-radius: 999px; font-weight: 700; font-size: 14px">DoorDash</a></span>
+<span style="display: flex; gap: 8px"><a href="#" aria-label="Uber Eats — Saint-Laurent" style="padding: 9px 14px; border-radius: 999px; font-weight: 700; font-size: 14px; background: #06C167; color: #000000; border: 1.5px solid #06C167">Uber Eats</a><a href="#" aria-label="DoorDash — Saint-Laurent" style="padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 14px; background: #EB1700; color: #FFFFFF; border: 1.5px solid #EB1700">DoorDash</a></span>
 </div>
 </div>
 </div>
@@ -544,6 +545,7 @@ jump: { boil: (e) => this.jumpTo(e, 'boil'), fetes: (e) => this.jumpTo(e, 'fetes
 st0, st1, st2, st3,
 fetesOpen, fetesClosed: !fetesOpen, daysText: daysLeft <= 0 ? 'Dernier jour pour commander !' : (daysLeft === 1 ? 'Plus qu\'un jour pour commander' : 'Plus que ' + daysLeft + ' jours pour commander'),
 isS0: s === 0, isS1: s === 1, isS2: s === 2, isS3: s === 3,
+op0: s === 0 ? '1' : '0', vis0: s === 0 ? 'visible' : 'hidden', hid0: s === 0 ? 'false' : 'true', tr0: s === 0 ? 'opacity .45s ease .25s, visibility 0s linear 0s' : 'opacity .25s ease, visibility 0s linear .25s', op2: s === 2 ? '1' : '0', vis2: s === 2 ? 'visible' : 'hidden', hid2: s === 2 ? 'false' : 'true', tr2: s === 2 ? 'opacity .45s ease .25s, visibility 0s linear 0s' : 'opacity .25s ease, visibility 0s linear .25s', op3: s === 3 ? '1' : '0', vis3: s === 3 ? 'visible' : 'hidden', hid3: s === 3 ? 'false' : 'true', tr3: s === 3 ? 'opacity .45s ease .25s, visibility 0s linear 0s' : 'opacity .25s ease, visibility 0s linear .25s',
 prev: go(pos - 1), next: go(pos + 1),
 dots: labels.map((l, i) => ({ label: 'Aller à : ' + l, active: ORDER[i] === s, idle: ORDER[i] !== s, go: go(i) }))
 };

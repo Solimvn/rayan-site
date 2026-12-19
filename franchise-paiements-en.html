@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rayan — Franchisee portal · Payments</title>
+<link rel="icon" type="image/png" href="assets/fishmark-navy.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Fourth Ultra';src:url(assets/fourth-ultra.otf) format('opentype');font-display:swap}
+@font-face{font-family:'Rayan Times';src:url(assets/times-new-roman.ttf) format('truetype');font-display:swap}
+body{margin:0;background:#F5F3EF}
+a{color:inherit;text-decoration:none}a:hover{opacity:.88}
+img{display:block;max-width:100%}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid #9A5B56;outline-offset:2px}
+.mbar{display:none}.mbar summary{list-style:none}.mbar summary::-webkit-details-marker{display:none}.mbar details[open] .mclose{display:inline}.mbar details[open] .mopen{display:none}.mclose{display:none}
+@media (max-width:760px){.side{display:none!important}.mbar{display:block}}
+@media (max-width:760px){.rt{min-width:0!important}.rt .rth{display:none!important}.rt .rtr{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(92px,1fr))!important;gap:8px 12px!important;align-items:start!important}.rt .rtr>:first-child{grid-column:1/-1}.rt .rtr>[data-wide]{grid-column:1/-1}.rt .rtr>*{text-align:left!important;justify-content:flex-start!important;flex-wrap:wrap}.rt [data-l]:empty::before{display:none}.rt [data-l]::before{content:attr(data-l);display:block;flex-basis:100%;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#4A6372;margin-bottom:2px}}
+</style>
+<style>[id]{scroll-margin-top:90px}</style>
+<script src="js/rayan.js"></script>
+</head>
+<body>
+<div id="page"></div>
+<template id="page-template">
+
+<div style="font-family: 'Bicyclette', 'Outfit', system-ui, sans-serif; color: #083549; min-height: 100vh; background: #F5F3EF; display: flex; flex-wrap: wrap">
+<div class="mbar" style="flex: 1 1 100%; position: sticky; top: 0; z-index: 40; background: #083549; color: #EEEBE6; box-shadow: 0 6px 18px rgba(8,53,73,.18)">
+<details>
+<summary aria-label="Franchisee portal menu" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 14px 8px 16px; min-height: 60px; cursor: pointer">
+<img src="assets/lockup-white.png" alt="Rayan" style="height: 34px; width: auto">
+<span style="display: flex; align-items: center; gap: 12px; min-width: 0"><span style="min-width: 0; text-align: right"><span style="display: block; font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #E2A79D">{{ locEyebrow }}</span><span style="display: block; font-size: 14.5px; font-weight: 700; color: #FFFFFF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ locName }}</span></span><span style="flex: none; width: 46px; height: 46px; border: 1.5px solid #2B5266; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center"><svg class="mopen" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="mclose" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span></span>
+</summary>
+<div style="padding: 8px 16px 20px; border-top: 1px solid #2B5266; display: flex; flex-direction: column; gap: 16px; max-height: calc(100vh - 60px); overflow-y: auto; font-size: 15.5px; font-weight: 600">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #E2A79D">Location</span>
+<sc-for list="{{ locList }}" as="l" hint-placeholder-count="2">
+<button type="button" aria-pressed="{{ l.sel }}" onClick="{{ l.pick }}" style="min-height: 52px; padding: 8px 14px; border: 1.5px solid #2B5266; border-radius: 12px; background: #0E4560; color: #FFFFFF; text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 10px"><span><span style="display: block; font-weight: 700; font-size: 15px">{{ l.name }}</span><span style="display: block; font-size: 12.5px; color: #B9C9D3; font-weight: 500">{{ l.addr }}</span></span><sc-if value="{{ l.current }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8FD1AE" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></sc-if></button>
+</sc-for>
+</div>
+<nav aria-label="Franchisee portal (mobile)" style="display: flex; flex-direction: column; gap: 2px">
+<a href="franchise-tableau-en.html" style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border-radius: 12px; color: #D6DEE3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Dashboard</a>
+<a href="franchise-groupe-en.html" style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border-radius: 12px; color: #D6DEE3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg>My locations</a>
+<a href="franchise-commande-en.html" style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border-radius: 12px; color: #D6DEE3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>Supplier order</a>
+<a href="franchise-receptions-en.html" style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border-radius: 12px; color: #D6DEE3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg>Deliveries</a>
+<a href="franchise-ventes-en.html" style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border-radius: 12px; color: #D6DEE3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6" rx="1"/><rect x="12" y="8" width="3" height="10" rx="1"/><rect x="17" y="5" width="3" height="13" rx="1"/></svg>Sales &amp; margin</a>
+<a href="franchise-couts-en.html" style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border-radius: 12px; color: #D6DEE3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M16 15h2"/><path d="M6 6V4h12v2"/></svg>Costs &amp; payroll</a>
+<a href="franchise-historique-en.html" style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border-radius: 12px; color: #D6DEE3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>History</a>
+<a href="franchise-factures-en.html" style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border-radius: 12px; color: #D6DEE3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>Invoices</a>
+<a href="franchise-paiements-en.html" aria-current="page" style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border-radius: 12px; background: #9A5B56; color: #FFFFFF"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 14h6M15 14h3M6 10h3"/></svg>Payments</a>
+<a href="franchise-fournisseurs-en.html" style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border-radius: 12px; color: #D6DEE3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>Suppliers</a>
+<a href="franchise-parametres-en.html" style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border-radius: 12px; color: #D6DEE3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</a>
+</nav>
+<div data-lang-switch role="group" aria-label="Langue" style="display: flex; gap: 6px; align-items: center"><a href="franchise-paiements.html" lang="fr" hreflang="fr" title="Français" style="min-height: 36px; min-width: 48px; display: inline-flex; align-items: center; justify-content: center; padding: 0 12px; border-radius: 999px; border: 1.5px solid #2B5266; font-weight: 700; font-size: 13px; letter-spacing: .06em; background: transparent; color: #D6DEE3">FR</a><a href="franchise-paiements-en.html" lang="en" hreflang="en" title="English" aria-current="true" style="min-height: 36px; min-width: 48px; display: inline-flex; align-items: center; justify-content: center; padding: 0 12px; border-radius: 999px; border: 1.5px solid #2B5266; font-weight: 700; font-size: 13px; letter-spacing: .06em; background: #EEEBE6; color: #083549; border-color: #EEEBE6">EN</a></div><a href="espace-franchises-en.html" style="display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: #E2A79D; border-top: 1px solid #2B5266; padding-top: 10px">Sign out</a>
+</div>
+</details>
+</div>
+<aside class="side" style="flex: 1 1 250px; background: #083549; color: #EEEBE6; padding: 28px 22px; display: flex; flex-direction: column; gap: 26px">
+<img src="assets/lockup-white.png" alt="Rayan Fish Market &amp; Restaurant" style="height: 48px; width: auto; align-self: flex-start">
+<div style="position: relative">
+<button type="button" onClick="{{ toggleLoc }}" aria-expanded="{{ locExpanded }}" aria-haspopup="listbox" aria-label="Switch location" style="width: 100%; text-align: left; background: #0E4560; border: 1.5px solid #2B5266; color: #EEEBE6; border-radius: 16px; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px">
+<span style="min-width: 0"><span style="display: block; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #E2A79D">{{ locEyebrow }}</span><span style="display: block; margin-top: 6px; font-size: 17px; font-weight: 700; color: #FFFFFF">{{ locName }}</span><span style="display: block; margin-top: 2px; font-size: 13px; color: #B9C9D3">{{ locAddr }}</span></span>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M7 10l5 5 5-5"/></svg>
+</button>
+<sc-if value="{{ locOpen }}" hint-placeholder-val="{{ false }}">
+<div role="listbox" aria-label="My locations" style="position: absolute; left: 0; right: 0; top: calc(100% + 6px); background: #FFFFFF; color: #083549; border-radius: 14px; box-shadow: 0 14px 34px rgba(0,0,0,.3); padding: 6px; z-index: 30; display: flex; flex-direction: column">
+<sc-for list="{{ locList }}" as="l" hint-placeholder-count="2">
+<button type="button" role="option" aria-selected="{{ l.sel }}" onClick="{{ l.pick }}" style="min-height: 48px; padding: 8px 12px; border: none; border-radius: 10px; background: {{ l.bg }}; text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 10px"><span><span style="display: block; font-weight: 700; font-size: 15px">{{ l.name }}</span><span style="display: block; font-size: 12.5px; color: #4A6372">{{ l.addr }}</span></span><sc-if value="{{ l.current }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2F6B4F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></sc-if></button>
+</sc-for>
+<div style="height: 1px; background: #EEEBE6; margin: 6px 4px"></div>
+<a href="franchise-groupe-en.html" style="min-height: 48px; padding: 8px 12px; border-radius: 10px; display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; color: #8E4F4A"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg>Combined view · 2 locations</a>
+</div>
+</sc-if>
+</div>
+<nav aria-label="Franchisee portal" style="display: flex; flex-direction: column; gap: 4px; font-size: 15px; font-weight: 600">
+<a href="franchise-tableau-en.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; color: #D6DEE3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Dashboard</a>
+<a href="franchise-groupe-en.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; color: #D6DEE3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg>My locations</a>
+<a href="franchise-commande-en.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; color: #D6DEE3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>Supplier order</a>
+<a href="franchise-receptions-en.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; color: #D6DEE3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg>Deliveries</a>
+<a href="franchise-ventes-en.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; color: #D6DEE3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6" rx="1"/><rect x="12" y="8" width="3" height="10" rx="1"/><rect x="17" y="5" width="3" height="13" rx="1"/></svg>Sales &amp; margin</a>
+<a href="franchise-couts-en.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; color: #D6DEE3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M16 15h2"/><path d="M6 6V4h12v2"/></svg>Costs &amp; payroll</a>
+<a href="franchise-historique-en.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; color: #D6DEE3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>History</a>
+<a href="franchise-factures-en.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; color: #D6DEE3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>Invoices</a>
+<a href="franchise-paiements-en.html" aria-current="page" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; background: #9A5B56; color: #FFFFFF"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 14h6M15 14h3M6 10h3"/></svg>Payments</a>
+<a href="franchise-fournisseurs-en.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; color: #D6DEE3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>Suppliers</a>
+<a href="franchise-parametres-en.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; color: #D6DEE3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</a>
+</nav>
+<div style="margin-top: auto; border-top: 1px solid #2B5266; padding-top: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+<p style="margin: 0; color: #B9C9D3">Signed in: <strong style="color: #FFFFFF">Owner · 2 locations</strong></p>
+<div data-lang-switch role="group" aria-label="Langue" style="display: flex; gap: 6px; align-items: center"><a href="franchise-paiements.html" lang="fr" hreflang="fr" title="Français" style="min-height: 36px; min-width: 48px; display: inline-flex; align-items: center; justify-content: center; padding: 0 12px; border-radius: 999px; border: 1.5px solid #2B5266; font-weight: 700; font-size: 13px; letter-spacing: .06em; background: transparent; color: #D6DEE3">FR</a><a href="franchise-paiements-en.html" lang="en" hreflang="en" title="English" aria-current="true" style="min-height: 36px; min-width: 48px; display: inline-flex; align-items: center; justify-content: center; padding: 0 12px; border-radius: 999px; border: 1.5px solid #2B5266; font-weight: 700; font-size: 13px; letter-spacing: .06em; background: #EEEBE6; color: #083549; border-color: #EEEBE6">EN</a></div><a href="espace-franchises-en.html" style="display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: #E2A79D; min-height: 44px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>Sign out</a>
+</div>
+</aside>
+<main style="flex: 999 1 600px; min-width: 0; padding: clamp(20px, 3vw, 40px); display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div>
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #8E4F4A">{{ dateText }}</p>
+<h1 style="margin: 6px 0 0; font-family: 'Rayan Times', 'Times New Roman', serif; font-size: clamp(30px, 3vw, 40px); font-weight: 700; line-height: 1.1">Payments</h1>
+<p style="margin: 6px 0 0; font-size: 15px; color: #4A6372">The cheques sent to suppliers for {{ locName }}, and the invoices each cheque paid.</p>
+</div>
+
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between">
+<button type="button" onClick="{{ newCheque }}" style="min-height: 46px; padding: 0 22px; border-radius: 999px; border: none; background: #9A5B56; color: #FFFFFF; font-weight: 700; font-size: 15px">+ Record a cheque</button>
+<span style="font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; background: #FFF4D6; color: #7A5600; padding: 4px 10px; border-radius: 999px">Sample cheques</span>
+</div>
+
+<sc-if value="{{ hasFlash }}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0; display: flex; gap: 10px; align-items: center; background: #EEF8F2; color: #1F5C3F; border-radius: 14px; padding: 12px 16px; font-weight: 700"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M20 6L9 17l-5-5"/></svg>{{ flash }}</p></sc-if>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px">
+<div style="background: #FFF8E8; border-radius: 18px; padding: 18px 20px"><p style="margin: 0; font-size: 13px; color: #7A4B00">To pay</p><p style="margin: 6px 0 0; font-size: 26px; font-weight: 800">{{ dueTotal }}</p><p style="margin: 4px 0 0; font-size: 13px; color: #7A4B00">{{ dueCount }}</p></div>
+<div style="background: #FFFFFF; border-radius: 18px; padding: 18px 20px"><p style="margin: 0; font-size: 13px; color: #4A6372">Paid · last 30 days</p><p style="margin: 6px 0 0; font-size: 26px; font-weight: 800">{{ paid30 }}</p><p style="margin: 4px 0 0; font-size: 13px; color: #4A6372">{{ n30 }}</p></div>
+<div style="background: #FFFFFF; border-radius: 18px; padding: 18px 20px"><p style="margin: 0; font-size: 13px; color: #4A6372">Last cheque</p><p style="margin: 6px 0 0; font-size: 26px; font-weight: 800">No. {{ lastNo }}</p><p style="margin: 4px 0 0; font-size: 13px; color: #4A6372">{{ lastText }}</p></div>
+<div style="background: #FFFFFF; border-radius: 18px; padding: 18px 20px"><p style="margin: 0; font-size: 13px; color: #4A6372">Oldest invoice to pay</p><p style="margin: 6px 0 0; font-size: 26px; font-weight: 800">{{ oldest }}</p><p style="margin: 4px 0 0; font-size: 13px; color: #4A6372">{{ oldestText }}</p></div>
+</div>
+
+
+<sc-if value="{{ formOpen }}" hint-placeholder-val="{{ false }}">
+<section aria-labelledby="new-t" style="background: #FFFFFF; border-radius: 22px; padding: clamp(18px, 2.4vw, 28px); display: flex; flex-direction: column; gap: 18px; border: 2px solid #9A5B56">
+<h2 id="new-t" style="margin: 0; font-family: 'Rayan Times', 'Times New Roman', serif; font-size: 24px; font-weight: 700">Record a cheque</h2>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 15px; font-weight: 700">1. Supplier</span>
+<div role="group" aria-label="Supplier" style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ fSups }}" as="c" hint-placeholder-count="3"><sc-if value="{{ c.active }}" hint-placeholder-val="{{ false }}"><button type="button" aria-pressed="true" onClick="{{ c.pick }}" style="min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #083549; background: #083549; color: #FFFFFF; font-weight: 700; font-size: 14px">{{ c.label }}</button></sc-if><sc-if value="{{ c.inactive }}" hint-placeholder-val="{{ true }}"><button type="button" aria-pressed="false" onClick="{{ c.pick }}" style="min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #D5CEC4; background: #FFFFFF; color: #083549; font-weight: 600; font-size: 14px">{{ c.label }}</button></sc-if></sc-for></div></div>
+<sc-if value="{{ fHasSup }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 15px; font-weight: 700">2. Invoices paid by this cheque</span><sc-if value="{{ fCanAll }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ fAll }}" style="min-height: 40px; padding: 0 6px; border: none; background: none; color: #8E4F4A; font-weight: 700; font-size: 14px; text-decoration: underline; text-underline-offset: 3px">{{ fAllText }}</button></sc-if></div>
+<sc-for list="{{ fInv }}" as="i" hint-placeholder-count="4">
+<button type="button" aria-pressed="{{ i.pressed }}" onClick="{{ i.toggle }}" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 54px; padding: 8px 14px; border-radius: 12px; border: 1.5px solid {{ i.bd }}; background: {{ i.bg }}; text-align: left; color: #083549; font-size: 15px">
+<span style="flex: none; width: 24px; height: 24px; border-radius: 7px; border: 2px solid #9A5B56; background: {{ i.box }}; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>
+<span style="flex: 1; min-width: 0"><strong>{{ i.no }}</strong><br><span style="font-size: 13px; color: #4A6372">{{ i.date }}</span></span>
+<strong>{{ i.total }}</strong>
+</button>
+</sc-for>
+<sc-if value="{{ fNone }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #4A6372">No invoices to pay at this supplier.</p></sc-if>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 15px; font-weight: 700">3. The cheque</span>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #083549">Cheque no.<input type="text" inputmode="numeric" value="{{ fNo }}" onChange="{{ setNo }}" style="height: 46px; padding: 0 14px; border: 1.5px solid #D5CEC4; border-radius: 12px; font-size: 16px; background: #FFFFFF; width: 100%; box-sizing: border-box; color: #083549"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #083549">Cheque date<input type="date" value="{{ fDate }}" onChange="{{ setDate }}" style="height: 46px; padding: 0 14px; border: 1.5px solid #D5CEC4; border-radius: 12px; font-size: 16px; background: #FFFFFF; width: 100%; box-sizing: border-box; color: #083549"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #083549">Cheque amount ($)<input type="text" inputmode="decimal" value="{{ fAmount }}" onChange="{{ setAmount }}" style="height: 46px; padding: 0 14px; border: 1.5px solid #D5CEC4; border-radius: 12px; font-size: 16px; background: #FFFFFF; width: 100%; box-sizing: border-box; color: #083549; font-weight: 700"></label>
+</div>
+<p style="margin: 0; font-size: 14.5px; color: #34566A">Total of the selected invoices: <strong>{{ fSelTotal }}</strong> · {{ fSelCount }}</p>
+<sc-if value="{{ fGap }}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0; background: #FFF8E8; color: #7A4B00; border-radius: 12px; padding: 10px 14px; font-weight: 700">{{ fGapText }}</p></sc-if>
+</div>
+<sc-if value="{{ fHasMemo }}" hint-placeholder-val="{{ true }}">
+<div style="background: #F5F3EF; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 700; color: #4A6372">To write in the cheque memo</span>
+<p style="margin: 0; font-size: 16px; font-weight: 700; overflow-wrap: anywhere">{{ fMemo }}</p>
+<button type="button" onClick="{{ copyMemo }}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #083549; background: #FFFFFF; color: #083549; font-weight: 700; font-size: 14.5px; align-self: flex-start; min-height: 40px; font-size: 14px">{{ copyText }}</button>
+</div>
+</sc-if>
+</sc-if>
+<sc-if value="{{ fHasErr }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; background: #F8E1DE; color: #8E2F25; border-radius: 12px; padding: 10px 14px; font-weight: 700">{{ fErr }}</p></sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" onClick="{{ fSave }}" style="min-height: 46px; padding: 0 22px; border-radius: 999px; border: none; background: #9A5B56; color: #FFFFFF; font-weight: 700; font-size: 15px">Record the cheque</button><button type="button" onClick="{{ fCancel }}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #083549; background: #FFFFFF; color: #083549; font-weight: 700; font-size: 14.5px">Cancel</button></div>
+</section>
+</sc-if>
+
+<section aria-labelledby="due-t" style="background: #FFFFFF; border-radius: 22px; padding: clamp(18px, 2.4vw, 28px); display: flex; flex-direction: column; gap: 12px">
+<h2 id="due-t" style="margin: 0; font-family: 'Rayan Times', 'Times New Roman', serif; font-size: 24px; font-weight: 700">Invoices to pay</h2>
+<div style="overflow-x: auto; position: relative"><div class="rt" role="table" aria-label="Invoices to pay by supplier" style="min-width: 760px; font-size: 15px">
+<div class="rth" role="row" style="display: grid; grid-template-columns: minmax(190px, 1.6fr) minmax(90px, .7fr) minmax(130px, 1fr) minmax(150px, 1fr) minmax(110px, .8fr); gap: 12px; align-items: center; padding: 10px 6px; border-bottom: 1.5px solid #EEEBE6; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #4A6372"><span role="columnheader">Supplier</span><span role="columnheader">Invoices</span><span role="columnheader">Total to pay</span><span role="columnheader">Oldest</span><span role="columnheader"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Actions</span></span></div>
+<sc-for list="{{ dueRows }}" as="d" hint-placeholder-count="5">
+<div class="rtr" role="row" style="display: grid; grid-template-columns: minmax(190px, 1.6fr) minmax(90px, .7fr) minmax(130px, 1fr) minmax(150px, 1fr) minmax(110px, .8fr); gap: 12px; align-items: center; padding: 12px 6px; border-bottom: 1px solid #EEEBE6">
+<span role="cell"><strong>{{ d.name }}</strong><br><span style="font-size: 13px; color: #4A6372">{{ d.terms }}</span></span>
+<span data-l="Invoices" role="cell">{{ d.count }}</span>
+<span data-l="Total to pay" role="cell"><strong>{{ d.total }}</strong></span>
+<span data-l="Oldest" role="cell" style="color: #34566A">{{ d.oldest }}</span>
+<span data-wide="" role="cell" style="text-align: right"><button type="button" onClick="{{ d.pay }}" aria-label="{{ d.payLabel }}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #083549; background: #FFFFFF; color: #083549; font-weight: 700; font-size: 14.5px; min-height: 40px; font-size: 14px">Pay</button></span>
+</div>
+</sc-for>
+</div></div>
+<sc-if value="{{ noDue }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #1F5C3F; font-weight: 700">All received invoices are paid.</p></sc-if>
+<p style="margin: 0; font-size: 13.5px; color: #4A6372">Deliveries not yet confirmed in Deliveries don't show here: their invoice isn't entered yet.</p>
+</section>
+
+<section aria-labelledby="reg-t" style="background: #FFFFFF; border-radius: 22px; padding: clamp(18px, 2.4vw, 28px); display: flex; flex-direction: column; gap: 12px">
+<h2 id="reg-t" style="margin: 0; font-family: 'Rayan Times', 'Times New Roman', serif; font-size: 24px; font-weight: 700">Cheque register</h2>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #083549; max-width: 520px">Search a cheque or invoice no.<input type="search" value="{{ q }}" onChange="{{ setQ }}" placeholder="E.g. CA-4471, 4471 or 1440" autocomplete="off" style="height: 46px; padding: 0 14px; border: 1.5px solid #D5CEC4; border-radius: 12px; font-size: 16px; background: #FFFFFF; width: 100%; box-sizing: border-box; color: #083549; height: 52px; font-size: 17px"></label>
+<p style="margin: 0; font-size: 13.5px; color: #4A6372">Part of the number is enough. Dashes and capitals don't matter.</p>
+<sc-for list="{{ found }}" as="f" hint-placeholder-count="2">
+<div style="border-radius: 14px; padding: 14px 16px; background: {{ f.bg }}; display: flex; flex-direction: column; gap: 6px">
+<span style="align-self: flex-start; font-size: 12.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: {{ f.pillBg }}; color: {{ f.pillFg }}">{{ f.pill }}</span>
+<p style="margin: 0; font-size: 16px; font-weight: 800">{{ f.title }}</p>
+<p style="margin: 0; font-size: 14.5px; color: #34566A">{{ f.text }}</p>
+<sc-if value="{{ f.hasChips }}" hint-placeholder-val="{{ false }}"><span style="display: flex; flex-wrap: wrap; gap: 5px"><sc-for list="{{ f.chips }}" as="x" hint-placeholder-count="3"><span style="font-size: 12.5px; padding: 3px 8px; border-radius: 7px; background: {{ x.bg }}; color: #083549; font-weight: {{ x.fw }}; white-space: nowrap">{{ x.t }}</span></sc-for></span></sc-if>
+<sc-if value="{{ f.canPay }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ f.pay }}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #083549; background: #FFFFFF; color: #083549; font-weight: 700; font-size: 14.5px; align-self: flex-start; min-height: 40px; font-size: 14px">Pay now</button></sc-if>
+</div>
+</sc-for>
+<sc-if value="{{ foundMore }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px; color: #4A6372">{{ foundMoreText }}</p></sc-if>
+<sc-if value="{{ noFound }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; background: #F8E1DE; color: #8E2F25; border-radius: 12px; padding: 10px 14px; font-weight: 700">No invoice or cheque with this number for {{ locName }}. Check that the delivery was confirmed in Deliveries.</p></sc-if>
+<sc-if value="{{ tooShort }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px; color: #4A6372">Enter at least 3 characters.</p></sc-if>
+<sc-if value="{{ browsing }}" hint-placeholder-val="{{ true }}">
+<div role="group" aria-label="Supplier" style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ rSups }}" as="o" hint-placeholder-count="3"><sc-if value="{{ o.active }}" hint-placeholder-val="{{ false }}"><button type="button" aria-pressed="true" onClick="{{ o.pick }}" style="min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #083549; background: #083549; color: #FFFFFF; font-weight: 700; font-size: 14px">{{ o.label }}</button></sc-if><sc-if value="{{ o.inactive }}" hint-placeholder-val="{{ true }}"><button type="button" aria-pressed="false" onClick="{{ o.pick }}" style="min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #D5CEC4; background: #FFFFFF; color: #083549; font-weight: 600; font-size: 14px">{{ o.label }}</button></sc-if></sc-for></div>
+<div style="overflow-x: auto; position: relative"><div class="rt" role="table" aria-label="Cheque register" style="min-width: 860px; font-size: 15px">
+<div class="rth" role="row" style="display: grid; grid-template-columns: minmax(110px, .8fr) minmax(110px, .8fr) minmax(170px, 1.2fr) minmax(120px, .9fr) minmax(260px, 2.4fr); gap: 12px; align-items: center; padding: 10px 6px; border-bottom: 1.5px solid #EEEBE6; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #4A6372"><span role="columnheader">Cheque</span><span role="columnheader">Date</span><span role="columnheader">Supplier</span><span role="columnheader">Amount</span><span role="columnheader">Invoices paid</span></div>
+<sc-for list="{{ reg }}" as="c" hint-placeholder-count="8">
+<div class="rtr" role="row" style="display: grid; grid-template-columns: minmax(110px, .8fr) minmax(110px, .8fr) minmax(170px, 1.2fr) minmax(120px, .9fr) minmax(260px, 2.4fr); gap: 12px; align-items: center; padding: 12px 6px; border-bottom: 1px solid #EEEBE6; background: {{ c.bg }}">
+<span role="cell"><strong>No. {{ c.no }}</strong><sc-if value="{{ c.isNew }}" hint-placeholder-val="{{ false }}"><br><span style="font-size: 12px; font-weight: 800; color: #1F5C3F">New</span></sc-if></span>
+<span data-l="Date" role="cell" style="color: #34566A">{{ c.date }}</span>
+<span data-l="Supplier" role="cell">{{ c.sup }}</span>
+<span data-l="Amount" role="cell"><strong>{{ c.amount }}</strong><sc-if value="{{ c.hasGap }}" hint-placeholder-val="{{ false }}"><br><span style="font-size: 12.5px; font-weight: 700; color: #7A4B00">{{ c.gapText }}</span></sc-if></span>
+<span data-l="Invoices paid" role="cell" data-wide="" style="display: flex; flex-wrap: wrap; gap: 5px">
+<sc-for list="{{ c.chips }}" as="x" hint-placeholder-count="3"><span style="font-size: 12.5px; padding: 3px 8px; border-radius: 7px; background: #E6EDF1; color: #083549; white-space: nowrap">{{ x.t }}</span></sc-for>
+</span>
+</div>
+</sc-for>
+</div></div>
+<sc-if value="{{ canMore }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ more }}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #083549; background: #FFFFFF; color: #083549; font-weight: 700; font-size: 14.5px; align-self: flex-start">{{ moreText }}</button></sc-if>
+</sc-if>
+<p style="margin: 0; font-size: 13.5px; color: #4A6372">Each paid invoice also shows its cheque no. in the Invoices tab and in the accountant's report.</p>
+</section>
+</main>
+</div>
+</template>
+<script>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { q: '', form: null, added: {}, rsup: 0, rall: false, flash: '', err: '', copied: false }; }
+
+catalog() {
+return [
+{ id: 'c1620a', cat: 'mer', name: 'Raw peeled shrimp 16/20', brand: 'Brand A', unit: '2 lb bag', u: 'bag', offers: [[1, 21.50], [4, 20.75]] },
+{ id: 'c1620b', cat: 'mer', name: 'Raw peeled shrimp 16/20', brand: 'Brand B', unit: '2 lb bag', u: 'bag', offers: [[1, 18.90], [4, 18.40]] },
+{ id: 'c2125a', cat: 'mer', name: 'Raw shrimp 21/25', brand: 'Brand A', unit: '2 lb bag', u: 'bag', offers: [[1, 16.95], [4, 17.20]] },
+{ id: 'moules', cat: 'mer', name: 'Prince Edward Island mussels', brand: 'Brand C', unit: '10 lb case', u: 'case', offers: [[1, 24.00], [4, 22.50]] },
+{ id: 'calmar', cat: 'mer', name: 'Cleaned squid', brand: 'Brand D', unit: '2.5 lb box', u: 'box', offers: [[1, 15.40], [4, 14.90]] },
+{ id: 'pieuvre', cat: 'mer', name: 'Cooked octopus', brand: 'Brand E', unit: 'kg', u: 'kg', offers: [[4, 26.50]] },
+{ id: 'homard', cat: 'mer', name: 'Lobster tails 5-6 oz', brand: 'Brand A', unit: 'box of 10', u: 'box', offers: [[1, 89.00], [4, 86.50]] },
+{ id: 'crabe', cat: 'mer', name: 'Snow crab legs', brand: 'Brand F', unit: '10 lb box', u: 'box', offers: [[4, 159.00], [1, 162.00]] },
+{ id: 'saumon', cat: 'filet', name: 'Atlantic salmon fillet', brand: 'Brand I', unit: 'lb', u: 'lb', offers: [[1, 9.75], [4, 9.40]] },
+{ id: 'morue', cat: 'filet', name: 'Cod fillet', brand: 'Brand I', unit: 'lb', u: 'lb', offers: [[1, 8.90], [4, 9.15]] },
+{ id: 'aiglefin', cat: 'filet', name: 'Haddock fillet', brand: 'Brand I', unit: 'lb', u: 'lb', offers: [[4, 7.80], [1, 7.95]] },
+{ id: 'tilapiaf', cat: 'filet', name: 'Tilapia fillet', brand: 'Brand S', unit: 'lb', u: 'lb', offers: [[1, 4.45], [4, 4.60]] },
+{ id: 'dorade', cat: 'entier', name: 'Gilt-head sea bream', brand: 'Brand G', unit: 'lb', u: 'lb', offers: [[2, 7.95]] },
+{ id: 'bar', cat: 'entier', name: 'European sea bass (branzino)', brand: 'Brand G', unit: 'lb', u: 'lb', offers: [[2, 8.15]] },
+{ id: 'vivaneau', cat: 'entier', name: 'Red snapper', brand: 'Brand G', unit: 'lb', u: 'lb', offers: [[2, 9.90]] },
+{ id: 'tilapia', cat: 'entier', name: 'Whole tilapia', brand: 'Brand S', unit: 'lb', u: 'lb', offers: [[2, 3.45]] },
+{ id: 'maquereau', cat: 'entier', name: 'Mackerel', brand: 'Brand H', unit: 'lb', u: 'lb', offers: [[2, 3.95]] },
+{ id: 'citrons', cat: 'legumes', name: 'Lemons', brand: 'Brand N', unit: 'case of 140', u: 'case', offers: [[5, 32.00]] },
+{ id: 'oignons', cat: 'legumes', name: 'Spanish onions', brand: 'Brand O', unit: '50 lb bag', u: 'bag', offers: [[5, 27.50]] },
+{ id: 'tomates', cat: 'legumes', name: 'Tomatoes', brand: 'Brand O', unit: '25 lb case', u: 'case', offers: [[5, 31.00]] },
+{ id: 'poivrons', cat: 'legumes', name: 'Green peppers', brand: 'Brand O', unit: '25 lb case', u: 'case', offers: [[5, 36.50]] },
+{ id: 'wedges', cat: 'legumes', name: 'Potato wedges', brand: 'Brand P', unit: 'case of 6 × 2.27 kg', u: 'case', offers: [[5, 41.50]] },
+{ id: 'riz', cat: 'epicerie', name: 'Basmati rice', brand: 'Brand J', unit: '40 lb bag', u: 'bag', offers: [[3, 36.75]] },
+{ id: 'huile', cat: 'epicerie', name: 'Canola oil', brand: 'Brand K', unit: '16 L container', u: 'container', offers: [[3, 42.00]] },
+{ id: 'farine', cat: 'epicerie', name: 'All-purpose flour', brand: 'Brand K', unit: '20 kg bag', u: 'bag', offers: [[3, 28.50]] },
+{ id: 'olives', cat: 'epicerie', name: 'Green olives', brand: 'Brand L', unit: '4 L pail', u: 'pail', offers: [[3, 19.90]] },
+{ id: 'cajun', cat: 'epicerie', name: 'Cajun seasoning', brand: 'Brand L', unit: '2 kg tub', u: 'tub', offers: [[3, 24.90]] },
+{ id: 'gazeuses', cat: 'epicerie', name: 'Canned soft drinks', brand: 'Assorted', unit: 'case of 24 × 355 ml', u: 'case', tax: true, offers: [[3, 14.25]] },
+{ id: 'eau', cat: 'epicerie', name: 'Bottled water 500 ml', brand: 'Brand T', unit: 'case of 24', u: 'case', offers: [[3, 5.99]] },
+{ id: 'contenants', cat: 'emballage', name: 'Take-out containers 9 × 9', brand: 'Brand M', unit: 'case of 200', u: 'case', offers: [[6, 58.00]] },
+{ id: 'sacs', cat: 'emballage', name: 'Take-out bags', brand: 'Brand Q', unit: 'case of 500', u: 'case', offers: [[6, 44.00]] },
+{ id: 'serviettes', cat: 'emballage', name: 'Napkins', brand: 'Brand Q', unit: 'case of 6,000', u: 'case', offers: [[6, 36.00]] },
+{ id: 'ustensiles', cat: 'emballage', name: 'Wrapped cutlery kits', brand: 'Brand R', unit: 'case of 250', u: 'case', offers: [[6, 31.50]] },
+{ id: 'gants', cat: 'emballage', name: 'Nitrile gloves', brand: 'Brand R', unit: 'box of 100', u: 'box', offers: [[6, 12.75]] },
+{ id: 'alu', cat: 'emballage', name: 'Aluminum foil 18 in', brand: 'Brand R', unit: '500 ft roll', u: 'roll', offers: [[6, 39.50]] }
+];
+}
+locations() {
+return [{ id: 'sl', name: 'Rayan Saint-Laurent', short: 'Saint-Laurent', addr: '1114, boul. Marcel-Laurin', code: 'SL' }, { id: 'cdn', name: 'Rayan Côte-des-Neiges', short: 'Côte-des-Neiges', addr: '6080, ch. de la Côte-des-Neiges', code: 'CDN' }];
+}
+sidebarVals() {
+const st = this.state || {};
+const loc = st.loc || 'sl';
+const L = this.locations();
+const cur = L.find((x) => x.id === loc) || L[0];
+return {
+locEyebrow: 'Location · 1 of ' + L.length, locName: cur.name, locAddr: cur.addr, locShort: cur.short, locFile: cur.name.replace(/ /g, '-').normalize('NFD').replace(/[\u0300-\u036f]/g, ''),
+locOpen: !!st.locOpen, locExpanded: st.locOpen ? 'true' : 'false',
+toggleLoc: () => this.setState({ locOpen: !st.locOpen }),
+locList: L.map((x) => ({ name: x.name, addr: x.addr, current: x.id === loc, sel: x.id === loc ? 'true' : 'false', bg: x.id === loc ? '#F5F3EF' : '#FFFFFF', pick: () => {; this.setState({ loc: x.id, locOpen: false }); } }))
+};
+}
+supName(n) {
+return ['', 'Can-Am', 'Miron', 'Multi-Plus', 'Mersea', 'Distribution Le Fruitier', 'Emballage Amiri'][n] || '';
+}
+supShort(n) {
+return ['', 'Can-Am', 'Miron', 'Multi-Plus', 'Mersea', 'Le Fruitier', 'Amiri'][n] || '';
+}
+supCode(n) {
+return ['', 'CA', 'MI', 'MP', 'ME', 'LF', 'EA'][n] || 'F';
+}
+money(n) {
+return n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',').replace(/^(-?)/, '$1$$');
+}
+now() {
+const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto', weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
+const g = (t) => (parts.find((p) => p.type === t) || {}).value || '';
+return { weekday: g('weekday'), day: g('day'), month: g('month'), h: parseInt(g('hour'), 10) || 0, m: parseInt(g('minute'), 10) || 0 };
+}
+dateText() {
+const t = this.now();
+return (t.weekday + ', ' + t.month + ' ' + t.day).replace(/^./, (c) => c.toUpperCase());
+}
+cutoff() {
+const t = this.now();
+const left = 21 * 60 - (t.h * 60 + t.m);
+return left > 0 ? '' + Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0') + ' left' : 'Tonight\'s cutoff has passed';
+}
+dayLabel(daysAgo) {
+const d = new Date(Date.now() - daysAgo * 86400000);
+const s = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto', weekday: 'short', day: 'numeric', month: 'short' }).format(d);
+return s.replace(/^./, (c) => c.toUpperCase());
+}
+orderNo(daysAgo) {
+const d = new Date(Date.now() - daysAgo * 86400000);
+const p = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto', year: '2-digit', month: '2-digit', day: '2-digit' }).format(d).replace(/-/g, '');
+return ((this.locSeed || 0) ? 'CDN-' : 'SL-') + p;
+}
+orderStatus(a) {
+return a === 1 ? 'pending' : (a % 9 === 4 ? 'gap' : 'ok');
+}
+invoices() {
+this._invC = this._invC || {};
+if (this._invC[this.locSeed]) return this._invC[this.locSeed];
+const out = [];
+this.orders(350).forEach((o) => {
+const by = {};
+o.lines.forEach((l) => { if (!by[l.s]) by[l.s] = []; by[l.s].push(l); });
+const status = this.orderStatus(o.daysAgo);
+Object.keys(by).map(Number).sort((a, b) => a - b).forEach((s, i) => {
+const sub = by[s].reduce((t, l) => t + l.total, 0);
+const taxable = by[s].filter((l) => l.p.cat === 'emballage' || l.p.tax).reduce((t, l) => t + l.total, 0);
+const tps = taxable * 0.05, tvq = taxable * 0.09975;
+out.push({ a: o.daysAgo, s, sub, tps, tvq, total: sub + tps + tvq, status: status === 'gap' && i > 0 ? 'ok' : status });
+});
+});
+this._invC[this.locSeed] = out;
+return out;
+}
+payments() {
+this._payC = this._payC || {};
+if (this._payC[this.locSeed]) return this._payC[this.locSeed];
+const TH = { 1: 8, 2: 8, 3: 15, 4: 8, 5: 8, 6: 15 }, PER = { 1: 7, 2: 7, 3: 14, 4: 7, 5: 7, 6: 14 };
+const groups = {};
+this.invoices().forEach((v) => {
+if (v.status === 'pending' || v.a < TH[v.s]) return;
+const g = Math.floor((v.a - TH[v.s]) / PER[v.s]);
+const k = v.s + ':' + g;
+if (!groups[k]) groups[k] = { s: v.s, a: TH[v.s] - 3 + g * PER[v.s], inv: [] };
+groups[k].inv.push(v);
+});
+const list = Object.keys(groups).map((k) => groups[k]).sort((x, y) => (y.a - x.a) || (x.s - y.s));
+const base = [1200, 3400, 5100, 7800][this.locSeed || 0];
+list.forEach((c, i) => { c.no = String(base + i); c.inv.sort((x, y) => y.a - x.a); c.amount = Math.round(c.inv.reduce((t, v) => t + v.total, 0) * 100) / 100; });
+list.reverse();
+const paidBy = {};
+list.forEach((c) => c.inv.forEach((v) => { paidBy[v.a + '-' + v.s] = c; }));
+this._payC[this.locSeed] = { list, paidBy, next: base + list.length };
+return this._payC[this.locSeed];
+}
+findPay(q, seeds, extra) {
+const norm = (t) => String(t).toUpperCase().replace(/[^0-9A-Z]/g, '');
+const k = norm(q);
+if (k.length < 3) return { hits: [], short: k.length > 0 };
+const keep = this.locSeed;
+const hits = [];
+seeds.forEach((ls) => {
+this.locSeed = ls;
+const P = this.payments();
+const add = (extra && extra[ls]) || [];
+const paidBy = Object.assign({}, P.paidBy);
+add.forEach((c) => c.inv.forEach((v) => { paidBy[v.a + '-' + v.s] = c; }));
+add.concat(P.list).forEach((c) => { const n = norm(c.no); if (n.indexOf(k) >= 0) hits.push({ kind: 'cheque', ls, c, exact: n === k }); });
+this.invoices().forEach((v) => { if (v.status === 'pending') return; const no = this.invoiceNo(v.s, v.a); const n = norm(no); if (n.indexOf(k) >= 0) hits.push({ kind: 'inv', ls, v, no, c: paidBy[v.a + '-' + v.s] || null, exact: n === k }); });
+});
+this.locSeed = keep;
+hits.sort((x, y) => (y.exact - x.exact) || (x.kind === y.kind ? 0 : (x.kind === 'cheque' ? -1 : 1)));
+return { hits, short: false };
+}
+invoiceNo(s, daysAgo) {
+const d = new Date(Date.now() - daysAgo * 86400000);
+const p = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto', month: '2-digit', day: '2-digit' }).format(d).replace(/-/g, '');
+return this.supCode(s) + '-' + (4000 + ((daysAgo * 37 + s * 101 + (this.locSeed || 0) * 1777) % 5000)) + '-' + p;
+}
+orders(days) {
+const P = this.catalog();
+const ls = this.locSeed || 0;
+const out = [];
+for (let a = 1; a <= days; a++) {
+let seed = a * 9301 + 49297 + ls * 7777;
+const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+const lines = [];
+P.forEach((p) => {
+if (rnd() < 0.30) {
+const big = p.u === 'lb';
+const qty0 = big ? 10 + Math.round(rnd() * 30) : 1 + Math.round(rnd() * 3);
+const qty = ls ? Math.max(1, Math.round(qty0 * 0.68)) : qty0;
+const best = p.offers.slice().sort((x, y) => x[1] - y[1])[0];
+lines.push({ p, qty, s: best[0], price: best[1], total: qty * best[1] });
+}
+});
+const total = lines.reduce((t, l) => t + l.total, 0);
+const sups = Array.from(new Set(lines.map((l) => l.s))).sort((x, y) => x - y);
+out.push({ daysAgo: a, lines, total, sups });
+}
+return out;
+}
+renderVals() {
+this.locSeed = ((this.state && this.state.loc) === 'cdn') ? 1 : 0;
+const st = this.state || {};
+const set = (o) => this.setState(o);
+const loc = this.locSeed ? 'cdn' : 'sl';
+const M = (n) => this.money(n);
+const key = (v) => v.a + '-' + v.s;
+const no = (v) => this.invoiceNo(v.s, v.a);
+const P = this.payments();
+const added = (st.added && st.added[loc]) || [];
+const all = added.concat(P.list);
+const paidBy = Object.assign({}, P.paidBy);
+added.forEach((c) => c.inv.forEach((v) => { paidBy[key(v)] = c; }));
+const due = this.invoices().filter((v) => v.status !== 'pending' && !paidBy[key(v)]);
+const isoToday = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+const fmtIso = (d) => { const p = d.split('-').map(Number); return new Intl.DateTimeFormat('en-CA', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' }).format(new Date(Date.UTC(p[0], p[1] - 1, p[2]))).replace(/^./, (c) => c.toUpperCase()); };
+const cDate = (c) => c.date ? fmtIso(c.date) : this.dayLabel(c.a);
+const parse = (v) => { const n = parseFloat(String(v == null ? '' : v).replace(/\s/g, '').replace('$', '').replace(',', '.')); return isNaN(n) ? NaN : n; };
+const fmtIn = (n) => n.toFixed(2);
+const nextNo = Math.max.apply(null, all.map((c) => Number(c.no) || 0).concat([P.next - 1])) + 1;
+const TERMS = { 1: 'Paid every week', 2: 'Paid every week', 3: 'Paid every 2 weeks', 4: 'Paid every week', 5: 'Paid every week', 6: 'Paid every 2 weeks' };
+// form
+const f = st.form;
+const openForm = (s, allSel) => { const sel = {}; if (s && allSel) due.filter((v) => v.s === s).forEach((v) => { sel[key(v)] = true; }); set({ form: { s: s || 0, sel, no: String(nextNo), date: isoToday, amount: '', touched: false }, err: '', flash: '', copied: false }); };
+const R0 = this.findPay(st.q || '', [this.locSeed], { [this.locSeed]: added });
+const found = R0.hits.slice(0, 6).map((h) => {
+if (h.kind === 'cheque') { const c = h.c; return { bg: '#E6EDF1', pill: 'Cheque', pillBg: '#083549', pillFg: '#FFFFFF', title: 'Cheque no. ' + c.no + ' · ' + M(c.amount), text: cDate(c) + ' · ' + this.supName(c.s) + ' · pays ' + c.inv.length + (c.inv.length > 1 ? ' invoices:' : ' invoice:'), hasChips: true, chips: c.inv.map((v) => ({ t: no(v), bg: '#FFFFFF', fw: '600' })), canPay: false }; }
+const v = h.v, c = h.c;
+if (c) return { bg: '#EEF8F2', pill: 'Paid', pillBg: '#DCEFE4', pillFg: '#1F5C3F', title: 'Invoice ' + h.no + ' · ' + this.supName(v.s) + ' · ' + M(v.total), text: 'Paid by cheque no. ' + c.no + ' dated ' + cDate(c) + ', for an amount of ' + M(c.amount) + '. Invoices on this cheque:', hasChips: true, chips: c.inv.map((x) => ({ t: no(x), bg: no(x) === h.no ? '#DCEFE4' : '#FFFFFF', fw: no(x) === h.no ? '800' : '600' })), canPay: false };
+return { bg: '#FFF8E8', pill: 'Not paid yet', pillBg: '#FFE7A8', pillFg: '#7A4B00', title: 'Invoice ' + h.no + ' · ' + this.supName(v.s) + ' · ' + M(v.total), text: 'Received ' + this.dayLabel(v.a) + ', ' + v.a + (v.a > 1 ? ' days ago.' : ' day ago.') + ' No cheque mentions it.', hasChips: false, chips: [], canPay: true,
+pay: () => { set({ q: '', form: { s: v.s, sel: { [key(v)]: true }, no: String(nextNo), date: isoToday, amount: '', touched: false }, err: '', flash: '', copied: false }); setTimeout(() => { const el = document.getElementById('new-t'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); } };
+});
+const foundMore = R0.hits.length > 6;
+let fv = { fSups: [], fInv: [] };
+if (f) {
+const mine = due.filter((v) => v.s === f.s).sort((x, y) => y.a - x.a);
+const chosen = mine.filter((v) => f.sel[key(v)]);
+const selTotal = Math.round(chosen.reduce((t, v) => t + v.total, 0) * 100) / 100;
+const amountStr = f.touched ? f.amount : (chosen.length ? fmtIn(selTotal) : '');
+const amt = parse(amountStr);
+const gap = chosen.length && !isNaN(amt) ? Math.round((amt - selTotal) * 100) / 100 : 0;
+const upd = (o) => set({ form: Object.assign({}, f, o), err: '', copied: false });
+const memo = chosen.length ? 'Invoices: ' + chosen.map(no).join(', ') : '';
+const allOn = mine.length > 0 && chosen.length === mine.length;
+fv = {
+fSups: [1, 2, 3, 4, 5, 6].map((n) => { const k = due.filter((v) => v.s === n).length; return { label: this.supShort(n) + (k ? ' (' + k + ')' : ''), active: f.s === n, inactive: f.s !== n, pick: () => upd({ s: n, sel: {}, touched: false, amount: '' }) }; }),
+fHasSup: !!f.s, fNone: !!f.s && mine.length === 0, fCanAll: mine.length > 1,
+fAllText: allOn ? 'Deselect all' : 'Select all',
+fAll: () => { const sel = {}; if (!allOn) mine.forEach((v) => { sel[key(v)] = true; }); upd({ sel }); },
+fInv: mine.map((v) => { const on = !!f.sel[key(v)]; return { no: no(v), date: 'Received ' + this.dayLabel(v.a), total: M(v.total), pressed: on ? 'true' : 'false', bg: on ? '#F5F3EF' : '#FFFFFF', bd: on ? '#9A5B56' : '#D5CEC4', box: on ? '#9A5B56' : '#FFFFFF',
+toggle: () => { const sel = Object.assign({}, f.sel); if (on) delete sel[key(v)]; else sel[key(v)] = true; upd({ sel }); } }; }),
+fNo: f.no, fDate: f.date, fAmount: amountStr,
+setNo: (e) => upd({ no: e && e.target ? e.target.value : '' }),
+setDate: (e) => upd({ date: e && e.target ? e.target.value : '' }),
+setAmount: (e) => upd({ amount: e && e.target ? e.target.value : '', touched: true }),
+fSelTotal: M(selTotal), fSelCount: chosen.length + (chosen.length > 1 ? ' invoices' : ' invoice'),
+fGap: Math.abs(gap) >= 0.01, fGapText: 'The cheque is for ' + (isNaN(amt) ? '—' : M(amt)) + ', the invoices add up to ' + M(selTotal) + ': a gap of ' + M(Math.abs(gap)) + (gap > 0 ? ' too much.' : ' too little.') + ' Check before saving.',
+fHasMemo: chosen.length > 0, fMemo: memo,
+copyText: st.copied ? 'Copied' : 'Copy the memo',
+copyMemo: () => { try { navigator.clipboard.writeText(memo).then(() => set({ copied: true }), () => {}); } catch (e) {} },
+fSave: () => {
+const num = String(f.no).trim();
+if (!f.s) return set({ err: 'Choose the supplier.' });
+if (!chosen.length) return set({ err: 'Choose at least one invoice paid by this cheque.' });
+if (!/^\d+$/.test(num)) return set({ err: 'Enter the cheque number (digits only).' });
+if (all.some((c) => c.no === num)) return set({ err: 'Cheque no. ' + num + ' is already recorded for this location.' });
+if (!/^\d{4}-\d{2}-\d{2}$/.test(f.date)) return set({ err: 'Choose the cheque date.' });
+if (!(amt > 0)) return set({ err: 'Enter the cheque amount.' });
+const pd = f.date.split('-').map(Number), td = isoToday.split('-').map(Number);
+const a = Math.max(0, Math.round((Date.UTC(td[0], td[1] - 1, td[2]) - Date.UTC(pd[0], pd[1] - 1, pd[2])) / 86400000));
+const c = { no: num, s: f.s, a, date: f.date, amount: Math.round(amt * 100) / 100, gap, inv: chosen, isNew: true };
+const nx = Object.assign({}, st.added); nx[loc] = [c].concat(added);
+set({ added: nx, form: null, err: '', rsup: 0, rall: false, flash: 'Cheque no. ' + num + ' recorded: ' + chosen.length + (chosen.length > 1 ? ' invoices marked paid.' : ' invoice marked paid.') });
+},
+fCancel: () => set({ form: null, err: '' })
+};
+}
+// due by supplier
+const dueRows = [1, 2, 3, 4, 5, 6].map((s) => { const X = due.filter((v) => v.s === s); if (!X.length) return null; const old = Math.max.apply(null, X.map((v) => v.a));
+return { name: this.supName(s), terms: TERMS[s], count: String(X.length), total: M(X.reduce((t, v) => t + v.total, 0)), oldest: this.dayLabel(old) + ' (' + old + ' d)', pay: () => openForm(s, true), payLabel: 'Pay ' + this.supName(s) }; }).filter(Boolean);
+// register
+const R = all.filter((c) => !st.rsup || c.s === st.rsup);
+const lim = st.rall ? R.length : 10;
+const reg = R.slice(0, lim).map((c) => { const n = c.inv.map(no); const chips = n.slice(0, 8).map((t) => ({ t })); if (n.length > 8) chips.push({ t: '+ ' + (n.length - 8) }); const g = c.gap || 0;
+return { no: c.no, date: cDate(c), sup: this.supName(c.s), amount: M(c.amount), chips, isNew: !!c.isNew, bg: c.isNew ? '#F2FAF5' : 'transparent', hasGap: Math.abs(g) >= 0.01, gapText: 'Gap ' + (g > 0 ? '+' : '−') + M(Math.abs(g)) }; });
+const in30 = all.filter((c) => c.a <= 30);
+const oldest = due.length ? Math.max.apply(null, due.map((v) => v.a)) : 0;
+const last = all[0];
+return {
+...this.sidebarVals(), dateText: this.dateText(),
+newCheque: () => openForm(0, false),
+hasFlash: !!st.flash, flash: st.flash,
+dueTotal: M(due.reduce((t, v) => t + v.total, 0)), dueCount: due.length + (due.length > 1 ? ' invoices received' : ' invoice received'),
+paid30: M(in30.reduce((t, c) => t + c.amount, 0)), n30: in30.length + ' cheques',
+lastNo: last ? last.no : '—', lastText: last ? cDate(last) + ' · ' + this.supName(last.s) : '',
+oldest: due.length ? oldest + ' days' : '—', oldestText: due.length ? 'Received ' + this.dayLabel(oldest) : 'Nothing overdue',
+q: st.q, setQ: (e) => set({ q: e && e.target ? e.target.value : '' }), found, noFound: !R0.short && String(st.q || '').trim().length >= 3 && found.length === 0, tooShort: R0.short, browsing: String(st.q || '').trim().length < 3, foundMore, foundMoreText: R0.hits.length + ' results: narrow the number to see the others.',
+formOpen: !!f, fHasErr: !!st.err, fErr: st.err, ...fv,
+dueRows, noDue: dueRows.length === 0,
+rSups: [[0, 'All']].concat([1, 2, 3, 4, 5, 6].map((n) => [n, this.supShort(n)])).map((p) => ({ label: p[1], active: (st.rsup || 0) === p[0], inactive: (st.rsup || 0) !== p[0], pick: () => set({ rsup: p[0], rall: false }) })),
+reg, canMore: R.length > 10, moreText: st.rall ? 'Show less' : 'Show all ' + R.length + ' cheques', more: () => set({ rall: !st.rall })
+};
+}
+}
+</script>
+</body>
+</html>
